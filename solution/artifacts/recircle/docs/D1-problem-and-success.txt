@@ -1,0 +1,646 @@
+D1 · Problem & Success Snapshot — Case B Returns-to-Resale
+✦
+D1 · Problem & Success Snapshot
+Overview
+Summary
+Problem
+Stakeholders
+Constraints
+Assumptions
+Success metrics
+D1 · Problem & success snapshot
+Returns-to-Resale & Circular Product Recovery
+Make returns assessment and recovery decisions consistent, explainable and sustainable across 80 stores and e-commerce, while protecting product safety, refund rights and commercial value.
+D1 · Problem definition
+Case B · Retail
+Executive summary
+The use case in brief: what is happening, why it matters and what this snapshot anchors.
+01
+80 stores
+plus an e-commerce channel, operated by a general-merchandise retailer.
+~14,000
+returns processed per week across store and online channels.
+24%
+of returned items arrive with incomplete or inconsistent condition information (exercise assumption), about 3,360 a week.
+What is going wrong
+Store teams, returns centres and merchandising apply different criteria for resale, repair, vendor return and recycling.
+Similar items follow different recovery paths.
+Poor classification destroys recoverable value.
+Over-optimistic classification could put an unsafe item back on sale.
+What this snapshot sets out
+The problem, constraints, assumptions and success measures for a repeatable returns-to-recovery decision framework.
+A scope of
+four sample product groups: apparel, small electronics, homeware and personal-care products
+.
+A comparison of store-first inspection, centralised assessment and a hybrid.
+Clear accountability: AI may assist and suggest a route, and qualified human teams make the decisions.
+Decision framework at a glance
+Four sample product groups
+Apparel
+Small electronics
+Homeware
+Personal-care products
+Where it is assessed
+Store-first inspection
+Centralised assessment
+Hybrid
+Where the item can go
+Resold
+Repaired
+Returned to a supplier
+Recycled
+Five candidate AI agents
+may assist and suggest a route.
+Qualified human teams
+remain accountable for product safety, refund and resale decisions.
+Decision this snapshot anchors:
+when an item can be resold, repaired, returned to a supplier or recycled, where it should be assessed, and which outcomes require a qualified human check.
+D1 · PROBLEM & SUCCESS SNAPSHOT
+01 / SUMMARY
+Problem statement & business context
+The current-state gap, who it affects and the business impact, before any solution is described.
+02
+Problem statement
+What is failing
+Store teams, returns centres and merchandising assess returned items against different criteria.
+Roughly one in four items arrives with incomplete or inconsistent condition information.
+Photos, accessory checklists and inspection results are not connected.
+Product-specific hygiene and safety rules are easy to miss.
+Recovery value is assessed separately from handling cost.
+Who it affects
+Staff, who cannot justify why an item was marked resellable or not.
+Returns operations, quality, product safety, merchandising and customer-service teams, who are accountable for the decisions.
+Customers, who have limited visibility into return assessment and refunds.
+Why it matters now
+Poor classification destroys recoverable value.
+Over-optimistic classification creates safety and customer-trust risks.
+Leadership wants a returns-to-recovery journey that is commercially sensible, measurable and transparent.
+Business context
+Operating model
+80 stores plus an e-commerce channel.
+Around 14,000 returns per week.
+Handled by store teams, returns centres and merchandising.
+Where assessment should sit (store-first, centralised or hybrid) is an open design decision.
+Economics & cost drivers
+Recovery value and handling cost are assessed separately.
+Teams optimise speed rather than total economic and environmental outcome.
+Unit recovery values, handling costs and disposal costs are not given in the case.
+Current process
+Return reasons and condition notes are inconsistent across channels.
+Some items have a clear path back to sale.
+Others need functional testing, hygiene checks or proof of accessories.
+Safety, compliance & audit
+Product-specific hygiene and safety rules must be applied before resale.
+Refund rights must be protected.
+Decisions must be traceable.
+The specific regulations that apply are not stated in the case.
+Return records & evidence
+Return reasons, condition notes, photos, accessory checklists and inspection results all exist.
+They are not connected to each other.
+Systems of record and a common item identifier are not described in the case.
+Why AI now
+AI is being considered as a suggestion aid, not a decision-maker. The five uses the case names are set out as candidate agents in the orchestration below.
+Return reasons and condition notes are inconsistent across channels, which makes them hard to compare by hand.
+Photos, accessory checklists and inspection results are captured but not connected.
+Recovery value and handling cost are judged separately today.
+Leadership wants a returns-to-recovery journey that is repeatable, measurable and transparent.
+May suggest a route
+Must not certify product safety
+Must not override refund entitlements
+Current-state journey / problem flow
+What happens today
+Where it breaks down
+1
+Return arrives
+A customer returns an item at a store or through the e-commerce channel.
+Where it breaks
+Return reasons and condition notes are captured inconsistently across channels.
+2
+Condition recorded
+Photos, accessory checklists and inspection results are captured for the item.
+Where it breaks
+The evidence is not connected, and 24% of items arrive with incomplete or inconsistent condition information.
+3
+Item assessed
+Store teams, returns centres and merchandising assess the item.
+Where it breaks
+Each applies different criteria, and product-specific hygiene and safety rules are easy to miss.
+4
+Route chosen
+The item is sent down one of four recovery paths.
+Resale
+Repair
+Vendor return
+Recycling
+Where it breaks
+Recovery value and handling cost are assessed separately, so speed is optimised over total outcome.
+Resulting impact
+Inconsistent routes
+Similar items are sent down different recovery paths.
+Value lost
+Recoverable value is destroyed, and items go to disposal or repeated inspection unnecessarily.
+Safety risk
+An unsafe item could mistakenly return to sale.
+Customer disputes
+Inspection outcomes differ from what customers expect, with limited visibility of why.
+Agentic AI orchestration (candidate design)
+Candidate design, not a prescribed one.
+It uses only the five AI uses the case names, which the case lists as possible leverage. Agents suggest; qualified human teams decide.
+1 · Inputs from each return
+Return reason
+Condition notes
+Photos (synthetic images in this exercise)
+Accessory checklist
+Recovery value and handling cost data
+2 · AI agents — each one suggests, none decides
+1
+Return-reason agent
+Does
+Extracts themes from free-text return reasons and condition notes.
+Hands over
+Tagged return-reason themes.
+2
+Condition comparison agent
+Does
+Compares condition descriptions across store and online channels.
+Hands over
+Flags where descriptions of similar items disagree.
+3
+Image categorisation agent
+Does
+Categorises item images, using synthetic images in this exercise.
+Hands over
+An image category for the assessor to confirm.
+4
+Checklist drafting agent
+Does
+Drafts inspection checklists for each of the four product groups.
+Runs when criteria are set, not on every item.
+Hands over
+A draft checklist for quality and product safety to approve before use.
+5
+Recovery economics agent
+Does
+Simulates recovery value against handling cost for each route.
+Hands over
+A value-versus-cost view for each route.
+Combined AI output: a suggested route
+(resale, repair, vendor return or recycling) with its evidence: return-reason themes, comparison flags, image category, the approved checklist and the value-versus-cost view.
+It is a suggestion, not a decision.
+3 · Human checkpoints — mandatory
+Condition validated
+Confirm or overturn the suggested condition and route, using the evidence the agents handed over.
+Returns operations
+Quality
+Hard stop
+Safety and hygiene check
+Required before any item returns to sale. No agent can pass an item through this gate.
+Product safety
+Final decisions
+Make the final resale and refund decisions. A refund entitlement is never set or changed by an agent.
+Merchandising
+Customer service
+4 · Outcome
+Resold
+Repaired
+Returned to a supplier
+Recycled
+Refund decided separately by customer service, under the returns policy
+Scope
+In scope
+Returns from all 80 stores and the e-commerce channel.
+Four sample product groups: apparel, small electronics, homeware and personal-care products.
+Assessment of condition and disposition to resale, repair, supplier return or recycling.
+Comparison of store-first inspection, centralised assessment and a hybrid.
+Definition of which outcomes require a qualified human check.
+Traceability and customer visibility of refund and recovery decisions.
+Out of scope
+Product groups beyond the four sample groups.
+AI certifying product safety.
+AI overriding or changing refund entitlements.
+Removing human accountability for final refund and resale decisions.
+Assuming every return should be resold.
+Problem anchor:
+The same returned item can be graded and routed differently depending on who assesses it and where, which loses recoverable value and risks an unsafe product going back on sale.
+D1 · PROBLEM & SUCCESS SNAPSHOT
+02 / PROBLEM
+Stakeholders, roles & primary interests
+The people and groups who own, operate, use, approve or are affected by the returns-to-recovery journey.
+03
+Stakeholder map
+Sponsor
+Sets the goal and approves the model.
+Leadership
+Operate the journey
+Receive, inspect and route returned items.
+Returns operations
+Store teams
+Returns centres
+Control and assure
+Set standards and carry out qualified checks.
+Quality
+Product safety
+Recovery and refund decisions
+Set recovery policy and decide refunds.
+Merchandising
+Customer service
+Affected parties
+Experience the outcome of each decision.
+Customers
+Suppliers / vendors (implied)
+Roles, interests and concerns
+Stakeholder
+Role
+Primary Interest
+Key concern
+Leadership
+Sponsors the transformation and approves the returns-to-recovery model.
+A repeatable journey that is commercially sensible, measurable and transparent.
+Lost recoverable value, and safety or customer-trust incidents from wrong classification.
+Returns operations
+Runs return intake, inspection and routing; validates condition and makes final disposition decisions.
+Consistent criteria and fewer items in repeated inspection.
+Incomplete condition information, rework and handling cost.
+Store teams
+Accept returns in store and carry out first-line inspection.
+Clear, quick criteria that can be applied at the point of return.
+Being asked to judge items that need functional testing or hygiene checks they may not be equipped to perform.
+Returns centres
+Carry out centralised assessment, testing and onward routing.
+Items arriving with complete, connected condition evidence.
+Re-inspecting items because store or online information is inconsistent.
+Quality
+Validates condition standards and approves disposition policies.
+High agreement between independent assessors.
+Grading drift between locations and channels.
+Product safety
+Owns product-specific hygiene and safety rules and performs qualified checks.
+No unsafe or unhygienic item returns to sale.
+Rules being missed, or an AI suggestion being treated as safety certification.
+Merchandising
+Sets resale, repair and vendor-return policy; approves resale decisions.
+Higher recovery value from eligible returns.
+Over-optimistic grading that damages customer trust, and value lost to unnecessary disposal.
+Customer service
+Handles refund queries and disputes; makes final refund decisions.
+Transparent, justifiable assessment and refund outcomes.
+Disputes when inspection outcomes differ from customer expectations.
+Customers
+Return products, receive refunds and buy resold items.
+Visibility of assessment, refund rights respected, safe resold products.
+Limited visibility into return assessment and refunds.
+Suppliers / vendors (implied)
+Receive items routed to vendor return.
+Clear evidence supporting each returned item.
+Unjustified or poorly documented vendor returns.
+What each perspective needs
+Customer perspective
+See how a return was assessed, and why.
+Receive the refund they are entitled to.
+Trust that any resold product is safe and accurately described.
+Operational perspective
+One set of criteria across stores, returns centres and channels.
+Connected evidence for each item.
+A clear rule for what is assessed in store and what is sent on.
+Control perspective
+Hygiene and safety rules applied as mandatory gates.
+A qualified human check where required.
+A traceable record behind every decision.
+D1 · STAKEHOLDERS
+03 / ACCOUNTABILITY
+Key constraints
+The non-negotiable boundaries that shape the solution, and what happens if each one is breached.
+04
+AI and human decision boundary
+AI agents may
+Extract return-reason themes.
+Compare condition descriptions.
+Assist with synthetic image categorisation.
+Draft inspection checklists.
+Simulate recovery economics.
+Suggest a route.
+AI agents must not
+Certify product safety.
+Override refund entitlements.
+Humans decide
+Validate item condition.
+Approve disposition policies.
+Make final refund and resale decisions.
+Accountable teams: returns operations, quality, product safety, merchandising and customer service.
+Agent guardrails
+Every agent output is a suggestion. No agent makes a final disposition or refund decision.
+From the case
+No agent can mark an item safe for resale. The product-safety check stays a human gate.
+From the case
+No agent can set, change or withhold a refund.
+From the case
+Agent-drafted inspection checklists apply only after quality and product safety approve them.
+Proposed
+Every agent output is saved with the item record, so each decision can be traced back to its evidence.
+Proposed
+Image categorisation uses synthetic images only in this exercise.
+Assumption A10
+Constraint register
+S.No
+Constraint
+Implication
+Breach consequence
+1
+AI must not certify product safety.
+AI output is a suggested route only; safety-relevant outcomes need a qualified human check before resale.
+An unsafe item returns to sale, with customer harm and loss of trust.
+2
+AI must not override refund entitlements.
+Refund decisions follow policy and customer rights, and are kept separate from the recovery route chosen for the item.
+Refund rights are breached and customer disputes increase.
+3
+Final refund and resale decisions rest with returns operations, quality, product safety, merchandising and customer service.
+The journey needs named decision owners and explicit approval points.
+Decisions are made without accountability and cannot be defended.
+4
+Product-specific hygiene and safety rules must be applied to every relevant item.
+Rules must be specific to each product group and act as mandatory gates, not optional checks.
+Unsafe or unhygienic items are resold.
+5
+Not every return should be resold.
+Repair, supplier return and recycling are valid outcomes; the framework cannot be tuned to maximise resale rate.
+Over-optimistic classification creates safety and customer-trust risks.
+6
+Scope is
+four sample product groups: apparel, small electronics, homeware and personal-care products
+.
+Criteria are designed and tested for these groups only.
+Untested rules are applied to other categories, and effort is diluted.
+7
+Every disposition and refund decision must be explainable and traceable.
+Return reason, photos, accessory checklist and inspection result must be linked to the item and the decision.
+Staff cannot justify outcomes and disputes cannot be resolved.
+8
+Recovery value and handling cost must be assessed together, alongside environmental outcome.
+Each route needs a combined view of value, cost and sustainability impact.
+Teams optimise speed, destroying recoverable value or sending items to disposal unnecessarily.
+9
+Criteria must be consistent across 80 stores, returns centres and the e-commerce channel.
+One set of criteria applies regardless of channel; the assessment model (store-first, centralised or hybrid) must support it.
+Similar items continue to be sent down different recovery paths.
+Failure cases to design against
+Unsafe item resold
+An item that fails a hygiene or safety rule is marked resellable.
+Why it matters
+Highest-severity outcome: customer harm and loss of trust.
+Recoverable item disposed
+An item eligible for resale, repair or supplier return is sent to recycling.
+Why it matters
+Recoverable value and environmental benefit are lost.
+Inconsistent disposition
+Independent assessors give the same item different conditions or routes.
+Why it matters
+The framework is not repeatable.
+Missing evidence
+A disposition is recorded without linked photos, accessory checklist or inspection result.
+Why it matters
+The decision cannot be justified to a customer, supplier or auditor.
+Repeated inspection
+An item is inspected more than once because condition information is incomplete.
+Why it matters
+Handling cost rises and recovery is delayed.
+Refund conflict
+The inspection outcome differs from customer expectation with no visible explanation, or a refund is withheld on an AI suggestion.
+Why it matters
+Avoidable disputes and risk to refund rights.
+Over-reliance on AI
+A suggested route is accepted as a final decision without the required human check.
+Why it matters
+Human accountability is bypassed.
+Hard-stop / zero-tolerance condition:
+No item returns to sale unless it has passed its product-specific hygiene and safety rules, confirmed by a qualified human. AI never certifies product safety and never overrides a refund entitlement.
+D1 · KEY CONSTRAINTS
+04 / CONTROL BOUNDARIES
+Assumptions & validation register
+Working assumptions separated from confirmed facts, each with the action needed to confirm it before it becomes a design dependency.
+05
+What the case gives, and what it leaves open
+Given in the case
+80 stores plus an e-commerce channel.
+Around 14,000 returns per week.
+24% of items with incomplete or inconsistent condition information (exercise assumption).
+The direction of each success measure.
+Not given
+Current assessor agreement.
+Recovery value, and unit values and costs by product group.
+Disposal and repeated-inspection rates.
+Decision traceability and dispute rate.
+To establish
+A measured baseline for every scoreboard metric before the framework is piloted.
+Confirmation of assumptions A1 to A12 by the owners named below.
+Assumption register
+ID
+Assumptions
+Rationale
+Validate action
+A1
+The figure of around 14,000 returns per week across 80 stores and e-commerce is representative of normal trading.
+The case gives this volume, but not seasonal peaks or the split between store and online returns.
+Returns operations to supply weekly return volumes by channel for the last 12 months.
+A2
+24% of returned items arrive with incomplete or inconsistent condition information.
+The case gives this as a figure to assume for the exercise, not as a measured rate.
+Returns operations to audit a sample of return records across stores and e-commerce.
+A3
+The four sample product groups (apparel, small electronics, homeware and personal-care products) are representative enough to design and test the framework.
+The case names them as sample groups. It does not say what share of return volume or value they cover.
+Merchandising to confirm each group's share of return volume and value.
+A4
+Not every check can be done at the point of return: items needing functional testing or hygiene checks may have to be assessed outside the store.
+The case says some items need functional testing, hygiene checks or proof of accessories, and asks for store-first and centralised assessment to be compared. It does not say what stores are equipped to do.
+Returns operations to survey what store teams can inspect, and the space and time available per return.
+A5
+Return reasons, condition notes, photos, accessory checklists and inspection results can be linked to a single item or return record.
+The case says photos, accessory checklists and inspection results are not connected today. It does not describe where they are held.
+Returns operations to confirm where each record is held and whether a common identifier exists.
+A6
+Refund entitlement is governed by the retailer's returns policy and customers' refund rights. An inspection outcome can inform a refund decision, but an AI suggestion never decides it.
+The case requires refund rights to be protected, says AI must not override refund entitlements, and gives final refund decisions to the accountable human teams. It does not set out the policy itself.
+Customer service to confirm the returns policy and how inspection outcomes affect refunds.
+A7
+Documented product-specific hygiene and safety rules exist for the four product groups.
+The case says these rules are easy to miss, which implies they exist but are not built into the assessment.
+Product safety and quality to provide the current rule set for each group.
+A8
+Resale, repair, vendor-return and recycling routes are all available to the retailer, with terms and costs that can be obtained.
+The case names these four recovery paths, but gives no terms, costs or capacity for any of them.
+Merchandising to confirm supplier agreements and the cost of each route.
+A9
+Recovery value and handling cost data exist and can be brought together at product-group level.
+The case says the two are assessed separately today, which implies both are recorded somewhere.
+Merchandising and returns operations to supply value and cost data.
+A10
+AI-assisted image categorisation in this exercise uses synthetic images only.
+The case refers specifically to synthetic image categorisation.
+Confirm with the challenge organisers which images and data may be used.
+A11
+Qualified staff are available to carry out the human checks the framework will require.
+The case asks which outcomes require a qualified human check and names the accountable teams, but says nothing about their capacity.
+Quality and product safety to confirm who is qualified to check, and how many checks they can handle each week.
+A12
+Baseline values for the five success measures still have to be measured.
+The case gives the direction of each measure (increase, improve, reduce) but no current figures.
+Returns operations and quality to measure a baseline before any change is introduced.
+Who validates what
+Returns operations
+A1
+A2
+A4
+A5
+A9
+A12
+Weekly return volumes by channel.
+Audit of a sample of return records.
+What store teams can inspect.
+Where records are held, and whether a common identifier exists.
+Value and cost data, and the baseline measurement.
+Merchandising
+A3
+A8
+A9
+Each group's share of return volume and value.
+Supplier agreements and the cost of each route.
+Value and cost data.
+Product safety and quality
+A7
+A11
+A12
+Current rule set for each product group.
+Who is qualified to check, and weekly capacity.
+The baseline measurement.
+Customer service
+A6
+The returns policy.
+How inspection outcomes affect refunds.
+Challenge organisers
+A10
+Which images and data may be used for AI-assisted work.
+D1 · ASSUMPTIONS
+05 / VALIDATION
+Success scoreboard & guardrails
+Measurable outcomes with baselines, proposed targets, data sources and review cadence. No baseline has been invented.
+06
+Targets at a glance
+Reach
+≥90%
+Assessor agreement rate
+Baseline to be measured
+Reach
+≥90%
+Condition-information completeness
+Baseline 76%, target 90%
+Increase by
+≥10%
+Recovery value
+Baseline to be measured
+Reduce by
+≥30%
+Unnecessary disposal rate
+Baseline to be measured
+Reduce by
+≥30%
+Repeated inspection rate
+Baseline to be measured
+Reach
+≥98%
+Decision traceability
+Baseline to be measured
+Reduce by
+≥25%
+Inspection-related dispute rate
+Baseline to be measured
+Primary success metrics
+Metric
+Definition
+Baseline
+Target
+Cadence / data source
+Assessor agreement rate
+Share of sampled items where independent assessors assign the same condition and disposition.
+To be measured
+≥90%
+Weekly sample, reviewed monthly; inspection records and double-assessment sample
+Condition-information completeness
+Share of returns arriving with complete and consistent condition information.
+76% (derived from the 24% exercise assumption)
+≥90%
+Weekly; returns transaction records
+Recovery value
+Value recovered from resale, repair and supplier return, net of handling cost, as a share of the original value of eligible returns.
+To be measured
+Increase by ≥10%
+Monthly; sales and returns transactions, handling cost records
+Unnecessary disposal rate
+Share of items sent to disposal or recycling that a quality audit finds eligible for resale, repair or supplier return.
+To be measured
+Reduce by ≥30%
+Monthly; disposition records and quality audit sample
+Repeated inspection rate
+Share of returns inspected more than once before a final disposition.
+To be measured
+Reduce by ≥30%
+Weekly; inspection event logs
+Decision traceability
+Share of refund and recovery decisions with linked return reason, photos, accessory checklist, inspection result and approver.
+To be measured
+≥98%
+Weekly; returns and inspection records
+Inspection-related dispute rate
+Customer disputes about inspection outcomes per 1,000 returns.
+To be measured
+Reduce by ≥25%
+Monthly; customer-service ticketing and feedback records
+Targets are proposed. The case gives direction only (increase, improve, reduce), so each target is to be confirmed once its baseline is measured.
+Guardrail metrics — must not worsen
+0
+Safety and hygiene escapes
+Zero items returned to sale that fail a product-specific hygiene or safety rule.
+Recovery value must not be gained at the expense of product safety.
+Product safety · weekly, with immediate escalation
+100%
+Qualified human check compliance
+Every outcome that requires a qualified human check receives one before the decision is final.
+AI may suggest a route but must not certify safety.
+Quality · weekly
+0
+Refund entitlement integrity
+Zero refunds withheld or changed on the basis of an AI suggestion.
+Refund rights are protected regardless of the recovery route.
+Customer service · weekly
+No rise
+Handling cost per return
+No increase against baseline unless offset by higher recovery value.
+Value and cost are to be judged together, not traded off unseen.
+Returns operations · monthly
+Failure / rollback trigger framework
+Safety or hygiene escape
+Trigger
+Any single item found on sale that fails a product-specific rule.
+Window
+Immediate.
+Response
+Stop resale routing for the affected product group, quarantine affected stock and restart only after product-safety review.
+Refund entitlement overridden
+Trigger
+Any confirmed refund withheld or changed on an AI suggestion.
+Window
+Immediate.
+Response
+Suspend AI suggestions in refund-related steps, correct the refund and review similar cases.
+Assessor agreement declines
+Trigger
+Agreement rate falls below the measured baseline.
+Window
+Two consecutive monthly reviews.
+Response
+Pause further rollout, recalibrate criteria and re-brief assessors.
+Trigger thresholds and windows are proposed for confirmation by quality, product safety and customer service.
+Success anchor:
+Independent assessors reach the same condition and disposition for the same item, more eligible returns recover value and fewer go to disposal or repeated inspection, and every decision is traceable, with zero safety escapes and no refund entitlement overridden.
+D1 · SUCCESS SCOREBOARD
+06 / MEASUREMENT

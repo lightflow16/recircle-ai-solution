@@ -1,0 +1,4 @@
+confirmed_by: cursor-actual
+confirmed_at: '2026-12-11T04:50:26.120+00:00'
+question: "Run the 11 Dec 2026 Team1 to Team15 workbook through the pipeline on local models?"
+answer: go

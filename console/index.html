@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline console</title>
+<link rel="stylesheet" href="style.css?v=built">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="brandmark" aria-hidden="true">✦</span>
+    <h1>Harness</h1>
+  </div>
+  <div class="head-tabs">
+    <nav id="views" class="views" role="tablist" aria-label="Pipeline views"></nav>
+    <p id="view-sub" class="view-sub">Engineering intelligence, the decision register, and workforce planning join this console later today.</p>
+  </div>
+  <span id="pill" class="pill">loading…</span>
+</header>
+<div class="shell">
+<main>
+  <section id="view-hotspot" class="view">
+    <div id="hotspot" class="frame"></div>
+  </section>
+  <section id="view-solution_engineering" class="view" aria-label="Product design">
+    <div id="solution-eng"></div>
+  </section>
+  <section id="view-sdlc_engineering" class="view" aria-label="Build">
+    <div id="sdlc-eng"></div>
+  </section>
+  <section id="view-console" class="view">
+  <nav id="tabs" role="tablist" aria-label="Agent console"></nav>
+  <section id="tab-sdlc" class="tab frame"><div id="sdlc"></div></section>
+  <section id="tab-overview" class="tab frame active">
+    <div id="alerts"></div>
+    <table id="dtable"><thead><tr><th>Deliverable</th><th>Versions</th><th>Gate</th><th>Score</th><th>EQI</th><th>Frozen</th></tr></thead><tbody></tbody></table>
+    <h3>Quality review</h3>
+    <div class="row">
+      <label>Deliverable <select id="qr-d"><option value="W1">Problem and success</option><option value="W2">Options and decision</option><option value="W3">Future state</option><option value="W4">Prototype</option><option value="W5">Adoption</option></select></label>
+    </div>
+    <p id="action-status" class="status"></p>
+    <div id="qr" class="stack"></div>
+    <h3>Code changes</h3>
+    <div id="code"></div>
+  </section>
+  <section id="tab-tokens" class="tab frame"><div id="tokens"></div></section>
+  <section id="tab-calls" class="tab frame"><div id="strip"></div><div id="calls"></div></section>
+  <section id="tab-case_selection" class="tab frame"><div id="cases"></div></section>
+  <section id="tab-functional" class="tab frame"><div id="functional"></div></section>
+  <section id="tab-api_health" class="tab frame"><div id="health"></div></section>
+  </section>
+  <section id="view-solution" class="view">
+    <div id="built" class="frame"></div>
+  </section>
+</main>
+</div>
+<script src="app.js?v=built"></script>
+</body>
+</html>

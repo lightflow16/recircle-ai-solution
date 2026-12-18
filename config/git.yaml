@@ -1,0 +1,14 @@
+# Used on the target machine only. The authoring PC never runs these.
+origin_path: "C:\\friday_git\\{project}.git"
+main_branch: main
+worktree_dir: "state/wt"
+allowed_paths:
+  A6a: [poc/, tests/, docs/]
+  A6b: [poc/, tests/, docs/]
+  A6c: [poc/]
+  A6d: [poc/, tests/, docs/]
+  A6e: [poc/, docs/]
+  A6f: [poc/, docs/]
+generated_files: [package-lock.json, poc/package-lock.json, poc/data/synthetic/manifest.json, poc/data/synthetic/data_card.md]
+build_timeout_s: 300
+test_timeout_s: 300

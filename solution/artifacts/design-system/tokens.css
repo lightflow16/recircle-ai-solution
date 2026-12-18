@@ -1,0 +1,66 @@
+/*
+  Returns Recovery Design System: tokens v1.1
+  Case B (Retail).
+
+  Brand block: values read from the computed styles of https://www.the reference site/
+  on 11 December 2026. Product block: added for Case B (route colours, safety).
+  Licensed display and text faces are licensed.
+  Use them only if installed from an an approved brand kit; never copy the
+  font files from the website. The stacks fall back to Segoe UI / Arial.
+*/
+:root {
+  /* Brand: from the reference site */
+  --tone-blue: #2469BC;         /* primary buttons, links on light (5.5:1 on white) */
+  --tone-blue-light: #4E84C4;   /* links and icons on black only (5.4:1 on black) */
+  --tone-black: #000000;        /* headings on light; dark section background */
+  --tone-charcoal: #1E2222;     /* footer, secondary buttons on dark, frames, stamps */
+  --tone-graphite: #333737;     /* raised surfaces on dark */
+  --tone-text: #212529;         /* body text on light */
+  --tone-grey: #9E9FA3;         /* secondary text on dark only (7.9:1 on black) */
+  --tone-border-dark: #B4B4B8;  /* button outline on dark */
+  --tone-mist: #F4F3F9;         /* light section background */
+  --white: #FFFFFF;
+
+  /* Derived for documents and the app (not on the reference site) */
+  --text-secondary: #5A5D63;   /* secondary text on light (6.6:1 on white) */
+  --rule: #D9D9DE;             /* table and panel rules */
+  --tone-blue-tint: #E8EFF8;    /* selection, AI-agent diagram fill */
+  --tone-blue-hover: #1D5498;
+
+  /* Product: disposition routes (colour + shape, never colour alone) */
+  --route-resell: #0F7380;     --route-resell-tint: #E3F2F3;    /* circle */
+  --route-repair: #93560A;     --route-repair-tint: #FCF1E3;    /* diamond */
+  --route-supplier: #6A46B0;   --route-supplier-tint: #EEE9F8;  /* triangle */
+  --route-recycle: #4A7323;    --route-recycle-tint: #EAF2E1;   /* square */
+
+  /* Product: safety */
+  --safety-blocked: #B42318;   --safety-blocked-tint: #FCE8E6;
+
+  /* Type */
+  --font-head: "the display face", "Houschka-medium", "Segoe UI", Arial, sans-serif;
+  --font-body: "the text face", "Basis-regular", "Segoe UI", Arial, sans-serif;
+  --weight-head: 500;          /* Headings are medium, not bold */
+  --text-display: 48px;  --lh-display: 56px;
+  --text-h1: 32px;       --lh-h1: 40px;
+  --text-h2: 24px;       --lh-h2: 32px;
+  --text-h3: 18px;       --lh-h3: 26px;
+  --text-body-app: 16px; --lh-body-app: 24px;
+  --text-body-doc: 14px; --lh-body-doc: 21px;
+  --text-caption: 12px;  --lh-caption: 16px;
+
+  /* Space (4px base) */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --section-pad: 96px;         /* the reference site sections use roughly 90 to 105px */
+  --page-gutter: 75px;         /* the reference site container: calc(100% - 150px) */
+
+  /* Shape */
+  --radius-pill: 999px;        /* buttons, route markers (the reference site CTAs are pills) */
+  --radius-control: 4px;       /* inputs, status chips, grade frame */
+  --radius-panel: 8px;
+  --radius-table: 0;
+
+  --button-pad: 11px 30px;     /* the reference site CTA padding */
+  --elev-overlay: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --focus-ring: 0 0 0 2px var(--white), 0 0 0 4px var(--tone-blue);
+}

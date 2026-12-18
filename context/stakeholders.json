@@ -1,0 +1,432 @@
+[
+ {
+  "id": "SH-1",
+  "type": "human",
+  "role": "Returns operations team",
+  "tag": "FACT",
+  "authority": "Validate condition assessments and approve disposition decisions"
+ },
+ {
+  "id": "SH-2",
+  "type": "human",
+  "role": "Quality team",
+  "tag": "FACT",
+  "authority": "Validate return condition quality and approve inspection rules"
+ },
+ {
+  "id": "SH-3",
+  "type": "human",
+  "role": "Product safety team",
+  "tag": "FACT",
+  "authority": "Approve safety-related disposition criteria and final resale decisions"
+ },
+ {
+  "id": "SH-4",
+  "type": "human",
+  "role": "Merchandising team",
+  "tag": "FACT",
+  "authority": "Approve product-specific rules for disposition and oversee resale decisions"
+ },
+ {
+  "id": "SH-5",
+  "type": "human",
+  "role": "Customer-service teams",
+  "tag": "FACT",
+  "authority": "Handle refund disputes and escalate to human checks as needed"
+ },
+ {
+  "id": "SH-6",
+  "type": "human",
+  "role": "Team 15",
+  "tag": "ASSUMPTION",
+  "authority": "none — advises; supplies business know-how, deep research and thoughts through the Hotspot conversation log"
+ },
+ {
+  "id": "SH-7",
+  "type": "human",
+  "role": "Sceptical customer executive",
+  "tag": "ASSUMPTION",
+  "authority": "none — advises"
+ },
+ {
+  "id": "SH-8",
+  "type": "human",
+  "role": "Industry/domain expert",
+  "tag": "ASSUMPTION",
+  "authority": "none — advises"
+ },
+ {
+  "id": "SH-9",
+  "type": "human",
+  "role": "Risk & compliance officer",
+  "tag": "ASSUMPTION",
+  "authority": "none — advises"
+ },
+ {
+  "id": "SH-10",
+  "type": "human",
+  "role": "Accountable implementation leader",
+  "tag": "ASSUMPTION",
+  "authority": "none — advises"
+ },
+ {
+  "id": "SH-11",
+  "type": "human",
+  "role": "Steering committee members",
+  "tag": "ASSUMPTION",
+  "authority": "none — advises"
+ },
+ {
+  "id": "SH-12",
+  "type": "human",
+  "role": "CXO",
+  "tag": "ASSUMPTION",
+  "authority": "none — advises"
+ },
+ {
+  "id": "H01",
+  "type": "human",
+  "role": "Product Owner",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "solution_engineering",
+   "sdlc"
+  ],
+  "selection": "core",
+  "responsibility": "Business objectives, prioritization, scope and acceptance"
+ },
+ {
+  "id": "H02",
+  "type": "human",
+  "role": "Engineering Manager",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "sdlc"
+  ],
+  "selection": "core",
+  "responsibility": "Delivery ownership, workforce approval and escalation"
+ },
+ {
+  "id": "H03",
+  "type": "human",
+  "role": "Solution Architect",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "solution_engineering",
+   "sdlc"
+  ],
+  "selection": "core",
+  "responsibility": "Architecture direction, technical decisions and design approval"
+ },
+ {
+  "id": "H04",
+  "type": "human",
+  "role": "Quality & Governance Lead",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "sdlc"
+  ],
+  "selection": "core",
+  "responsibility": "Independent assurance, risk acceptance and release approval within authority"
+ },
+ {
+  "id": "H05",
+  "type": "human",
+  "role": "Domain SME",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "conditional",
+  "responsibility": "Domain expertise, business rules and operational judgment"
+ },
+ {
+  "id": "H06",
+  "type": "human",
+  "role": "Business Process Owner",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "conditional",
+  "responsibility": "Process decisions and operational acceptance"
+ },
+ {
+  "id": "H07",
+  "type": "human",
+  "role": "Innovation Lead",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "solution_engineering"
+  ],
+  "selection": "conditional",
+  "responsibility": "Creative direction and innovation assessment"
+ },
+ {
+  "id": "H08",
+  "type": "human",
+  "role": "Technical Lead",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "sdlc"
+  ],
+  "selection": "conditional",
+  "responsibility": "Engineering oversight and complex technical intervention"
+ },
+ {
+  "id": "H09",
+  "type": "human",
+  "role": "AI Lead",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "sdlc"
+  ],
+  "selection": "conditional",
+  "responsibility": "AI strategy, model selection and autonomy decisions"
+ },
+ {
+  "id": "H10",
+  "type": "human",
+  "role": "Security & Compliance Lead",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "sdlc"
+  ],
+  "selection": "conditional",
+  "responsibility": "Security and regulatory decisions"
+ },
+ {
+  "id": "H11",
+  "type": "human",
+  "role": "Data Owner",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "sdlc"
+  ],
+  "selection": "conditional",
+  "responsibility": "Data access, usage, privacy and quality decisions"
+ },
+ {
+  "id": "H12",
+  "type": "human",
+  "role": "Operations Lead",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "sdlc"
+  ],
+  "selection": "conditional",
+  "responsibility": "Deployment authorization and operational readiness"
+ },
+ {
+  "id": "H13",
+  "type": "human",
+  "role": "End User Representative",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "conditional",
+  "responsibility": "User feedback and usability acceptance"
+ },
+ {
+  "id": "H14",
+  "type": "human",
+  "role": "Business Sponsor",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "conditional",
+  "responsibility": "Strategic direction, funding and value realization"
+ },
+ {
+  "id": "B01",
+  "type": "human",
+  "role": "Store Manager",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "domain",
+  "responsibility": "Verify stock and expiry; store execution",
+  "engagement": "Retail example"
+ },
+ {
+  "id": "B02",
+  "type": "human",
+  "role": "Food Safety Officer",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "domain",
+  "responsibility": "Safety clearance and withdrawal",
+  "engagement": "Retail example"
+ },
+ {
+  "id": "B03",
+  "type": "human",
+  "role": "Pricing Authority",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "domain",
+  "responsibility": "Authorize markdowns",
+  "engagement": "Retail example"
+ },
+ {
+  "id": "B04",
+  "type": "human",
+  "role": "Regional Operations Manager",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "domain",
+  "responsibility": "Coordinate stores and priorities",
+  "engagement": "Retail example"
+ },
+ {
+  "id": "B05",
+  "type": "human",
+  "role": "Logistics Manager",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "domain",
+  "responsibility": "Transfer feasibility and capacity",
+  "engagement": "Retail example"
+ },
+ {
+  "id": "B06",
+  "type": "human",
+  "role": "Category / Buying Manager",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "domain",
+  "responsibility": "Demand and category context",
+  "engagement": "Retail example"
+ },
+ {
+  "id": "B07",
+  "type": "human",
+  "role": "Finance Controller",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "domain",
+  "responsibility": "Margin and cost validation",
+  "engagement": "Retail example"
+ },
+ {
+  "id": "B08",
+  "type": "human",
+  "role": "Disposition Approver",
+  "tag": "ASSUMPTION",
+  "source": "workforce_catalogue",
+  "team": [
+   "business"
+  ],
+  "selection": "domain",
+  "responsibility": "Donation or disposal approval",
+  "engagement": "Retail example"
+ },
+ {
+  "id": "AG-1",
+  "type": "agent",
+  "role": "Architecture option agent AG-1",
+  "tag": "ASSUMPTION",
+  "owner_role": "Returns operations team",
+  "purpose": "Supports OPT-A, OPT-B, OPT-C; recommends within the AI boundary",
+  "tier": "recommend",
+  "reads": [
+   "condition evidence",
+   "return notes"
+  ],
+  "writes": [
+   "recommendation"
+  ],
+  "never_do": [
+   "certify product safety",
+   "override refund entitlements",
+   "approve a final disposition"
+  ],
+  "escalation": "Named human owner reviews every recommendation before action",
+  "audit_evidence": "Recommendation retained with the human decision record",
+  "source": "A3_options"
+ },
+ {
+  "id": "AG-2",
+  "type": "agent",
+  "role": "Architecture option agent AG-2",
+  "tag": "ASSUMPTION",
+  "owner_role": "Returns operations team",
+  "purpose": "Supports OPT-B, OPT-C; recommends within the AI boundary",
+  "tier": "recommend",
+  "reads": [
+   "condition evidence",
+   "return notes"
+  ],
+  "writes": [
+   "recommendation"
+  ],
+  "never_do": [
+   "certify product safety",
+   "override refund entitlements",
+   "approve a final disposition"
+  ],
+  "escalation": "Named human owner reviews every recommendation before action",
+  "audit_evidence": "Recommendation retained with the human decision record",
+  "source": "A3_options"
+ },
+ {
+  "id": "AG-3",
+  "type": "agent",
+  "role": "Architecture option agent AG-3",
+  "tag": "ASSUMPTION",
+  "owner_role": "Returns operations team",
+  "purpose": "Supports OPT-C; recommends within the AI boundary",
+  "tier": "recommend",
+  "reads": [
+   "condition evidence",
+   "return notes"
+  ],
+  "writes": [
+   "recommendation"
+  ],
+  "never_do": [
+   "certify product safety",
+   "override refund entitlements",
+   "approve a final disposition"
+  ],
+  "escalation": "Named human owner reviews every recommendation before action",
+  "audit_evidence": "Recommendation retained with the human decision record",
+  "source": "A3_options"
+ }
+]

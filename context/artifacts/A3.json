@@ -1,0 +1,150 @@
+{
+ "options": [
+  {
+   "id": "OPT-A",
+   "name": "Store-first assisted triage with human gate for safety-critical outcomes",
+   "decision_path": "Route apparel, small electronics, homeware and personal-care returns to store teams first for fast visual triage, then escalate incomplete or inconsistent cases to qualified human checks before any resale or refund-impacting disposition is finalized. This follows the case’s 80-store + e-commerce footprint and the 24% incomplete/inconsistent condition cohort, but keeps product safety and refund entitlements with people.",
+   "trace": [
+    "W1",
+    "BN-1",
+    "BN-2",
+    "SH-1",
+    "SH-2",
+    "SH-3",
+    "SH-4",
+    "SH-5"
+   ],
+   "ai_role": "Assist store associates by extracting themes from return notes, comparing descriptions to item records, and doing synthetic image categorisation to pre-fill an inspection queue; AI does not certify safety or approve resale.",
+   "why_ai": {
+    "non_ai_alternative": "Manual inspection at the store counter using checklists, photos and policy references.",
+    "differentiator": "AI reduces re-keying and speeds first-pass sorting for the 14,000 weekly returns, especially the 24% with weak condition information, while final decisions stay with returns, quality and product-safety staff.",
+    "feasibility": "The case explicitly allows AI to extract themes, compare descriptions, assist synthetic image categorisation and simulate economics, and store teams already sit close to the item at receipt."
+   },
+   "agents": [
+    {
+     "id": "AG-1",
+     "tier": "recommend"
+    }
+   ],
+   "data_needs": [
+    "Store-capture photos, accessory checklist results and condition notes for each return",
+    "Approved per-group store inspection rules for apparel, small electronics, homeware and personal care",
+    "Human-check thresholds for incomplete or inconsistent condition information"
+   ],
+   "cost_drivers": [
+    "More store handling touches across 80 stores",
+    "Training and exception management for store associates",
+    "Potential duplication if cases are rechecked centrally",
+    "Downside: local variation can persist if store compliance is uneven"
+   ],
+   "reversal_trigger": "If store assessments diverge materially by site or if safety-critical categories are being routed without qualified human checks, shift those groups to centralized or hybrid assessment.",
+   "respects_ai_boundary": true
+  },
+  {
+   "id": "OPT-B",
+   "name": "Centralized assessment hub with AI pre-screen and specialist human adjudication",
+   "decision_path": "Send all returns to a central assessment flow where AI pre-screens condition evidence, clusters similar cases and prioritizes the 24% incomplete/inconsistent cohort for qualified human review before any disposition. This maximizes consistency across the four product groups and concentrates safety decisions with the named human authorities.",
+   "trace": [
+    "W1",
+    "BN-1",
+    "BN-2",
+    "SH-1",
+    "SH-2",
+    "SH-3",
+    "SH-4",
+    "SH-5"
+   ],
+   "ai_role": "AI performs evidence triage, theme extraction, description comparison and synthetic image categorisation; it also simulates economics to suggest the next best recovery route, but humans approve safety and resale.",
+   "why_ai": {
+    "non_ai_alternative": "A fully manual central inspection team using photos, checklists and policy tables.",
+    "differentiator": "AI can narrow the workload before specialists touch it, which matters when 14,000 returns per week include a large unreliable-data cohort and the case prohibits AI from certifying safety.",
+    "feasibility": "The case already separates image, checklist and inspection data, and centralized routing aligns with the need for a shared decision framework across apparel, small electronics, homeware and personal care."
+   },
+   "agents": [
+    {
+     "id": "AG-1",
+     "tier": "recommend"
+    },
+    {
+     "id": "AG-2",
+     "tier": "recommend"
+    }
+   ],
+   "data_needs": [
+    "A central queue that joins photos, reasons, accessory checks and inspection results",
+    "Policy rules by product group and disposition outcome",
+    "Named human approvers for safety, quality and resale decisions"
+   ],
+   "cost_drivers": [
+    "Transporting returns away from stores to the hub",
+    "Central staffing and queue management",
+    "Latency for customer refunds while items travel to the hub",
+    "Downside: stronger control can slow simple, low-risk apparel and homeware returns"
+   ],
+   "reversal_trigger": "If refund delays or transport cost outweigh the benefit of consistency, move low-risk groups back to store-first or hybrid handling.",
+   "respects_ai_boundary": true
+  },
+  {
+   "id": "OPT-C",
+   "name": "Hybrid triage: store-first for low-risk recovery, central review for exception and safety bands",
+   "decision_path": "Use stores for fast triage and immediate capture of evidence on low-risk apparel and homeware, but route small electronics and personal care, plus any incomplete or inconsistent cases, to a centralized human-reviewed exception path. This creates different decision paths by risk band while preserving a single common assessment context.",
+   "trace": [
+    "W1",
+    "BN-1",
+    "BN-2",
+    "SH-1",
+    "SH-2",
+    "SH-3",
+    "SH-4",
+    "SH-5"
+   ],
+   "ai_role": "AI acts as a routing copilot that ranks cases, flags missing evidence, compares descriptions to item masters and helps build an exception queue; it never makes the final safety, refund or resale decision.",
+   "why_ai": {
+    "non_ai_alternative": "Rules-only routing with manual review queues and no AI assistance.",
+    "differentiator": "AI is useful here because the case has a high-volume weekly intake, four distinct product groups and a known 24% unreliable-data cohort; the differentiator is faster triage rather than autonomous disposition.",
+    "feasibility": "The case permits AI to extract themes, compare descriptions and assist image categorisation, which fits a hybrid design where people remain the decision makers for safety-critical outcomes."
+   },
+   "agents": [
+    {
+     "id": "AG-1",
+     "tier": "recommend"
+    },
+    {
+     "id": "AG-2",
+     "tier": "recommend"
+    },
+    {
+     "id": "AG-3",
+     "tier": "recommend"
+    }
+   ],
+   "data_needs": [
+    "Per-group risk rules for apparel, small electronics, homeware and personal care",
+    "A shared evidence record that follows the item from store or e-commerce intake to final disposition",
+    "Qualified human check thresholds for small electronics and personal care"
+   ],
+   "cost_drivers": [
+    "Process design across two hand-offs instead of one",
+    "Complex exception rules that must be maintained by quality and product-safety teams",
+    "Possible inconsistency if stores over- or under-escalate",
+    "Downside: governance is more complex, but it is the best fit if the retailer wants consistency without sending every return to the hub"
+   ],
+   "reversal_trigger": "If the hybrid rules create too many exceptions or inconsistent judgments, simplify by pushing more categories to centralized review.",
+   "respects_ai_boundary": true
+  }
+ ],
+ "rejected_ai_steps": [
+  {
+   "step": "Autonomous resale certification from photos and condition text",
+   "why": "The case boundary explicitly says AI may not certify product safety or override refund entitlements, so final resale decisions must remain with qualified human checks where required."
+  },
+  {
+   "step": "AI setting refund entitlement outcomes",
+   "why": "Refund rights are reserved to people in the case, and AI can only assist with themes, comparison and categorisation."
+  },
+  {
+   "step": "AI-only disposition without human escalation for personal care or small electronics",
+   "why": "The case requires a qualified human check where the framework specifies it, and personal care is the highest-caution area under the working assumption."
+  }
+ ]
+}

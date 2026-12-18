@@ -1,0 +1,53 @@
+# Four envelopes, total must be exactly 5000 cents. Reserve is never spendable.
+envelopes:
+  explore:  {cents: 1000, spendable: true}
+  build:    {cents: 2500, spendable: true}
+  validate: {cents: 1000, spendable: true}
+  reserve:  {cents: 500,  spendable: false}
+
+safety_factor_default: 1.5
+safety_factor_cap: 4.0
+a6c_call_ceiling_cents: 40
+a6c_build_margin_cents: 50
+a6c_warn_calls: 15
+merge_resolver_ceiling_cents: 20
+embeddings_min_build_remaining_cents: 800
+a1a_second_family_max_explore_cents: 300
+alert_fraction: 0.8
+
+# Bottom-up plan (planning figures, not caps). Cents.
+agents:
+  A1a:        {phase: explore,  calls: 1, in_tokens: 18000, out_tokens: 1500, diet: 8,   stress: 16}
+  A1a_second: {phase: explore,  calls: 1, in_tokens: 18000, out_tokens: 1500, diet: 8,   stress: 16}
+  A1b:        {phase: explore,  calls: 1, in_tokens: 8000,  out_tokens: 2500, diet: 6,   stress: 16}
+  A1c:        {phase: explore,  calls: 0, in_tokens: 0,     out_tokens: 0,    diet: 0,   stress: 0}
+  A2a:        {phase: explore,  calls: 1, in_tokens: 6000,  out_tokens: 1500, diet: 4,   stress: 14}
+  A2b:        {phase: explore,  calls: 1, in_tokens: 8000,  out_tokens: 1500, diet: 5,   stress: 14}
+  A2c:        {phase: explore,  calls: 1, in_tokens: 6000,  out_tokens: 1500, diet: 4,   stress: 14}
+  A2:         {phase: explore,  calls: 1, in_tokens: 10000, out_tokens: 2500, diet: 7,   stress: 16}
+  A2_revisions: {phase: explore, calls: 2, in_tokens: 10000, out_tokens: 2500, diet: 14, stress: 32}
+  A3:         {phase: build,    calls: 1, in_tokens: 10000, out_tokens: 2500, diet: 7,   stress: 16}
+  A4:         {phase: build,    calls: 1, in_tokens: 10000, out_tokens: 2500, diet: 7,   stress: 16}
+  A5:         {phase: build,    calls: 1, in_tokens: 12000, out_tokens: 2500, diet: 8,   stress: 16}
+  A6a:        {phase: build,    calls: 1, in_tokens: 14000, out_tokens: 2500, diet: 9,   stress: 16}
+  A6b:        {phase: build,    calls: 1, in_tokens: 8000,  out_tokens: 1000, diet: 5,   stress: 15}
+  embeddings: {phase: build,    calls: 1, in_tokens: 0,     out_tokens: 0,    diet: 50,  stress: 100}
+  A6c:        {phase: build,    calls: 15, in_tokens: 0,    out_tokens: 0,    diet: 300, stress: 600}
+  merge_resolver: {phase: build, calls: 1, in_tokens: 4000, out_tokens: 1500, diet: 0,  stress: 20}
+  A6d:        {phase: validate, calls: 1, in_tokens: 6000,  out_tokens: 1500, diet: 5,   stress: 14}
+  A6e:        {phase: validate, calls: 1, in_tokens: 10000, out_tokens: 1500, diet: 7,   stress: 15}
+  A6f:        {phase: validate, calls: 1, in_tokens: 6000,  out_tokens: 1500, diet: 5,   stress: 14}
+  A7:         {phase: validate, calls: 1, in_tokens: 10000, out_tokens: 2500, diet: 7,   stress: 16}
+  A8:         {phase: validate, calls: 4, in_tokens: 34000, out_tokens: 6000, diet: 77,  stress: 120}
+  A9:         {phase: validate, calls: 4, in_tokens: 8000,  out_tokens: 2000, diet: 20,  stress: 60}
+  A10:        {phase: validate, calls: 1, in_tokens: 20000, out_tokens: 3000, diet: 10,  stress: 21}
+  A8_extra:   {phase: validate, calls: 1, in_tokens: 34000, out_tokens: 6000, diet: 19,  stress: 30}
+
+# Soft clock in minutes (warnings only).
+clock:
+  selection_d1: 45
+  d2: 35
+  d3: 30
+  d4: 90
+  d5: 25
+  pack: 15

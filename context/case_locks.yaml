@@ -1,0 +1,35 @@
+case_id: case-retail
+case_title: Returns-to-Resale & Circular Product Recovery
+confirmed_by: cursor-actual
+confirmed_at: '2026-12-11T05:21:04.445+00:00'
+override: true
+override_reason: 'Current knowhow of the team on this use case of Returns. '
+n_of_m: 'Design a decision framework for four sample product groups: apparel, small
+ electronics, homeware and personal-care products; compare store-first, centralised
+ or hybrid assessment'
+capacity_limit: Four sample product groups stated; no assessor capacity limit stated
+hard_constraints:
+- AI must not certify product safety or override refund entitlements
+- Qualified human check required where the framework specifies it
+- Do not assume every return should be resold
+ai_boundary: AI may extract themes, compare descriptions, assist synthetic image categorisation
+ and simulate economics; operations, quality and product-safety staff make final
+ refund and resale decisions.
+figures:
+- 80 stores plus e-commerce channel (FACT, case-stated)
+- 14,000 returns per week (FACT, case-stated)
+- 24% of returns arrive with incomplete or inconsistent condition information (ASSUMPTION,
+ case says assume)
+open_questions:
+- id: OQ-JUR
+  topic: Jurisdiction and consumer/refund and product-safety law
+  gap: The case does not state jurisdiction or applicable safety regimes per product
+    group.
+  owner_role: Product safety and customer-service teams
+  working_assumption: Apply the retailer's existing disposition and refund policies,
+    with personal-care treated as highest caution.
+  impact_if_wrong: An item could be routed to resale unlawfully or unsafely.
+  validation_point: Product-safety owner approves per-group rules before W3 workflow
+    is frozen.
+  status: open
+  resolution: null

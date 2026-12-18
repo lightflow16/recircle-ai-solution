@@ -1,0 +1,1391 @@
+{
+ "source": "inputs_from_team/Adaptive_Human_AI_Workforce_Catalogue_v2.xlsx",
+ "human_target": 4,
+ "roles": [
+  {
+   "id": "H01",
+   "role": "Product Owner",
+   "kind": "human",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "selection": "core",
+   "responsibility": "Business objectives, prioritization, scope and acceptance",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "H02",
+   "role": "Engineering Manager",
+   "kind": "human",
+   "teams": [
+    "sdlc"
+   ],
+   "selection": "core",
+   "responsibility": "Delivery ownership, workforce approval and escalation",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "H03",
+   "role": "Solution Architect",
+   "kind": "human",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "selection": "core",
+   "responsibility": "Architecture direction, technical decisions and design approval",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "H04",
+   "role": "Quality & Governance Lead",
+   "kind": "human",
+   "teams": [
+    "sdlc"
+   ],
+   "selection": "core",
+   "responsibility": "Independent assurance, risk acceptance and release approval within authority",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "H13",
+   "role": "End User Representative",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "conditional",
+   "responsibility": "User feedback and usability acceptance",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "A02",
+   "role": "Business Analyst",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Discovery, pain analysis and requirements"
+  },
+  {
+   "id": "A04",
+   "role": "Innovation Consultant",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering"
+   ],
+   "selection": "activated",
+   "responsibility": "Ideation and opportunity analysis"
+  },
+  {
+   "id": "A05",
+   "role": "Solution Architect",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Architecture alternatives and trade-offs"
+  },
+  {
+   "id": "A03",
+   "role": "Domain Research Analyst",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering"
+   ],
+   "selection": "activated",
+   "responsibility": "Domain research and contextual knowledge"
+  },
+  {
+   "id": "A08",
+   "role": "UX/UI Designer",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Journeys, wireframes and interaction design"
+  },
+  {
+   "id": "A13",
+   "role": "Quality Engineer",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Test design, automation and regression"
+  },
+  {
+   "id": "A20",
+   "role": "Business Value Analyst",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "KPI modelling and business impact"
+  },
+  {
+   "id": "A23",
+   "role": "Business Simulation Engineer",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering"
+   ],
+   "selection": "activated",
+   "responsibility": "Scenario modelling, what-if analysis and process simulation"
+  },
+  {
+   "id": "A01",
+   "role": "Engineering Supervisor",
+   "kind": "ai",
+   "teams": [
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Planning, decomposition, orchestration and adaptive execution"
+  },
+  {
+   "id": "A17",
+   "role": "DevOps Engineer",
+   "kind": "ai",
+   "teams": [
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Git, CI/CD and deployment"
+  },
+  {
+   "id": "A18",
+   "role": "LLMOps & Reliability Engineer",
+   "kind": "ai",
+   "teams": [
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Observability, model optimization and reliability"
+  },
+  {
+   "id": "A19",
+   "role": "Technical Writer",
+   "kind": "ai",
+   "teams": [
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Documentation and artifact consolidation"
+  },
+  {
+   "id": "A06",
+   "role": "Technical Architect",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "HLD, LLD and integration specifications"
+  },
+  {
+   "id": "A07",
+   "role": "AI Architect",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "AI patterns and model suitability"
+  },
+  {
+   "id": "A21",
+   "role": "Operations Research & Optimization Engineer",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering"
+   ],
+   "selection": "activated",
+   "responsibility": "Constrained allocation, objective functions, feasibility and optimization"
+  },
+  {
+   "id": "A14",
+   "role": "AI Evaluation Engineer",
+   "kind": "ai",
+   "teams": [
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "AI accuracy, grounding and robustness"
+  },
+  {
+   "id": "A15",
+   "role": "Security Engineer",
+   "kind": "ai",
+   "teams": [
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Threat analysis, testing and remediation"
+  },
+  {
+   "id": "A16",
+   "role": "Responsible AI & Governance Analyst",
+   "kind": "ai",
+   "teams": [
+    "sdlc"
+   ],
+   "selection": "activated",
+   "responsibility": "Policy validation and governance evidence"
+  },
+  {
+   "id": "A22",
+   "role": "Data Scientist",
+   "kind": "ai",
+   "teams": [
+    "solution_engineering"
+   ],
+   "selection": "activated",
+   "responsibility": "Forecasting, statistics, uncertainty and model validation"
+  },
+  {
+   "id": "SH-1",
+   "role": "Returns operations team",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "FACT"
+  },
+  {
+   "id": "SH-2",
+   "role": "Quality team",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "FACT"
+  },
+  {
+   "id": "SH-3",
+   "role": "Product safety team",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "FACT"
+  },
+  {
+   "id": "SH-4",
+   "role": "Merchandising team",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "FACT"
+  },
+  {
+   "id": "SH-5",
+   "role": "Customer-service teams",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "FACT"
+  },
+  {
+   "id": "SH-6",
+   "role": "Team 15",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "SH-7",
+   "role": "Sceptical customer executive",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "SH-8",
+   "role": "Industry/domain expert",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "SH-9",
+   "role": "Risk & compliance officer",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "SH-10",
+   "role": "Accountable implementation leader",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "SH-11",
+   "role": "Steering committee members",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "ASSUMPTION"
+  },
+  {
+   "id": "SH-12",
+   "role": "CXO",
+   "kind": "human",
+   "teams": [
+    "business"
+   ],
+   "selection": "case",
+   "responsibility": "Named on the confirmed case",
+   "tag": "ASSUMPTION"
+  }
+ ],
+ "pairings": [
+  {
+   "person_id": "H01",
+   "person": "Product Owner",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A04",
+     "role": "Innovation Consultant"
+    },
+    {
+     "id": "A05",
+     "role": "Solution Architect"
+    },
+    {
+     "id": "A20",
+     "role": "Business Value Analyst"
+    },
+    {
+     "id": "A23",
+     "role": "Business Simulation Engineer"
+    }
+   ],
+   "evidence_support": false
+  },
+  {
+   "person_id": "H02",
+   "person": "Engineering Manager",
+   "teams": [
+    "sdlc"
+   ],
+   "agents": [
+    {
+     "id": "A01",
+     "role": "Engineering Supervisor"
+    },
+    {
+     "id": "A17",
+     "role": "DevOps Engineer"
+    },
+    {
+     "id": "A18",
+     "role": "LLMOps & Reliability Engineer"
+    },
+    {
+     "id": "A19",
+     "role": "Technical Writer"
+    }
+   ],
+   "evidence_support": false
+  },
+  {
+   "person_id": "H03",
+   "person": "Solution Architect",
+   "teams": [
+    "solution_engineering",
+    "sdlc"
+   ],
+   "agents": [
+    {
+     "id": "A05",
+     "role": "Solution Architect"
+    },
+    {
+     "id": "A06",
+     "role": "Technical Architect"
+    },
+    {
+     "id": "A07",
+     "role": "AI Architect"
+    },
+    {
+     "id": "A21",
+     "role": "Operations Research & Optimization Engineer"
+    }
+   ],
+   "evidence_support": false
+  },
+  {
+   "person_id": "H04",
+   "person": "Quality & Governance Lead",
+   "teams": [
+    "sdlc"
+   ],
+   "agents": [
+    {
+     "id": "A13",
+     "role": "Quality Engineer"
+    },
+    {
+     "id": "A14",
+     "role": "AI Evaluation Engineer"
+    },
+    {
+     "id": "A15",
+     "role": "Security Engineer"
+    },
+    {
+     "id": "A16",
+     "role": "Responsible AI & Governance Analyst"
+    }
+   ],
+   "evidence_support": false
+  },
+  {
+   "person_id": "H13",
+   "person": "End User Representative",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A08",
+     "role": "UX/UI Designer"
+    },
+    {
+     "id": "A13",
+     "role": "Quality Engineer"
+    }
+   ],
+   "evidence_support": false
+  },
+  {
+   "person_id": "SH-1",
+   "person": "Returns operations team",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-2",
+   "person": "Quality team",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-3",
+   "person": "Product safety team",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-4",
+   "person": "Merchandising team",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-5",
+   "person": "Customer-service teams",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-6",
+   "person": "Team 15",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-7",
+   "person": "Sceptical customer executive",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-8",
+   "person": "Industry/domain expert",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-9",
+   "person": "Risk & compliance officer",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-10",
+   "person": "Accountable implementation leader",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-11",
+   "person": "Steering committee members",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  },
+  {
+   "person_id": "SH-12",
+   "person": "CXO",
+   "teams": [
+    "business"
+   ],
+   "agents": [
+    {
+     "id": "A02",
+     "role": "Business Analyst"
+    },
+    {
+     "id": "A03",
+     "role": "Domain Research Analyst"
+    },
+    {
+     "id": "A22",
+     "role": "Data Scientist"
+    }
+   ],
+   "evidence_support": true
+  }
+ ],
+ "raci": [
+  {
+   "activity": "Initiation: Problem selection",
+   "phase": "Initiation",
+   "accountable": "H01",
+   "responsible": [
+    "A02",
+    "A04",
+    "A05"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H05",
+    "H06"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "Solution Engineering: Business discovery",
+   "phase": "Solution Engineering",
+   "accountable": "H01",
+   "responsible": [
+    "A02",
+    "A03"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H05",
+    "H06"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "Solution Engineering: Innovation and ideation",
+   "phase": "Solution Engineering",
+   "accountable": "H01",
+   "responsible": [
+    "A04",
+    "A07"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H05",
+    "H06"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "Solution Engineering: Architecture decision",
+   "phase": "Solution Engineering",
+   "accountable": "H03",
+   "responsible": [
+    "A05",
+    "A06",
+    "A07"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H08",
+    "H09"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "Solution Engineering: Future-state design",
+   "phase": "Solution Engineering",
+   "accountable": "H03",
+   "responsible": [
+    "A02",
+    "A05",
+    "A08"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H08",
+    "H09"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "Solution Engineering: POC strategy",
+   "phase": "Solution Engineering",
+   "accountable": "H03",
+   "responsible": [
+    "A05",
+    "A13",
+    "A20"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H08",
+    "H09"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "SDLC: Engineering planning",
+   "phase": "SDLC",
+   "accountable": "H02",
+   "responsible": [
+    "A01"
+   ],
+   "consulted": [
+    "H13"
+   ],
+   "informed": [],
+   "pending_consult": [
+    "H12"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "SDLC: Requirements engineering",
+   "phase": "SDLC",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H05",
+    "H06"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "SDLC: Detailed design",
+   "phase": "SDLC",
+   "accountable": "H03",
+   "responsible": [
+    "A06",
+    "A07",
+    "A10"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H08",
+    "H09"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "SDLC: UX and UI engineering",
+   "phase": "SDLC",
+   "accountable": "H01",
+   "responsible": [
+    "A08"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H05",
+    "H06"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "SDLC: Development",
+   "phase": "SDLC",
+   "accountable": "H02",
+   "responsible": [
+    "A09",
+    "A11",
+    "A12"
+   ],
+   "consulted": [
+    "H13"
+   ],
+   "informed": [],
+   "pending_consult": [
+    "H12"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "SDLC: Continuous integration",
+   "phase": "SDLC",
+   "accountable": "H02",
+   "responsible": [
+    "A17",
+    "A09"
+   ],
+   "consulted": [
+    "H13"
+   ],
+   "informed": [],
+   "pending_consult": [
+    "H12"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "SDLC: Quality engineering",
+   "phase": "SDLC",
+   "accountable": "H04",
+   "responsible": [
+    "A13",
+    "A14"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H10",
+    "H11"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "SDLC: Security and governance",
+   "phase": "SDLC",
+   "accountable": "H04",
+   "responsible": [
+    "A15",
+    "A16"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H10",
+    "H11"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "SDLC: Deployment and operations",
+   "phase": "SDLC",
+   "accountable": "H02",
+   "responsible": [
+    "A17",
+    "A18"
+   ],
+   "consulted": [
+    "H13"
+   ],
+   "informed": [],
+   "pending_consult": [
+    "H12"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "Validation and closure: Business validation",
+   "phase": "Validation and closure",
+   "accountable": "H01",
+   "responsible": [
+    "A13",
+    "A20"
+   ],
+   "consulted": [],
+   "informed": [],
+   "pending_consult": [
+    "H05",
+    "H06"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "Validation and closure: Delivery and risk planning",
+   "phase": "Validation and closure",
+   "accountable": "H02",
+   "responsible": [
+    "A01",
+    "A05",
+    "A16"
+   ],
+   "consulted": [
+    "H13"
+   ],
+   "informed": [],
+   "pending_consult": [
+    "H12"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "Validation and closure: Engineering closure",
+   "phase": "Validation and closure",
+   "accountable": "H02",
+   "responsible": [
+    "A19",
+    "A01"
+   ],
+   "consulted": [
+    "H13"
+   ],
+   "informed": [],
+   "pending_consult": [
+    "H12"
+   ],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Returns operations team",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-1"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Quality team",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-2"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Product safety team",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-3"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Merchandising team",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-4"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Customer-service teams",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-5"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Team 15",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-6"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Sceptical customer executive",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-7"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Industry/domain expert",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-8"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Risk & compliance officer",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-9"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Accountable implementation leader",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-10"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: Steering committee members",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-11"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  },
+  {
+   "activity": "Case role: CXO",
+   "phase": "business",
+   "accountable": "H01",
+   "responsible": [
+    "A02"
+   ],
+   "consulted": [
+    "SH-12"
+   ],
+   "informed": [],
+   "pending_consult": [],
+   "valid": true
+  }
+ ],
+ "raci_ok": true,
+ "discovery": [
+  {
+   "id": "ownership",
+   "question": "Who owns outcomes?",
+   "status": "case",
+   "evidence": "leader"
+  },
+  {
+   "id": "process",
+   "question": "Who owns each process?",
+   "status": "case",
+   "evidence": "process"
+  },
+  {
+   "id": "execution",
+   "question": "Who performs actions?",
+   "status": "case",
+   "evidence": "staff"
+  },
+  {
+   "id": "authority",
+   "question": "Who approves or overrides?",
+   "status": "case",
+   "evidence": "approv"
+  },
+  {
+   "id": "expertise",
+   "question": "What specialist knowledge is needed?",
+   "status": "case",
+   "evidence": "sme"
+  },
+  {
+   "id": "data",
+   "question": "Who authorizes data use?",
+   "status": "interview",
+   "evidence": "data"
+  },
+  {
+   "id": "risk",
+   "question": "Who owns adverse outcomes?",
+   "status": "case",
+   "evidence": "risk"
+  },
+  {
+   "id": "compliance",
+   "question": "Which qualified authority is required?",
+   "status": "interview",
+   "evidence": "regulat"
+  },
+  {
+   "id": "exceptions",
+   "question": "Who handles escalations?",
+   "status": "interview",
+   "evidence": "exception"
+  },
+  {
+   "id": "acceptance",
+   "question": "Who accepts outcomes?",
+   "status": "case",
+   "evidence": "success"
+  },
+  {
+   "id": "users",
+   "question": "Who interacts with solution?",
+   "status": "case",
+   "evidence": "customer"
+  },
+  {
+   "id": "engineering",
+   "question": "What skills are needed?",
+   "status": "interview",
+   "evidence": "system"
+  }
+ ],
+ "gaps": [],
+ "enough": true,
+ "kpis": [
+  {
+   "name": "Share of returns with complete and consistent condition data",
+   "baseline": "76",
+   "target": "90",
+   "source_status": "assumed",
+   "grounded": true,
+   "moves": true
+  },
+  {
+   "name": "Reduction in safety-related incidents from returned products",
+   "baseline": "Unknown - no baseline provided",
+   "target": "50% reduction from pre-implementation period",
+   "source_status": "unknown",
+   "grounded": true,
+   "moves": false
+  },
+  {
+   "name": "Consistency score of inspection grading across returns",
+   "baseline": "Unknown",
+   "target": "80+",
+   "source_status": "unknown",
+   "grounded": true,
+   "moves": false
+  },
+  {
+   "name": "Resale revenue uplift via AI-driven disposition and pricing",
+   "baseline": "No quantitative baseline available",
+   "target": "10% uplift",
+   "source_status": "unknown",
+   "grounded": true,
+   "moves": false
+  },
+  {
+   "name": "Customer satisfaction rating on returns experience",
+   "baseline": "Baseline not stated; assumed mid-range",
+   "target": "Increase by 15 points",
+   "source_status": "assumed",
+   "grounded": true,
+   "moves": false
+  }
+ ],
+ "customer_journey": true,
+ "measurable_move": true,
+ "ungrounded": [],
+ "decision_units": {
+  "present": true,
+  "rows": 100
+ },
+ "interviewed": [
+  "P-1",
+  "P-2",
+  "P-3",
+  "P-4",
+  "P-5"
+ ],
+ "rules_fired": [
+  "experience"
+ ],
+ "independence_reviewer": "H04"
+}

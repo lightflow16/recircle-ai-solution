@@ -1,0 +1,1526 @@
+D2 · ReCircle AI | Architecture Options & Decision
+✦
+D2 · RECIRCLE AI · ARCHITECTURE OPTIONS & DECISION
+Expand all (12)
+Collapse all
+Print / PDF
+CASE B · 11 DEC 2026
+ReCircle AI · Architecture Options & Decision
+Retail returns-to-resale and circular product recovery · Three architecture options · Hybrid recommended conditionally · D1 approval acknowledged
+Selected: Option 3 · Product- & Return-Aware Hybrid AI
+14,000 Returns / Week · 80 Stores + E-Commerce
+Deterministic Gates + Human-in-the-Loop
+12-Section Accordion Architecture
+01 · Executive Decision B…
+02 · Business Context
+03 · Architecture Drivers
+04 · Credible Architectur…
+05 · Comparative Capability
+06 · Decision Criteria
+07 · Evidence Confidence
+08 · Business Value
+09 · Recommended Target B…
+10 · Decision Implications
+11 · Architecture Decisio…
+12 · Analytical Evidence
+01
+D2 / 01 OF 12
+Executive Decision Brief
+Use the return reason and product category to choose the right intelligence path; govern every route centrally.
+RECOMMENDATION
+Option 3
+Product- and Return-Aware Hybrid AI
+CASE SCALE
+14,000/week
+80 stores + e-commerce
+EVIDENCE GAP
+24%
+3,360 returns/week, derived
+Option
+Design-level range /100
+Decision
+1 — Store-first
+59.2–68.8
+Credible baseline
+2 — Central agentic
+64.6–74.2
+Alternative
+3 — Hybrid
+67.0–76.6
+Conditional recommendation
+Option 3 combines local qualified physical inspection, centralized policy and enterprise visibility, with conventional AI-assisted workflows for standard returns, bounded multi-agent coordination for recovery opportunities, and specialist-led processing for restricted or disputed cases. Apparel is the flagship POC; the enterprise design covers all four case categories.
+Human direction: user endorsed the product/return-aware hybrid approach. Formal D2 quality evaluation and approved D1 artifact reconciliation remain pending. Scores are provisional design judgments; ranges overlap and do not prove superiority.
+D2 · ARCHITECTURE OPTIONS & DECISION
+01 / 12
+02
+D2 / 02 OF 12
+Business Context & Prioritized Pain Points
+The operating problem is fragmented evidence and inconsistent disposition—not simply slow returns.
+Current-state ecosystem (case-derived conceptual view)
+Current-state ecosystem (case-derived conceptual view)
+01
+Customer channels
+Store returns
+Online returns / collection
+02
+Fragmented
+assessment
+Store teams
+Returns centres
+Merchandising
+03
+Evidence gaps
+Unlinked photos / checklists
+Variable condition notes
+Missing safety checks
+04
+Outcome
+fragmentation
+Resale / repair decisions
+Supplier / recycling routes
+Refund status and disputes
+Conceptual as-is based on Case B; existing applications, process timing and site-level volumes have not been discovered.
+ID
+Pain / case evidence
+Business consequence
+Priority hypothesis
+P1
+Inconsistent return reasons and notes
+Similar items get different routes
+High
+P2
+Photos, checklists and inspections disconnected
+Decisions difficult to justify
+High
+P3
+Safety and hygiene rules missed
+Unsafe resale risk
+Critical
+P4
+Recovery value separated from costs
+Local speed can destroy net value
+High
+P5
+Limited refund and assessment visibility
+Customer disputes
+High
+Success measures
+Measure
+Definition / measurement approach
+Assessor agreement
+Pairs agreeing on condition and disposition ÷ independently assessed pairs; report by category
+Net recovery
+Realized proceeds / credits less inspection, repair, handling and transport costs per eligible item
+Unnecessary disposal / reinspection
+Adjudicated avoidable cases ÷ eligible cohort
+Decision traceability
+Refund and recovery decisions linked to evidence, policy and authorizer ÷ applicable decisions
+Avoidable disputes
+Adjudicated inspection-related disputes ÷ returns; compare matched cohorts
+Safety
+Mandatory qualified checks completed before any permitted release; no unsafe release
+Baseline values except case scale and condition-information gap are unknown. No quantified improvement is presented as fact.
+D2 · ARCHITECTURE OPTIONS & DECISION
+02 / 12
+03
+D2 / 03 OF 12
+Architecture Drivers, Innovation & Mandatory Constraints
+Safety and refund rights are non-compensatory constraints, not scoring trade-offs.
+Driver
+Architecture requirement
+Acceptance evidence
+D01 / P1
+Common category-specific condition criteria
+Same evidence produces consistent recommendation
+D02 / P2
+Linked return ID, photos, notes, physical findings
+Evidence and decision version trace
+D03 / P3
+Policy-controlled eligibility and qualified review
+Missing mandatory checks block release
+D04 / P4
+Route-level net recovery model
+Cost/proceeds assumptions explicit and reproducible
+D05 / P5
+Omnichannel status and refund separation
+Customer sees preliminary vs authorized status
+D06
+Four categories and four routes
+Category/route scenarios plus negative tests
+Non-negotiable controls — identical for all three options
+Control
+Design for all three options
+Verification
+C01
+AI cannot certify safety; required physical/functional checks by qualified humans
+Design addressed; execution untested
+C02
+Refund entitlement independent of AI grade and recovery economics
+Design addressed; execution untested
+C03
+No resale or unsafe handling without applicable eligibility and authorization
+Design addressed; execution untested
+C04
+Uncertainty or conflicting evidence triggers hold/escalation
+Design addressed; execution untested
+C05
+Evidence, policy/model versions, approval and outcome audit
+Design addressed; execution untested
+C06
+Protect customer data; minimize model inputs; approved model access
+Proposed design; environment unverified
+Innovation extension (proposed; not a market-first claim)
+Evidence-seeking circular recovery
+Evidence-seeking circular recovery
+01
+Product
+intelligence
+Multimodal condition signals
+Return evidence completeness
+02
+Decision
+intelligence
+Compare permitted routes
+Identify optional evidence worth obtaining
+03
+Assurance
+Mandatory checks always enforced
+Qualified human approves actual evidence
+04
+Outcome learning
+Item recovery passport
+Compare predicted vs realized recovery
+Both alternatives can implement these capabilities. Option 2 offers a shared enterprise implementation; not an exclusive feature.
+Agentic design drivers
+Driver
+Requirement
+Acceptance evidence
+D07
+Goal-directed specialist delegation with bounded state
+Task trace, structured outputs and explicit escalation
+D08
+Approved knowledge and least-privilege tools
+Policy references, denied unauthorized calls
+D09
+Bounded execution and controlled side effects
+Timeout, budget, retry, approval and replay tests
+Hybrid-specific drivers
+ID
+Driver
+Validation
+D10
+Product category + return reason route selection
+Same facts and policy select expected path
+D11
+Escalate if evidence changes; never bypass mandatory checks
+Re-route test; stale approvals invalidated
+D12
+Proportional AI use
+Compare measured calls, cost and latency with Option 2
+D13
+Shared state and controls across all paths
+Same policy version, evidence and authority on every path
+D2 · ARCHITECTURE OPTIONS & DECISION
+03 / 12
+04
+D2 / 04 OF 12
+Credible Architecture Alternatives
+Three credible alternatives with common outcome scope and safeguards; centralization and agentic execution are distinct decisions.
+OPTION 1 • CREDIBLE ALTERNATIVE
+Option 1 — Decentralised Store-first AI Architecture
+1A • Business operating architecture
+1A • Business operating architecture
+01
+Intake
+In-store customer + associate
+Online request + drop-off / collection
+02
+Physical assessment
+Qualified store / collection point
+Escalate to suitable specialist
+03
+Local intelligence
+Local decision workflow
+AI vision / text
+Approved category rules
+04
+Decision authority
+Qualified check & approval
+Independent refund workflow
+05
+Recovery
+Resale
+Repair
+Supplier return
+Recycling
+06
+Enterprise records
+Central return / inventory sync
+Refund / status / audit updates
+Local means decision workflow near the receiving site; the AI model may still be accessed via an approved shared endpoint. Physical tests are never replaced by images.
+1B • Application and AI architecture
+1B • Application and AI architecture
+01
+Experience
+Store inspection app
+E-commerce returns portal
+Specialist review queue
+02
+Local application
+Return intake / evidence
+Local workflow & state
+Escalation adapter
+03
+AI and decisions
+Vision/text extraction
+Category rule evaluation
+Route cost comparison
+04
+Assurance
+Local policy version check
+Qualified authorization
+Fail closed for missing evidence
+05
+Integration & data
+Local working records
+Enterprise API / sync queue
+Central audit repository
+A shared signed policy catalogue can support consistent local execution; version drift and reconciliation still require governance.
+1C • Deployment and trust boundaries
+1C • Deployment and trust boundaries
+01
+Store / collection
+site
+Authenticated inspection client
+Local workflow runtime and encrypted cache
+02
+Controlled
+connectivity
+Authenticated enterprise API
+Retry / idempotency queue
+03
+Enterprise services
+Central records and policy catalogue
+Approved model gateway / inference service
+04
+Authorized
+enterprise targets
+OMS / ERP / WMS
+CRM / refunds
+Audit / monitoring
+Site runtime is a proposed realization, not a requirement of on-device inference. If disconnected, capture drafts only; no release on stale policy or missing authoritative evidence.
+Benefits
+Costs / limitations
+Fast local processing for uncomplicated items
+Training, equipment and version distribution across locations
+Potentially fewer transfers for locally recoverable stock
+Uneven specialist coverage; safe exceptions must be escalated
+Reduced initial central decision-service integration
+Distributed audit, synchronization and local outage recovery
+Site autonomy and customer contact
+Enterprise portfolio optimization harder
+Best fit: qualified local capacity is widespread, return mix is simple, and central integration readiness is low. Site-level controls still must be equivalent to enterprise controls.
+OPTION 2 · CREDIBLE ALTERNATIVE
+Option 2 — Agentic AI Multi-Agent Architecture
+Agentic AI-Powered Omnichannel Returns-to-Resale Orchestration Platform. Central Returns Orchestrator coordinates specialist agents, approved tools, deterministic controls and qualified human approvals. Local capture and physical testing remain at appropriate sites.
+2A · Business operating architecture
+2A · Business operating architecture
+01  Customer channels
+Store associate
+E-commerce / collection
+Customer service
+02  Return evidence
+Common return ID
+Photos / condition / accessories
+Qualified physical inspection
+03  Central intelligence
+Returns Orchestrator
+Specialist agents
+Approved policy and cost data
+04  Authority
+Deterministic eligibility gate
+Qualified human review
+Independent refund authority
+05  Authorized outcomes
+Resale
+Repair
+Supplier return
+Recycling
+06  Enterprise records
+Inventory / return status
+Refund workflow
+Audit and customer update
+Local capture and checks are retained. Central governance does not require all products to move to one warehouse.
+2B · Application and AI architecture
+2B · Application and AI architecture
+01  Experience
+Store inspection app
+E-commerce portal
+Expert workbench
+02  Central orchestration
+Return / evidence API
+Returns Orchestrator
+Durable workflow state
+03  Specialist agents — understanding
+Customer & Order
+Product Inspection
+Safety & Compliance
+04  Specialist agents — recovery
+Recovery Value
+Recovery Routing
+Customer Experience
+05  Trusted intelligence
+Approved LLM / vision
+RAG / structured retrieval
+Deterministic rules / calculator
+06  Decision assurance
+Evidence validation
+Human checkpoint
+Tool permission broker
+07  Enterprise integration
+API gateway / event bus
+Authorized adapters / outbox
+Evidence and audit store
+Agent outputs are advisory and schema-validated. Only approved tool actions can change business state; authoritative records remain in enterprise systems.
+2C · Deployment and trust boundaries
+2C · Deployment and trust boundaries
+01  Channels
+Authenticated store client
+Customer web / mobile
+Specialist workbench
+02  Enterprise access boundary
+Identity / TLS
+API gateway
+Role-based access
+03  Central application boundary
+Orchestrator + agent registry
+Workflow / rules / economics
+Database + evidence + outbox
+04  Separate inference boundary
+Approved LLM / vision gateway
+Minimized evidence / no credentials
+Timeout / fallback
+05  Enterprise destinations
+OMS / ERP / WMS
+CRM / payments
+Repair / supplier / recycling
+Logical production topology. POC uses a modular application and mock integrations; external model endpoint, provider and production capacity remain unverified.
+Benefit
+Cost / limitation
+Central policy and coordinated specialist findings
+Integration, specialist queues and agent orchestration complexity
+Adaptive evidence requests and contextual escalation
+Potential additional model calls, latency and conflicts
+Enterprise-wide recovery visibility and consistent communications
+Tool permissions, audit and monitoring overhead
+Reusable domain agents across categories
+Central service dependency and evaluation burden
+Best fit:
+cross-channel consistency and complex exceptions dominate, and incremental coordination benefit is demonstrated. Option 1 is preferable for simple local workflows where extra agent calls add no value.
+Option 2 uses central supervisor-led coordination as its normal control path, with bounded specialist selection. Option 3 adds a first-class deterministic bypass and explicit product/return routing. If Option 2 adds these same mechanisms, their architectural distinction narrows.
+OPTION 3 · CONDITIONAL RECOMMENDATION
+Product- and Return-Aware Hybrid AI Architecture
+Common omnichannel record, distributed inspection, a central product/return router, standard workflow, selective agentic recovery and human specialist path. Final authorization and execution remain separate from recommendations.
+3A · Business operating model
+3A · Business operating model
+Channels
+Store returns
+E-commerce returns
+Collection / returns centre
+Shared intake
+Return ID, SKU and reason
+Order and evidence
+Triage
+Product / return router
+Category, condition, evidence, policy, value
+Processing
+Conventional AI
+Standard returns
+Agentic AI
+Recovery opportunities
+Human specialist
+Restricted / disputed
+Common controls
+Policy and qualified human authorization
+Refund rights independently governed
+Recovery
+Resale
+Repair
+Supplier return
+Recycling
+3B · Application architecture
+3B · Application architecture
+Experience
+Store app
+Customer portal
+Expert workspace
+Core
+API and workflow state
+Product / return router
+Execution
+Rules + vision service
+Orchestrator + specialist agents
+Human task queue
+Assurance
+Canonical evidence and policy gate
+Approval bound to case version
+Integration
+Authorized enterprise adapters
+Event / audit store
+3C · AI architecture
+3C · AI architecture
+Input
+Verified order / SKU
+Inspection evidence
+Approved policy
+Router
+Deterministic priority rules
+AI interprets ambiguous text only
+Path
+Standard task inference
+Bounded specialist delegation
+Human review / hold
+Shared tools
+Vision / LLM
+RAG and product data
+Deterministic economics
+Control
+Policy validation
+Human authorization
+Action allowlist
+3D · Deployment architecture
+3D · Deployment architecture
+Channels
+Store / web clients
+Specialist workspace
+Application boundary
+Modular API and workflow runtime
+Router, rules and agent modules
+Internal persistence
+Case / policy database
+Evidence store
+Append-only audit
+External boundary
+Approved model gateway
+Enterprise API adapters
+Operational controls
+RBAC, secrets, monitoring
+Timeouts, idempotency, manual fallback
+Strength
+Limitation
+Standard cases avoid agent orchestration
+Router and dual-path tests increase build effort
+Complex returns selectively use shared intelligence
+Misrouting can lose value or delay cases
+Central consistency with local qualified checks
+Central service availability and version sync needed
+Fallback to manual queue / standard path when permitted
+No bypass of unresolved safety or required evidence
+D2 · ARCHITECTURE OPTIONS & DECISION
+04 / 12
+05
+D2 / 05 OF 12
+Comparative Capability & Requirement Coverage
+Same case scope for each option; hybrid changes how decisions are processed, not what rights or checks apply.
+Capability
+Option 1
+Option 2
+Option 3
+Omnichannel
+Store/collection intake
+Common central intake
+Common central intake
+Inspection
+Local qualified checks
+Distributed checks + central agents
+Distributed checks + adaptive routing
+Evidence gap
+Fixed checklist + local follow-up
+Agent requests evidence
+Standard checklist or agent request
+Safety
+Local enforcement of common rules
+Central deterministic gate
+Same gate across every path
+Value
+Local comparison; can consume central data
+Enterprise-wide comparison
+Enterprise-wide where warranted
+Refund
+Separate authoritative workflow
+Separate authoritative workflow
+Separate authoritative workflow
+Traceability
+Central sync of local records
+Central state and agent audit
+Common state and path/agent audit
+Four-category route and disposition policy — illustrative, not approved
+Category
+Standard return path
+Agentic opportunity path
+Specialist escalation / resale prerequisite
+Other permitted recovery
+Apparel
+Unused, size mismatch, tags verified
+Repairable zipper, missing tags, seasonal demand
+Verify hygiene, condition, post-repair quality; suspected contamination or disputed wear escalated
+Repair, supplier acceptance, safe textile recycling
+Small electronics
+Sealed wrong model, policy eligible
+Repair/warranty economics
+Qualified functional/electrical checks where required; no AI certification
+Repair, supplier acceptance, authorized e-waste
+Homeware
+Unused, incorrect colour
+Missing component / repair feasibility
+Structural integrity / sharp edges checked where required
+Repair, supplier return, safe recycling
+Personal care
+Sealed and policy eligible
+Permitted supplier or material recovery alternatives
+Tampering, broken seal, contamination: hold for qualified hygiene decision
+Supplier or approved safe disposal/recycling
+Apparel routing decision table
+Return reason / product
+Evidence or condition
+Path
+Decision boundary
+Size or colour mismatch / casualwear
+Complete verified condition
+Conventional
+Standard checks and authorized disposition
+Change of mind / unused apparel
+Policy and tag evidence complete
+Conventional
+No presumed eligibility from customer photos
+Defect / premium jacket
+Repairable damage suspected
+Agentic
+Obtain repair quote and qualified inspection; rerank alternatives
+Missing tag / premium apparel
+Identity uncertain
+Agentic
+Request authoritative SKU evidence; unresolved case held
+Seasonal / out-of-season
+Verified condition, demand uncertain
+Agentic
+Compare allowed channel / markdown options
+Wear, broken hygiene seal, contamination
+Safety/hygiene uncertain
+Specialist
+Quarantine until appropriate qualified review
+Disputed condition / any apparel
+Conflicting evidence
+Specialist
+Independent review and dispute process
+Priority: safety/restrictions and unresolved disputes first; missing mandatory evidence blocks disposition; standard only with verified eligibility; agentic where ambiguity or value warrants; unknown policy defaults to hold. All routes require applicable partner acceptance and approval.
+D2 · ARCHITECTURE OPTIONS & DECISION
+05 / 12
+06
+D2 / 06 OF 12
+Decision Criteria, Weighted Evaluation & Trade-offs
+Hybrid is preferred conditionally because it uses adaptive reasoning where justified while avoiding routine orchestration overhead.
+OPTION 1
+59.2–68.8
+Suitability range /100 · POC unknown
+OPTION 2
+64.6–74.2
+Suitability range /100 · POC unknown
+OPTION 3
+67.0–76.6
+Suitability range /100 · POC unknown
+Common D2 weights retained from prior analysis. Ratings: 1 poor, 2 weak, 3 adequate, 4 strong, 5 outstanding demonstrated suitability. Ratings are provisional comparative design judgments, not verified performance. Unknown POC rating is not imputed into the range; hypothetical 1–5 contributes 2.4–12 points. Mandatory control failures override scores.
+Criterion
+Weight %
+O1 /5
+O2 /5
+O3 /5
+O1 rationale
+O2 rationale
+O3 rationale
+EC01 Pain-point coverage
+15
+3
+4
+4
+Local standards; site variation
+Common evidence plus coordinated exception handling
+Common policies plus adaptive routing; effectiveness untested
+EC02 Business value
+10
+3
+4
+4
+Local transport savings; limited shared view
+Shared cost data and route investigation; no measured gains
+Same enterprise recovery data; optional evidence acquisition
+EC03 Functional coverage
+8
+4
+4
+4
+Four categories/routes and two channels
+Same case scope; central workflow
+Same four categories and routes; three paths
+EC04 Innovation
+10
+3
+4
+4
+AI-assisted local grading; adaptive steps possible
+Goal-directed evidence requests and specialist coordination; novelty unverified
+Product/return-aware selective delegation; novelty not established
+EC05 UX / adoption
+5
+4
+3
+4
+Direct local support and autonomy
+Unified updates but queue and training changes
+Fast path avoids unnecessary orchestration; path transitions need UX
+EC06 Technical feasibility
+8
+3
+2
+2
+Distributed deployment and sync
+Agent conflicts, tool boundaries and central integration add complexity
+Dual paths, routing errors and central integration add complexity
+EC07 POC feasibility
+12
+Unknown
+Unknown
+Unknown
+Team, tools and timing unverified
+Team, tools and timing unverified
+Unknown until team/tool dry run
+EC08 AI suitability
+5
+3
+4
+4
+Bounded assessment and recommendations
+Distinct reasoning tasks; selective execution
+Bounded reasoning for ambiguous cases, deterministic for routine cases
+EC09 Safety / responsible AI
+7
+3
+4
+4
+Distributed policy and specialist consistency
+Shared deterministic gates and qualified review; execution untested
+Common fail-closed gates; misrouting risk needs tests
+EC10 Data / integration
+5
+3
+3
+3
+Local sync and master-data gaps
+Common schema but more tool contracts
+Canonical return/evidence schema; same enterprise connectors
+EC11 Scalability
+4
+3
+4
+4
+Replicate site capability
+Reusable agents; throughput unverified
+Routine cases avoid agent overhead; throughput unverified
+EC12 Maintainability
+4
+3
+3
+2
+Distributed runtime and version control
+Central versioning offset by agent dependencies
+Two execution paths and routing policy to maintain
+EC13 Cost / resources
+4
+4
+2
+4
+Fewer central calls; site costs unknown
+Multiple calls, monitoring and integration overhead
+Lower calls if routine share is material; cost not measured
+EC14 Resilience
+3
+4
+3
+4
+Site isolation and local drafts
+Central outage and cascading agent failures; bounded fallback
+Manual/standard fallback and bounded agent failure; central dependencies remain
+Known weighted contributions: 56.8, 62.2, 64.6. Formula: Σ(weight × rating / 5). At equal hypothetical POC rating 3: 64.0, 69.4, 71.8. Option 3 leads Option 2 by 2.4 points under these assumptions; not robust to all feasibility differences.
+Trade-off
+Option 1
+Option 2
+Option 3
+Routine latency
+Low local overhead
+Supervisor overhead
+Deterministic bypass
+Complex evidence
+Manual escalation / fixed steps
+Adaptive agent coordination
+Selective adaptive coordination
+Implementation
+Simpler workflow; distributed maintenance
+Agent integration and governance
+Dual paths and router validation
+Cost
+Lower calls; local operating cost
+Higher potential calls
+Conditional call reduction, more logic
+Failure
+Local drafts / manual review
+Central queue, retries, human fallback
+Standard or human fallback only if permitted
+D2 · ARCHITECTURE OPTIONS & DECISION
+06 / 12
+07
+D2 / 07 OF 12
+Evidence Confidence, Sensitivity & Decision Robustness
+Test whether the recommendation survives changes to weights, feasibility and routing assumptions.
+Weight sensitivity — 33 scenarios, hypothetical POC 3 for all
+Scenario
+O1
+O2
+O3
+Leader
+Baseline
+64.00
+69.40
+71.80
+3
+Value & consistency
+63.81
+69.90
+72.19
+3
+AI differentiation
+63.88
+69.71
+72.04
+3
+Delivery pressure
+63.85
+68.73
+71.04
+3
+Cost and resilience
+64.22
+69.11
+71.91
+3
+All 33 sensitivity scenarios
+Scenario
+O1
+O2
+O3
+Leader
+Baseline
+64.00
+69.40
+71.80
+3
+Value & consistency
+63.81
+69.90
+72.19
+3
+AI differentiation
+63.88
+69.71
+72.04
+3
+Delivery pressure
+63.85
+68.73
+71.04
+3
+Cost and resilience
+64.22
+69.11
+71.91
+3
+EC01 Pain-point coverage × 0.8
+64.12
+69.07
+71.55
+3
+EC01 Pain-point coverage × 1.2
+63.88
+69.71
+72.04
+3
+EC02 Business value × 0.8
+64.08
+69.18
+71.63
+3
+EC02 Business value × 1.2
+63.92
+69.61
+71.96
+3
+EC03 Functional coverage × 0.8
+63.74
+69.23
+71.67
+3
+EC03 Functional coverage × 1.2
+64.25
+69.57
+71.93
+3
+EC04 Innovation × 0.8
+64.08
+69.18
+71.63
+3
+EC04 Innovation × 1.2
+63.92
+69.61
+71.96
+3
+EC05 UX / adoption × 0.8
+63.84
+69.49
+71.72
+3
+EC05 UX / adoption × 1.2
+64.16
+69.31
+71.88
+3
+EC06 Technical feasibility × 0.8
+64.07
+69.88
+72.32
+3
+EC06 Technical feasibility × 1.2
+63.94
+68.94
+71.30
+3
+EC07 POC feasibility × 0.8
+64.10
+69.63
+72.09
+3
+EC07 POC feasibility × 1.2
+63.91
+69.18
+71.52
+3
+EC08 AI suitability × 0.8
+64.04
+69.29
+71.72
+3
+EC08 AI suitability × 1.2
+63.96
+69.50
+71.88
+3
+EC09 Safety / responsible AI × 0.8
+64.06
+69.25
+71.68
+3
+EC09 Safety / responsible AI × 1.2
+63.94
+69.55
+71.91
+3
+EC10 Data / integration × 0.8
+64.04
+69.49
+71.92
+3
+EC10 Data / integration × 1.2
+63.96
+69.31
+71.68
+3
+EC11 Scalability × 0.8
+64.03
+69.31
+71.73
+3
+EC11 Scalability × 1.2
+63.97
+69.48
+71.87
+3
+EC12 Maintainability × 0.8
+64.03
+69.48
+72.06
+3
+EC12 Maintainability × 1.2
+63.97
+69.33
+71.55
+3
+EC13 Cost / resources × 0.8
+63.87
+69.64
+71.73
+3
+EC13 Cost / resources × 1.2
+64.13
+69.17
+71.87
+3
+EC14 Resilience × 0.8
+63.90
+69.46
+71.75
+3
+EC14 Resilience × 1.2
+64.10
+69.34
+71.85
+3
+Feasibility counterfactual
+POC ratings O1/O2/O3
+O1
+O2
+O3
+Leader
+3/3/3
+64.0
+69.4
+71.8
+3
+5/1/1
+68.8
+64.6
+67.0
+1
+3/5/1
+64.0
+74.2
+67.0
+2
+3/3/2
+64.0
+69.4
+69.4
+2
+3/3/1
+64.0
+69.4
+67.0
+2
+1/1/5
+59.2
+64.6
+76.6
+3
+5/5/3
+68.8
+74.2
+71.8
+2
+Weight perturbations do not validate the underlying ratings. Source facts are high confidence; proposed controls are design-level; workload, cost and feasibility are unknown. If routine cases are rare or routing adds no measurable efficiency, Option 2 may be preferable. If tools/team/time are constrained, Option 1 may be preferable. A central non-agentic control experiment isolates agentic benefit from centralization.
+D2 · ARCHITECTURE OPTIONS & DECISION
+07 / 12
+08
+D2 / 08 OF 12
+Business Value & POC Feasibility
+Prove incremental recovery opportunity and proportionate AI invocation on matched synthetic cases before claiming value.
+Common apparel economics — illustrative currency units (CU)
+Route for same jacket
+Calculation
+Net CU
+Condition
+Repair then resale
+3,000 × 85% − 350 − 250
+1,950
+Qualified inspection and successful repair; final approval
+Supplier return
+Approved net supplier credit
+1,250
+Acceptance verified
+Textile recycling
+Approved net material value
+100
+Safe partner confirmed
+Potential difference between repair and supplier return: 700 CU per eligible item, not achieved savings. All options receive the same underlying route data; measure how frequently each discovers and correctly authorizes the better route, rather than assuming only hybrid has access to it. Refund entitlement is independent.
+Illustrative workload sensitivity
+Assumption
+O2 central agentic
+O3 hybrid
+Volume
+14,000 returns/week
+Same
+Fast-path eligibility
+Not applicable (normal supervisor path)
+70% hypothetical
+Calls per complex / standard case
+6 per case, assumed
+6 complex / 1 standard, assumed
+Weekly model invocations
+84,000
+35,000
+Potential call reduction
+Baseline
+58.3% (not cost savings)
+Formula: V × [p × fast calls + (1−p) × agentic calls]. At 0% eligible, no reduction. Actual tokens, latency, retries and route mix require measurement. Apparel share of 14,000 returns is unknown.
+POC experiment boundary
+POC experiment boundary
+Fixtures
+Same synthetic returns
+All four categories; apparel flagship
+Comparators
+Store-first baseline
+Central non-agentic control
+Central agentic
+Hybrid
+Test
+Condition / routing accuracy
+Safety and authorization
+Calls / latency / cost
+Evidence
+Recorded outputs and human labels
+Reproducible logs and calculations
+Timebox
+Work and evidence
+0–8 min
+Confirm approved model and runtime; freeze synthetic policy and fixtures
+8–18 min
+Implement canonical state, category/return router and safety gates
+18–30 min
+Implement conventional path and bounded orchestrator / inspection / recovery value
+30–42 min
+Human approval, simple UI and simulated enterprise actions
+42–54 min
+Matched apparel normal/repair/hygiene/disputed cases plus other category fixtures; record failures
+54–60 min
+Retest fixes, export actual model-call evidence and limits
+60-minute D4 timebox is aggressive; assumes prepared scaffold and parallel team roles. If model/tool access fails, use deterministic fallback and label AI path unvalidated, not a completed agentic POC. Do not execute actual refunds or real inventory changes.
+D2 · ARCHITECTURE OPTIONS & DECISION
+08 / 12
+09
+D2 / 09 OF 12
+Recommended Target Business & Solution Architecture
+Target architecture: product- and return-aware routing, shared state, deterministic safeguards and selective specialist coordination.
+9A · Target business architecture
+9A · Target business architecture
+Participants
+Customer / store associate
+Returns centre / specialist
+Merchandising / recovery partner
+Value stream
+Unified returns intake
+Qualified physical inspection
+Routing
+Conventional AI
+Agentic recovery
+Human specialist
+Authorization
+Common policy and human decision
+Separate refund authority
+Outcomes
+Resale
+Repair
+Supplier return
+Recycling
+Feedback
+Customer status and audit
+Recovery value / quality measures
+9B · Target technical architecture
+9B · Target technical architecture
+Experience
+Store workspace
+Customer portal
+Specialist workspace
+Application
+API and deterministic workflow state
+Product / return router
+Intelligence
+Rules / vision
+Agent supervisor and specialist tools
+Human task service
+Decision services
+Policy engine
+Recovery economics
+Evidence / approval version checks
+Execution
+Authorized adapter gateway
+Audit and reconciliation
+Data
+Product / return state
+Approved policy knowledge
+Evidence / decision history
+9C · Agent collaboration and controlled execution
+Returns Orchestrator Agent
+Plan · delegate · reconcile · checkpoint · escalate
+Customer & Order
+Order / SKU / policy
+Product Inspection
+Images / evidence gaps
+Safety & Compliance
+Approved rules / test flags
+Recovery Value
+Inputs / route economics
+Recovery Routing
+Authorized route task
+Customer Experience
+Evidence / status draft
+Shared case state & trusted knowledge
+Evidence IDs · approved policy · structured outputs
+Controlled tool broker
+Read tools · deterministic rules / economics · scoped writes
+Decision assurance and human checkpoint
+Mandatory evidence · safety gate · qualified authorization · refund separation
+Authorized operational execution
+Routing / customer communication through approved adapters; audit every transition
+Agents return structured findings to the supervisor; workflow state enforces limits and checkpointing. Routing and communication writes require scoped policy checks and, where required, human approval. Conflicts or unavailable evidence escalate rather than force consensus.
+Specialist agents — invoked only on applicable agentic tasks
+Agent
+Responsibility
+Example agentic behaviour
+Returns Orchestrator
+Supervises the return workflow and delegates work.
+Plans tasks, invokes specialist agents, tracks completion, handles timeouts and escalates unresolved cases.
+Customer & Order
+Understands customer, order, SKU, channel and policy context.
+Retrieves order details and checks the relevant return-policy information through authorised tools.
+Product Inspection
+Assesses submitted and inspection-centre evidence.
+Analyses images/text, identifies missing evidence and requests additional photographs or inspection details.
+Safety & Compliance
+Checks product-specific rules and mandatory controls.
+Retrieves approved requirements and flags that a qualified physical or functional test is required.
+Recovery Value
+Compares available recovery alternatives.
+Retrieves approved value/cost inputs and prepares a transparent comparison of viable routes.
+Recovery Routing
+Coordinates the operational destination.
+Creates or updates a routing task after required policy checks and approvals are satisfied.
+Customer Experience
+Supports customer communication.
+Drafts a request for missing evidence or a status update; sends only through authorised, policy-controlled actions.
+9D · Information and enterprise integration
+9D · Information and enterprise integration
+01  Authoritative reads
+OMS / POS order
+PIM product / category
+Approved policy / pricing
+02  Evidence and case state
+Return ID / item
+Photo / inspection / provenance
+Workflow state / agent task
+03  Intelligence records
+Agent finding / tool result
+Rule version / route estimate
+Recommendation / uncertainty
+04  Authority records
+HumanApproval
+Disposition record
+Independent RefundCase
+05  Authorized integration
+WMS inventory
+ERP / payment workflow
+CRM / repair / supplier / recycle
+Read source systems via authorized tools. Append evidence, policy/model versions and decision lineage; outbox and idempotency protect writes.
+9E · POC deployment and production evolution
+9E · POC deployment and production evolution
+01  Local POC
+Browser UI
+Synthetic data / demo roles
+No live transactions
+02  Modular application
+Python API / workflow
+Agent registry / scoped tools
+Rules / value calculator
+03  Local persistence
+SQLite or equivalent
+Evidence file store
+Structured audit log
+04  External inference boundary
+Approved gateway only
+Minimized synthetic inputs
+Timeout / fallback
+05  Production evolution
+Enterprise identity / network
+Durable queues / data stores
+Redundant runtime / telemetry
+Proposed POC stack, not a deployed environment. Production trust boundaries, access, retention, scale and high availability require discovery.
+Routing state and fallback
+9F · Return-aware state transitions
+9F · Return-aware state transitions
+Receive
+Registered
+Return ID and SKU
+Evaluate
+Evidence validated
+Category, reason, required checks
+Select
+Standard
+Agentic
+Specialist / hold
+Re-evaluate
+New evidence or conflict
+Invalidate prior approval if material change
+Gate
+Qualified approval + deterministic check
+Execute
+Authorized action and audit
+Reconcile idempotent outcome
+Diagram shows logical stages; a changed evidence version returns to evaluation. No transition from hold to execution without resolving mandatory checks. Refund progression is separately controlled by authoritative order/payment policy.
+Technical design decisions
+Decision
+Proposal
+Implication
+Deployment
+Modular monolith for POC; production scaling deferred
+Avoid distributed deployment overhead
+Routing
+Versioned deterministic rules with AI extraction only for uncertain input
+Test precedence, unknowns, false fast-path classifications
+Orchestration
+Bounded specialist tasks with explicit state, timeouts, retry caps
+No arbitrary autonomous write tools
+Knowledge
+Structured policy lookup or RAG over approved versions
+Missing policy -> hold/escalate
+Data
+SQLite or equivalent POC store; evidence IDs; immutable audit events
+Production retention and access policies required
+Execution
+Simulated APIs; real connectors require authorization and idempotency
+No POC live payment, inventory or disposition writes
+D2 · ARCHITECTURE OPTIONS & DECISION
+09 / 12
+10
+D2 / 10 OF 12
+Decision Implications, Risks & Responsible AI
+Hybrid adds router accuracy and dual-path parity obligations to existing agent governance and enterprise integration risks.
+10A · Agentic control and trust architecture
+10A · Agentic control and trust architecture
+01  Input boundary
+Identity / role
+Validate evidence
+Minimize data
+02  Agent execution boundary
+Approved registry / tools
+Schema / policy grounding
+Token / time / loop caps
+03  Decision boundary
+Deterministic safety gate
+Conflicts → hold / escalate
+No refund-rights override
+04  Human authority
+Qualified checks
+Commercial authorization
+Independent refund authority
+05  Execution and monitoring
+Scoped adapter / idempotency
+Audit / model + tool versions
+Alert / manual fallback
+Required negative tests: tool permission bypass, missing test, conflicting findings, repeated action, timeout, prompt injection and false status claims.
+Implication / risk
+Consequence
+Mitigation / owner
+Operating model
+Central policy ownership and specialist queue
+Returns operations lead: RACI, capacity and SLA
+Connectivity/outage
+Central service interruption blocks decisions
+IT operations: draft intake, fail closed, retry and approved manual fallback
+Master data / integration
+Incomplete SKU mapping or duplicate writes
+Data and integration owners: canonical ID, validation and reconciliation
+AI errors / injection
+Unsupported condition claims or bad suggestions
+AI lead: structured outputs, approved inputs, adversarial tests and abstention
+Safety / hygiene
+Unsafe release or handling
+Product safety: required qualified checks, policy and quarantine
+Refund rights
+Customer harm if disposition drives refund
+Customer service / finance: independent entitlement and dispute review
+Financial
+Central build costs and queue staffing
+Sponsor: baseline economics, pilot before scale
+Change adoption
+Store workflow and training burden
+Operations: pilot, training, feedback and override monitoring
+Privacy
+Photos/notes may contain personal data
+Security: redaction, least privilege, retention and approved inference
+Risk severity and likelihood are not quantified because operational data and controls have not been validated. Safety and refund violations are unacceptable regardless of economic score.
+Agent-specific risks
+Risk
+Consequence
+Mitigation / owner
+Unbounded delegation
+Cost / latency / loop
+AI lead: maximum calls, token budget, timeout, bounded retries
+Conflicting findings
+Unreliable disposition
+Quality lead: preserve evidence and escalate; no majority vote for safety
+Unauthorized tool action
+Inventory, refund or privacy harm
+Security lead: least privilege, explicit schema and approval checks
+Partial failures / replay
+Duplicate tasks or stale decisions
+Engineering: durable checkpoints, idempotency, revalidation
+Central dependency
+Outage impacts all channels
+Operations: draft intake, safe manual fallback and reconciliation
+Human autonomy and control model
+Control level
+Permitted agent activity
+Boundary
+Level 1 – Autonomous assistance
+Retrieve information, analyse visible condition, check evidence completeness and prepare recommendations.
+Outputs are advisory and recorded; no safety certification or rights determination.
+Level 2 – Controlled execution
+Request missing evidence, create inspection cases and coordinate logistics or workflow tasks.
+Only through approved tools, permissions, business rules and policy-defined conditions.
+Level 3 – Human approval
+Prepare evidence and decision summaries for authorised reviewers.
+Safety certification, disputed findings, exceptional disposition and decisions requiring human judgement remain with authorised people.
+Hybrid-specific consequences and controls
+Risk / consequence
+Mitigation and owner
+Verification
+False fast-path routing could miss mandatory checks
+Quality lead: policy precedence and fail-closed gates at intake and final execution
+Missing hygiene, forged confidence, unknown category tests
+Two paths diverge in rules or evidence
+Architect: one versioned rule service and case schema
+Same case across paths; compare policy outputs
+Agent failure or unavailable model
+Engineering: bounded timeout, manual queue; deterministic fallback only when eligible
+Timeout / replay / no unsafe action
+Central outage disrupts store processing
+Operations: local intake drafts; reconcile once restored, no unverified authorization
+Offline recovery test
+Added complexity outweighs benefit
+Product owner: compare matched outcomes and cost/latency; simplify if no uplift
+Recorded controlled experiment
+D2 · ARCHITECTURE OPTIONS & DECISION
+10 / 12
+11
+D2 / 11 OF 12
+Architecture Decision Record, Human Decision & Downstream Handover
+Record the user-endorsed hybrid direction, its trade-offs and conditions; do not imply independent release.
+ADR-001 field
+Decision
+Status
+Conditional recommendation; user endorsed hybrid approach; independent D2 approval pending
+Context
+Case B: inconsistent condition information, four product categories, safety and refund protection
+Selected
+Option 3 — Product- and Return-Aware Hybrid AI
+Why
+Standard returns can avoid supervisor overhead while ambiguous/high-value recovery cases access bounded agents; shared policy and local qualified assessment preserve accountability
+Rejected for now: O1
+Less adaptive enterprise coordination; remains fallback if integration/agent feasibility is limited
+Rejected for now: O2
+Normal agent supervisor path adds routine overhead; remains credible if complex workload dominates or routing is not beneficial
+Consequences
+Central policy ownership, explicit router governance, dual-path QA, evidence versioning, specialist capacity and integration needed
+Revisit
+If mandatory controls fail; actual cost/latency or value fails to improve; model/tool capacity inadequate; routing errors material
+Human authority
+Product owner and architect accept design; quality/governance independently reviews before release
+Decision lineage and D3/D4 handover
+Decision lineage and D3/D4 handover
+Inputs
+Case B and approved D1 reference
+Actual D1 reconciliation pending
+Decision
+ADR-001 + criteria / evidence
+Product and return routing rules
+D3
+Roles, future-state workflows
+Path switches and human authority
+D4
+Common fixtures and POC tests
+Actual logs and results
+D5
+Pilot rollout, dependencies, risk
+Measured outcomes / projected benefits
+Phase
+Scope
+Exit evidence
+Pilot
+Apparel standard, agentic and specialist paths; other categories represented by fixtures
+Matched outcomes and mandatory controls pass
+Extend categories
+Electronics, homeware, personal care; approved category rules
+Qualified review and policy evidence
+Integrate
+OMS/ERP/WMS/CRM/payment; authorized partner APIs
+Reconciliation, access controls and audit
+Scale
+80 stores + e-commerce, capacity and support
+Measured performance and operating controls
+Optimize
+Refine router based on actual outcomes; controlled versioning
+A/B evidence, human approval, regression tests
+No rollout timeline or savings commitment is supported by current inputs.
+D2 · ARCHITECTURE OPTIONS & DECISION
+11 / 12
+12
+D2 / 12 OF 12
+Analytical Evidence & Readiness
+Design complete for review; evidence and quality release remain explicit.
+Official D2 expectation
+Coverage
+Status
+Two or more credible alternatives
+04: three alternatives; comparable business/application/AI/deployment views
+Documented
+Relevant criteria and trade-offs
+05–07: common scope, 14 criteria, 33 sensitivity scenarios
+Design judgments
+Preferred option and rationale
+01, 09, 11: hybrid direction and conditions
+User endorsed direction
+Explicit consequences
+08, 10, 11: costs, capacity, dual-path risk and rollout
+Proposed
+Four product groups and four recovery routes
+05, 09: category-specific conditions and route safeguards
+Policy validation pending
+Safety and refund rights
+03, 05, 09, 10: shared gates and human authority
+Design; tests pending
+Source register
+ID / source
+Use and limitations
+S1: Case B returns-to-resale brief, lines 55–61
+Case facts, requirements, safeguards and measures
+S2: D2_Architecture_Options_Retail_Returns_to_Resale_updated.html, lines 119–331 and 358–383
+Supplied Option 1 and central agentic Option 2; six roles and control model
+S3: user-endorsed product/return-aware hybrid discussion
+Option 3 direction, apparel examples and routing framework; proposed policies
+S4: D2 master prompt v4.1 and existing Agentic D2 HTML
+12 sections and 14 weighted criteria; not an independent audit
+S5: user confirmation of D1 approval
+Approval asserted; approved D1 artifact and QA report not inspected
+Outstanding evidence
+Evidence
+Required action
+D1 consistency
+Inspect approved D1 and reconcile requirements/assumptions
+Category policy
+Obtain owner-approved routing, safety, hygiene and refund conditions
+POC feasibility
+Confirm team capacity, model access, time and implementation
+AI contribution
+Actual model/tool traces, matched experiment, latency/cost and human intervention
+Independent quality evaluation
+Official reviewer, corrections, final separate QA PDF and human acceptance
+No measured business improvement, industry-first claim, independent score or release authorization is asserted.
+D2 · ARCHITECTURE OPTIONS & DECISION
+12 / 12
+D2 · Architecture decision draft · Case B · Source-grounded analysis, independent evaluation pending.

@@ -1,0 +1,473 @@
+{
+ "at": "2026-12-11T07:17:24.130+00:00",
+ "weights": {
+  "demonstrability": 20,
+  "business_value": 15,
+  "decision_clarity": 15,
+  "agentic_fit": 15,
+  "safeguards": 10,
+  "synthetic_data_feasibility": 15,
+  "case_specific_evidence": 10
+ },
+ "ranking": [
+  {
+   "case_id": "case-retail",
+   "total": 80.0,
+   "scores": {
+    "demonstrability": 4,
+    "business_value": 4,
+    "decision_clarity": 4,
+    "agentic_fit": 4,
+    "safeguards": 4,
+    "synthetic_data_feasibility": 4,
+    "case_specific_evidence": 4
+   },
+   "feasibility": "HIGH",
+   "rationale": "FACT: The case defines retailer scale (80 stores + e-commerce) and weekly return volume (14,000 returns/week). FACT: It instructs assuming 24% arrive with incomplete/inconsistent condition information. FACT: It enumerates core transformation goals: consistent, explainable, sustainable decisions; protect safety and refund rights; measurable and transparent outcomes. DERIVED (from provided assumptions): A synthetic evaluation can generate return records across four product groups and multiple condition-note variants, then measure assessor agreement and disposition consistency in the demo workflow.",
+   "risks": [
+    "HYPOTHESIS: Without provided product-specific hygiene/safety rules, the demo might rely on fabricated rules, which could weaken judge confidence in safety gating logic.",
+    "ASSUMPTION (owner: Product Safety/Quality Lead): The prototype will not claim safety certification; it will demonstrate routing to human check for safety-critical items based on structured flags derived from synthetic inspection inputs."
+   ],
+   "prototype_vs_mock": "Prototype an explainable decision framework for apparel, small electronics, homeware, and personal-care with disposition outcomes and human-check gates. Mock images/photos and inspection inputs using synthetic image categories and checklist fields, plus synthetic “incomplete/inconsistent condition info” representing the 24% cohort.",
+   "title": "Returns-to-Resale & Circular Product Recovery"
+  },
+  {
+   "case_id": "case-air-travel",
+   "total": 77.0,
+   "scores": {
+    "demonstrability": 4,
+    "business_value": 3,
+    "decision_clarity": 4,
+    "agentic_fit": 3,
+    "safeguards": 5,
+    "synthetic_data_feasibility": 5,
+    "case_specific_evidence": 3
+   },
+   "feasibility": "HIGH",
+   "rationale": "A cruise line publishes embarkation and port-call transfers for about 18,000 guests a week across four ships. For the exercise, assume 6% miss a cabin or tender change that was already on the voyage record, and guest services handles about 900 transfer questions a week. The decision is when to show a verified cabin or tender, when to say the onward transfer is not yet confirmed, and when to open a staff-owned rebooking. A short demo can replay synthetic voyage records and message templates without inventing a cabin or a tender.",
+   "risks": [
+    "A demo that fills a gap in the voyage record with a guessed cabin or tender would overstate what staff know.",
+    "The prototype needs a small, agreed list of transfer states so 'rebooking in progress' is not shown before a person owns it."
+   ],
+   "prototype_vs_mock": "Prototype four transfer states from synthetic voyage records: verified embarkation, missed tender, rebooking in progress, and onward cabin confirmed. Show one complete transfer and one cabin change that is not yet on the record. Staff confirm a guest message before it is shown. Mock the live voyage feed.",
+   "title": "Cruise Embarkation Recovery & Cabin Change Communication"
+  },
+  {
+   "case_id": "case-domain-neutral",
+   "total": 72.0,
+   "scores": {
+    "demonstrability": 4,
+    "business_value": 2,
+    "decision_clarity": 4,
+    "agentic_fit": 3,
+    "safeguards": 4,
+    "synthetic_data_feasibility": 5,
+    "case_specific_evidence": 3
+   },
+   "feasibility": "HIGH",
+   "rationale": "A restaurant group keeps 46 site safety cards and prep sheets. About eight card updates go out a month. In an illustrative spot check, 18% of shift answers used a retired card or skipped an allergen step. The choice is a versioned card search, a station-impact view, or a staged combination. An answer must say when the signed card is not enough. The demo must not publish an official card or invent an allergen exception.",
+   "risks": [
+    "A summary that reads like the signed safety card would put an unofficial text on the line.",
+    "The station-impact view needs a small map of cards to stations, or the demo will not show what a change touches."
+   ],
+   "prototype_vs_mock": "Prototype a card search and a station-impact view over synthetic safety cards, eight monthly updates, and a few prep stations. Show a signed current card, a retired card, and a question that must say the signed card is missing. Mock the learning system. Unofficial summaries are labeled.",
+   "title": "Kitchen Safety Card Updates & Shift-Task Traceability"
+  },
+  {
+   "case_id": "case-banking",
+   "total": 71.0,
+   "scores": {
+    "demonstrability": 4,
+    "business_value": 2,
+    "decision_clarity": 3,
+    "agentic_fit": 3,
+    "safeguards": 5,
+    "synthetic_data_feasibility": 5,
+    "case_specific_evidence": 3
+   },
+   "feasibility": "HIGH",
+   "rationale": "A card issuer replaces about 22,000 cards a quarter. In an illustrative review of 400 replacement journeys, 19% stall before the digital-wallet token is active: the card is ordered, the PIN mailer is still out, or the wallet step is waiting on the customer. The choice is a personal checklist, a verified-status guide, or a phased combination. Status may be shown only from a verified issuer event. The demo must not ask for a card number, a CVV, or a password.",
+   "risks": [
+    "A guide that marks the wallet active before the issuer event arrives would show a step that is not done.",
+    "The demo should use a few approved instruction snippets, not a copied issuer script."
+   ],
+   "prototype_vs_mock": "Prototype three replacement journeys on synthetic issuer events: card ordered, PIN mailer pending, and wallet token waiting on the customer. Show one finished step, one blocked step, and one question that must go to a secure channel. Mock the card processor and the wallet provider.",
+   "title": "Credit-Card Replacement & Digital Wallet Readiness"
+  },
+  {
+   "case_id": "case-insurance",
+   "total": 70.0,
+   "scores": {
+    "demonstrability": 3,
+    "business_value": 3,
+    "decision_clarity": 4,
+    "agentic_fit": 3,
+    "safeguards": 5,
+    "synthetic_data_feasibility": 4,
+    "case_specific_evidence": 3
+   },
+   "feasibility": "MED",
+   "rationale": "A motor insurer looks after about 95,000 active policies. In 1,800 illustrative service requests, 14% need another pass because the garage, the named driver, or the courtesy-car dates are incomplete. The demo covers three requests: change the listed garage, add a named driver, and ask for a courtesy car while a repair is open. A submitted form is not an approved change. The assistant must not decide liability or authenticate the customer.",
+   "risks": [
+    "Treating a submitted garage change as already on the policy would skip the review the case requires.",
+    "A courtesy-car request while liability is still open has to route to a person, not a yes from the form."
+   ],
+   "prototype_vs_mock": "Prototype the three requests with synthetic policy fields and completeness checks. Show status as submitted, under review, or effective. A specialist handles an incomplete driver or an open liability question. Mock the policy admin system and any document read.",
+   "title": "Motor-Policy Garage Update & Courtesy-Car Request"
+  },
+  {
+   "case_id": "case-telecom",
+   "total": 67.0,
+   "scores": {
+    "demonstrability": 3,
+    "business_value": 3,
+    "decision_clarity": 3,
+    "agentic_fit": 3,
+    "safeguards": 5,
+    "synthetic_data_feasibility": 4,
+    "case_specific_evidence": 3
+   },
+   "feasibility": "MED",
+   "rationale": "A home-broadband provider serves about 640,000 lines. About 11% of install contacts are about a missed window or an appointment the customer did not agree. The choice is a day-before reminder, a same-day delay explanation, or a phased combination. A completion time may be stated only when it is on the work order. A visit or an indoor equipment change needs an explicit yes. The demo must not change the service plan.",
+   "risks": [
+    "A reminder that quotes an arrival time not on the work order would read as a promise.",
+    "Consent for an indoor equipment change has to be a separate yes, not a side effect of booking the visit."
+   ],
+   "prototype_vs_mock": "Prototype three install journeys from synthetic work orders: a confirmed window, a technician delay, and a request to approve an indoor equipment change. Reminders cite the work order. Mock the workforce system. A person handles a disputed window.",
+   "title": "Home Broadband Install Window & Technician Consent"
+  }
+ ],
+ "recommended": "case-retail",
+ "stability": {
+  "stable": false,
+  "reasons": [
+   "case-banking.decision_clarity: 3 vs 5",
+   "case-telecom.demonstrability: 3 vs 5",
+   "case-domain-neutral.agentic_fit: 3 vs 5"
+  ]
+ },
+ "run_ids": [
+  "63a1ee23c7df4a46847807a5234421db",
+  "fcaba5abde06446eab4831a3723483ac"
+ ],
+ "second_ranking": [
+  {
+   "case_id": "case-retail",
+   "total": 88.0,
+   "scores": {
+    "demonstrability": 4,
+    "business_value": 5,
+    "decision_clarity": 4,
+    "agentic_fit": 4,
+    "safeguards": 4,
+    "synthetic_data_feasibility": 5,
+    "case_specific_evidence": 5
+   },
+   "feasibility": "HIGH",
+   "rationale": "Strong business_value: 24% incomplete condition data on 14,000 weekly returns is a tangible, high-cost problem. Decision clarity: explicit N-of-M (store-first vs. centralised vs. hybrid) and capacity limit (safety requires human check for electronics/personal care). Agentic fit: AI can classify condition from photos/reasons, but safety decisions remain human. Safeguards: AI never certifies safety or overrides refund rights. Case provides rich evidence: 80 stores, 14,000 returns/week, 24% unreliable data, four product groups. Demonstrability is HIGH with synthetic images and reasons. The case also links to a broader narrative about margin recovery and procurement savings (0.5–1.5% annual unit purchase reduction), providing evidence chain.",
+   "risks": [
+    "Synthetic condition data may not replicate real-world ambiguity in grading",
+    "Team may over-engineer the AI image classifier instead of using rules + mock classification codes",
+    "Safety risk simulation for electronics / personal care must be clearly human-gated in demo"
+   ],
+   "prototype_vs_mock": "Prototype a decision framework for four product groups (apparel, small electronics, homeware, personal care). Build a synthetic dataset of 100 returns with varied condition data. Implement rules for routing (resale, repair, vendor return, recycle) with guardrails for safety-critical items. Mock any integration to store POS or warehouse systems. AI suggests disposition route; human approval is final. Show decision traceability for each item."
+  },
+  {
+   "case_id": "case-banking",
+   "total": 84.0,
+   "scores": {
+    "demonstrability": 5,
+    "business_value": 3,
+    "decision_clarity": 5,
+    "agentic_fit": 3,
+    "safeguards": 5,
+    "synthetic_data_feasibility": 5,
+    "case_specific_evidence": 3
+   },
+   "feasibility": "HIGH",
+   "rationale": "A rules check over synthetic issuer events can show which replacement step is verified. The assistant may simplify approved instructions. It may not infer that a token is active, and it may not collect card details.",
+   "risks": [
+    "Building a full chat assistant instead of a status checklist would spend the demo on the wrong surface.",
+    "Any screen that asks for a card number or CVV is out of bounds."
+   ],
+   "prototype_vs_mock": "Prototype a status checklist fed by synthetic issuer events for 22,000 quarterly replacements, with 19% stalling before the wallet token. Mock the processor. The screen shows only events that have already been verified.",
+   "title": "Credit-Card Replacement & Digital Wallet Readiness"
+  },
+  {
+   "case_id": "case-telecom",
+   "total": 81.0,
+   "scores": {
+    "demonstrability": 5,
+    "business_value": 3,
+    "decision_clarity": 4,
+    "agentic_fit": 3,
+    "safeguards": 5,
+    "synthetic_data_feasibility": 5,
+    "case_specific_evidence": 3
+   },
+   "feasibility": "HIGH",
+   "rationale": "Synthetic work orders are enough to show a confirmed window, a delay, and a consent step. The assistant explains the work order. It does not book a visit on its own or change the plan.",
+   "risks": [
+    "Labeling a hoped-for arrival as a confirmed window would mislead the customer.",
+    "The equipment-change consent has to stay a distinct step in the demo."
+   ],
+   "prototype_vs_mock": "Prototype an install-window screen over synthetic work orders for a 640,000-line footprint, with 11% of contacts about a missed or unclear window. Mock the scheduling system.",
+   "title": "Home Broadband Install Window & Technician Consent"
+  },
+  {
+   "case_id": "case-insurance",
+   "total": 80.0,
+   "scores": {
+    "demonstrability": 4,
+    "business_value": 4,
+    "decision_clarity": 4,
+    "agentic_fit": 3,
+    "safeguards": 4,
+    "synthetic_data_feasibility": 5,
+    "case_specific_evidence": 4
+   },
+   "feasibility": "HIGH",
+   "rationale": "The 14% rework figure is enough to show a completeness check. The assistant can list missing fields. A person still approves the policy change, and the demo does not decide who is at fault.",
+   "risks": [
+    "Synthetic forms will not cover every real driver-name variation. The demo should show the review path, not a perfect match.",
+    "The courtesy-car branch must stop when liability is still open."
+   ],
+   "prototype_vs_mock": "Prototype the garage, named-driver, and courtesy-car requests against synthetic policy fields. Mock document reading by supplying the fields directly. A person approves before the status becomes effective.",
+   "title": "Motor-Policy Garage Update & Courtesy-Car Request"
+  },
+  {
+   "case_id": "case-air-travel",
+   "total": 71.0,
+   "scores": {
+    "demonstrability": 3,
+    "business_value": 4,
+    "decision_clarity": 4,
+    "agentic_fit": 3,
+    "safeguards": 4,
+    "synthetic_data_feasibility": 4,
+    "case_specific_evidence": 3
+   },
+   "feasibility": "MEDIUM",
+   "rationale": "The transfer problem is concrete, and the choice between a live voyage feed and a periodic reconciliation is explicit. Messaging must separate a verified cabin or tender from an estimate. The demo is realistic with a few hundred synthetic sailings rather than a live fleet.",
+   "risks": [
+    "Synthetic voyage records can miss the messy order of real cabin and tender changes.",
+    "Showing a confirmed onward cabin before a person accepts the rebooking would overclaim the workflow."
+   ],
+   "prototype_vs_mock": "Prototype the same four transfer states on a synthetic day of sailings. A person confirms the guest text. Mock the voyage and reservation systems.",
+   "title": "Cruise Embarkation Recovery & Cabin Change Communication"
+  },
+  {
+   "case_id": "case-domain-neutral",
+   "total": 69.0,
+   "scores": {
+    "demonstrability": 3,
+    "business_value": 3,
+    "decision_clarity": 3,
+    "agentic_fit": 5,
+    "safeguards": 3,
+    "synthetic_data_feasibility": 4,
+    "case_specific_evidence": 3
+   },
+   "feasibility": "MEDIUM",
+   "rationale": "Comparing a current card with the stations it touches is a better demo than a generic search. The assistant may suggest impacted stations and draft a comprehension check. It may not publish the card or invent an exception.",
+   "risks": [
+    "Without a station map the demo collapses into search.",
+    "An unlabeled summary can be mistaken for the signed card."
+   ],
+   "prototype_vs_mock": "Prototype the card library with 46 synthetic cards and eight monthly updates. Show which stations a change touches. Mark every generated summary as unofficial.",
+   "title": "Kitchen Safety Card Updates & Shift-Task Traceability"
+  }
+ ],
+ "lock_facts": {
+  "case-banking": {
+   "n_of_m": "Choose a personal checklist, a verified-status guide, or a phased combination. Decide what can be shown from an issuer event, what must wait, and what goes to a secure channel.",
+   "capacity_limit": "A security-sensitive question goes to a secure channel or a person. No numeric appointment cap is stated.",
+   "hard_constraints": [
+    "Do not request a card number, a CVV, or a password.",
+    "Do not mark a wallet token active without a verified issuer event.",
+    "Do not start a payment or authenticate the customer."
+   ],
+   "ai_boundary": "Turn approved replacement instructions into plain language and list which steps are still open. Do not infer a status, collect card details, or start a payment.",
+   "figures": [
+    "About 22,000 replacement cards issued a quarter.",
+    "In a review of 400 journeys, 19% stall before the digital-wallet token is active.",
+    "Typical stalls: card ordered, PIN mailer still out, or the wallet step waiting on the customer."
+   ],
+   "open_questions": [
+    {
+     "id": "OQ-GUIDANCE-TEXT",
+     "topic": "Which replacement instructions the demo may paraphrase",
+     "gap": "The stand-in does not include the issuer's real scripts.",
+     "owner_role": "Card servicing lead",
+     "working_assumption": "Use a short set of fictional instruction snippets: order accepted, PIN mailer sent, and wallet step ready.",
+     "impact_if_wrong": "The demo would spend time recreating issuer copy instead of the status rules.",
+     "validation_point": "The card lead approves the snippets before any customer text is drafted.",
+     "status": "open",
+     "resolution": null
+    },
+    {
+     "id": "OQ-VERIFIED-EVENT-DEFINITIONS",
+     "topic": "Which issuer events count as a verified step",
+     "gap": "The stand-in does not define the event names for order, PIN, and wallet token.",
+     "owner_role": "Card operations lead",
+     "working_assumption": "Three events are enough: card ordered, PIN mailer dispatched, wallet token active. The screen computes readiness only from those events.",
+     "impact_if_wrong": "The demo could show a token as active before the issuer event exists.",
+     "validation_point": "Operations reviews the event-to-status rules before the checklist is shown.",
+     "status": "open",
+     "resolution": null
+    }
+   ]
+  },
+  "case-retail": {
+   "n_of_m": "N-of-M decision: choose a route/disposition among resell, repair, return-to-supplier, recycle, or require qualified human check; decide between store-first inspection vs centralized assessment vs hybrid (explicitly asked).",
+   "capacity_limit": "Capacity limit is qualitative: “which outcomes require a qualified human check” and safety gating; no numeric capacity constraint is specified.",
+   "hard_constraints": [
+    "AI must not certify product safety or override refund entitlements.",
+    "AI may suggest a route but must require human accountability for final safety-relevant disposition."
+   ],
+   "ai_boundary": "AI may extract return-reason themes, compare condition descriptions, assist with synthetic image categorisation, draft inspection checklists and simulate recovery economics; AI must not certify safety or override refund entitlements.",
+   "figures": [
+    "FACT: 80 stores and an e-commerce channel.",
+    "FACT: ~14,000 returns per week.",
+    "FACT: Assume 24% of returned items arrive with incomplete or inconsistent condition information."
+   ],
+   "open_questions": [
+    {
+     "id": "OQ-PRODUCT-SAFETY-RULES",
+     "topic": "Concrete hygiene and safety rules per product group for gating resell vs repair vs human check",
+     "gap": "The case states that product-specific hygiene and safety rules exist but does not provide the actual rule set.",
+     "owner_role": "Product Safety & Quality Lead",
+     "working_assumption": "Use a small, representative synthetic rule set aligned to the case categories (apparel, small electronics, homeware, personal-care) that demonstrates gating behavior (e.g., if hygiene-sensitive fields are missing, require human check).",
+     "impact_if_wrong": "If gating logic is inconsistent with expected safety governance, judges may flag the prototype as unsafe or noncompliant.",
+     "validation_point": "By Hour 1, the Quality Lead approves the gating conditions used in the demo decision framework for each of the four product groups.",
+     "status": "open",
+     "resolution": null
+    },
+    {
+     "id": "OQ-METRIC-DEFINITION",
+     "topic": "How to operationalize success measures in the prototype",
+     "gap": "The case lists success measures (agreement between independent assessors, recovery value, disposal reduction, traceability, dispute reduction) but does not define measurement formulas or data fields.",
+     "owner_role": "Retail Operations Analytics Lead",
+     "working_assumption": "For the demo, use measurable proxies computable from synthetic data: assessor agreement as % matching disposition outcomes; traceability as % of decisions referencing a structured inspection record; recovery value as a simplified economic score by disposition route.",
+     "impact_if_wrong": "If metrics are ill-defined, results may not be defensible within the 6-hour constraint.",
+     "validation_point": "By Hour 2, Analytics Lead confirms the metric proxies and required synthetic fields for scoring.",
+     "status": "open",
+     "resolution": null
+    }
+   ]
+  },
+  "case-air-travel": {
+   "n_of_m": "Choose when to show a verified cabin or tender, when to withhold an estimate, and when to open a staff-owned rebooking. Also choose a live voyage feed or a periodic reconciliation.",
+   "capacity_limit": "A missed tender opens a staff-owned rebooking. No numeric desk cap is stated.",
+   "hard_constraints": [
+    "Do not invent a cabin, berth, or tender that is not on the voyage record.",
+    "Do not promise a transfer or issue a refund.",
+    "Guest messages must separate verified facts from estimates."
+   ],
+   "ai_boundary": "Draft short guest updates from approved voyage records and flag conflicting events. Do not invent a cabin, confirm a tender, or approve a refund.",
+   "figures": [
+    "About 18,000 guests a week across four ships.",
+    "Assume 6% miss a cabin or tender change that was already published.",
+    "Guest services handles about 900 transfer questions a week."
+   ],
+   "open_questions": [
+    {
+     "id": "OQ-STATUS-STATES-CATALOG",
+     "topic": "Which transfer states the demo is allowed to show",
+     "gap": "The stand-in does not fix the evidence required before a cabin or an onward tender is shown.",
+     "owner_role": "Guest services lead",
+     "working_assumption": "Use four states: verified embarkation, missed tender, rebooking in progress, and onward cabin confirmed. The last two require a named staff owner.",
+     "impact_if_wrong": "The demo could show a transfer as confirmed before anyone has accepted it.",
+     "validation_point": "The guest services lead signs the four states before the message templates are written.",
+     "status": "open",
+     "resolution": null
+    }
+   ]
+  },
+  "case-telecom": {
+   "n_of_m": "Choose a day-before reminder, a same-day delay explanation, or a phased combination. Decide which times must wait for the work order, and how a contested window is handed to a person.",
+   "capacity_limit": "A contested window goes to a person. No numeric crew cap is stated.",
+   "hard_constraints": [
+    "Do not book a visit without an explicit yes.",
+    "Do not quote a completion time that is not on the work order.",
+    "Do not change the broadband plan."
+   ],
+   "ai_boundary": "Turn an approved work order into a short reminder or delay note. Do not create appointments, guarantee an arrival, or change the plan.",
+   "figures": [
+    "About 640,000 home broadband lines.",
+    "About 11% of install contacts are about a missed window or an appointment the customer did not agree.",
+    "The provider wants the window, the delay, and any indoor equipment change to be explicit."
+   ],
+   "open_questions": [
+    {
+     "id": "OQ-TARIFF-RULES-INPUTS",
+     "topic": "Which work-order fields the reminder is allowed to quote",
+     "gap": "The stand-in does not include a real scheduling extract.",
+     "owner_role": "Install operations lead",
+     "working_assumption": "A synthetic work order carries a window, a delay reason, and a separate flag for an indoor equipment change.",
+     "impact_if_wrong": "The demo could quote a time the work order does not contain.",
+     "validation_point": "Install operations approves the work-order fields before the reminder copy is written.",
+     "status": "open",
+     "resolution": null
+    }
+   ]
+  },
+  "case-insurance": {
+   "n_of_m": "For each of three requests, decide what a completeness rule can check, what needs a document field, and what must wait for a specialist. A submitted form is not yet effective.",
+   "capacity_limit": "Incomplete drivers and open liability questions go to a specialist. No numeric queue cap is stated.",
+   "hard_constraints": [
+    "Do not authenticate the customer.",
+    "Do not decide liability or fault.",
+    "Do not change the policy record without a person.",
+    "Do not treat a submitted form as an effective change."
+   ],
+   "ai_boundary": "Draft a checklist from approved servicing rules and point at missing fields. Do not authenticate anyone, decide fault, or write the policy record.",
+   "figures": [
+    "About 95,000 active motor policies.",
+    "In 1,800 illustrative service requests, 14% need another pass.",
+    "The rework is incomplete garage details, an incomplete named driver, or courtesy-car dates that overlap an open repair."
+   ],
+   "open_questions": [
+    {
+     "id": "OQ-POLICY-RULE-TEMPLATES",
+     "topic": "Which completeness rules the three requests use",
+     "gap": "The stand-in does not include the insurer's real servicing manual.",
+     "owner_role": "Motor servicing lead",
+     "working_assumption": "Use a small rule set: garage name and address present, named driver complete, courtesy-car dates not overlapping an open liability question. Failures go to a specialist.",
+     "impact_if_wrong": "The demo would look like a generic form instead of a policy check.",
+     "validation_point": "The servicing lead approves the three rule sets before the status screen is built.",
+     "status": "open",
+     "resolution": null
+    }
+   ]
+  },
+  "case-domain-neutral": {
+   "n_of_m": "Choose a versioned card search, a station-impact view, or a staged combination. Decide when the answer must say the signed card is not enough.",
+   "capacity_limit": "A missing signature or a missing allergen step stops the answer. No numeric reviewer cap is stated.",
+   "hard_constraints": [
+    "Do not publish an official safety card.",
+    "Do not invent an allergen exception.",
+    "A generated summary must be labeled unofficial."
+   ],
+   "ai_boundary": "Suggest which stations a card change touches and draft a comprehension check from the signed card. Do not publish the card or invent an exception.",
+   "figures": [
+    "46 site safety cards and prep sheets.",
+    "About eight card updates a month.",
+    "In a spot check, 18% of shift answers used a retired card or skipped an allergen step."
+   ],
+   "open_questions": [
+    {
+     "id": "OQ-DEPENDENCY-DATA-SCHEMA",
+     "topic": "How a card version maps to the stations it changes",
+     "gap": "The stand-in does not include the group's real card library.",
+     "owner_role": "Kitchen standards lead",
+     "working_assumption": "Each synthetic card version lists the stations it touches, an owner, and whether the allergen step was signed.",
+     "impact_if_wrong": "The demo would not show which station still has the retired card.",
+     "validation_point": "The standards lead approves the sample card-to-station map before the impact view is shown.",
+     "status": "open",
+     "resolution": null
+    }
+   ]
+  }
+ }
+}

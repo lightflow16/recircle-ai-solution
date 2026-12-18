@@ -1,0 +1,327 @@
+{
+ "journeys": [
+  {
+   "actor": "Returns operations team",
+   "type": "human",
+   "journey_kind": "operational",
+   "current": [
+    "Receive returned items through stores and e-commerce channels.",
+    "Manually assess item condition with existing guidelines.",
+    "Exception: Redirect returns with incomplete or inconsistent condition data for further investigation.",
+    "Validate return conditions and approve disposition decisions.",
+    "Communicate return resolution and update inventory accordingly."
+   ],
+   "future": [
+    "Receive returns with AI-assisted condition data extraction and categorization.",
+    "Auto-flag returns with incomplete or inconsistent data for human review.",
+    "Exception: Items failing AI confidence threshold escalate to quality or product safety teams.",
+    "Approve dispositions aided by AI recommendations but retaining mandatory human check for safety-critical items.",
+    "Finalize disposition and communicate status rapidly back to customer service and inventory systems."
+   ]
+  },
+  {
+   "actor": "Quality team",
+   "type": "human",
+   "journey_kind": "operational",
+   "current": [
+    "Review returned items flagged for quality or inspection.",
+    "Clarify ambiguous or inconsistent inspection criteria internally.",
+    "Exception: Additional manual inspections triggered when data or quality is insufficient.",
+    "Approve resellable condition or assign disposition for clearance/disposal.",
+    "Provide feedback to returns operations on inspection criteria."
+   ],
+   "future": [
+    "Receive AI-enhanced inspection reports with clearer criteria and consistency checks.",
+    "Exception: Human inspection for returns where AI flags ambiguity remains mandatory.",
+    "Validate AI adjustments to inspection rules regularly with operational feedback.",
+    "Approve or adjust AI-proposed resellable grades and disposition plans.",
+    "Continuously update inspection criteria and train AI models based on quality trends."
+   ]
+  },
+  {
+   "actor": "Product safety team",
+   "type": "human",
+   "journey_kind": "operational",
+   "current": [
+    "Review safety reports from returns flagged by operations or quality teams.",
+    "Exception: All items lacking sufficient safety data are retained for detailed human review.",
+    "Confirm compliance with safety regulations before authorizing resale.",
+    "Communicate safety status and concerns back to operations and quality teams.",
+    "Sign off final disposition on safety grounds for all personal care and high-risk products."
+   ],
+   "future": [
+    "Receive AI-generated safety risk flags and data correlations on returned items.",
+    "Exception: Mandatory human safety assessment retained for personal care and small electronics.",
+    "Leverage AI to identify patterns in safety issues and problematic batches.",
+    "Approve updated safety disposition criteria integrating AI insights and human review.",
+    "Ensure traceability and documentation to support insurance and recall readiness."
+   ]
+  },
+  {
+   "actor": "Merchandising team",
+   "type": "human",
+   "journey_kind": "operational",
+   "current": [
+    "Review disposition rules and returns disposition plans.",
+    "Exception: Poor alignment with market demand noted when disposition strategies underperform.",
+    "Determine pricing strategies for returned items based on condition.",
+    "Manage inventory flow to optimize resale opportunities.",
+    "Adjust disposition rules periodically based on sales and returns data."
+   ],
+   "future": [
+    "Integrate AI-powered market-demand analytics with disposition recommendations.",
+    "Exception: Human override retained when AI market signals conflict with strategy or demand changes.",
+    "Refine pricing based on AI-condition grading and real-time market trends.",
+    "Coordinate closely with logistics and operations to balance inventory flows.",
+    "Continuously adjust disposition policies informed by AI insights and sales feedback."
+   ]
+  },
+  {
+   "actor": "Customer-service teams",
+   "type": "human",
+   "journey_kind": "operational",
+   "current": [
+    "Handle customer return inquiries and disputes through manual procedures.",
+    "Exception: Complex or rare return cases escalate to management or specialized teams.",
+    "Resolve refund disputes based on manual review and policy.",
+    "Collect customer feedback and document dissatisfaction.",
+    "Provide training updates based on recurring customer issues."
+   ],
+   "future": [
+    "Use AI to triage return inquiries and detect low-risk cases for instant resolution.",
+    "Exception: Escalate disputed or high-risk returns with ambiguous condition data to human agents.",
+    "Resolve disputes efficiently based on AI-assisted data and policy clarity.",
+    "Gather feedback systematically and feed insights to policy and operations teams.",
+    "Train representatives on updated AI-augmented return policies and customer interaction."
+   ]
+  }
+ ],
+ "pain_point_map": [
+  {
+   "pain_point": "PP-1",
+   "business_need": "BN-1",
+   "root_cause": "RC-1",
+   "severity": "High"
+  },
+  {
+   "pain_point": "PP-2",
+   "business_need": "BN-2",
+   "root_cause": "RC-2",
+   "severity": "Medium"
+  },
+  {
+   "pain_point": "PP-3",
+   "business_need": "BN-3",
+   "root_cause": "RC-3",
+   "severity": "High"
+  },
+  {
+   "pain_point": "PP-4",
+   "business_need": "BN-4",
+   "root_cause": "RC-4",
+   "severity": "Medium"
+  },
+  {
+   "pain_point": "PP-5",
+   "business_need": "BN-5",
+   "root_cause": "RC-5",
+   "severity": "High"
+  }
+ ],
+ "root_causes": [
+  {
+   "id": "RC-1",
+   "hypothesis": "Lack of clear guidelines for condition information causes frequent misclassifications and process redirects, creating operational inefficiencies and risk of lost recovery value.",
+   "pain_points": [
+    "PP-1"
+   ],
+   "evidence_status": "interview assumption",
+   "severity": "High",
+   "severity_basis": "High severity from interview input reflects operational delays and value loss from 24% returns with inconsistent or incomplete condition data; monthly volume implicated 14,000 weekly returns x4 = 56,000 per month with 24% = ~13,440 affected items per month.",
+   "test": "Measure the frequency of redirects and misclassifications before and after implementing condition data standardization and AI augmentation; validate reduction in affected returns percentage."
+  },
+  {
+   "id": "RC-3",
+   "hypothesis": "Over-reliance on automated data without sufficient human oversight leads to safety lapses, creating the risk of unsafe items being resold.",
+   "pain_points": [
+    "PP-3"
+   ],
+   "evidence_status": "interview assumption",
+   "severity": "High",
+   "severity_basis": "Potential high-harm risk due to unsafe products entering resale; operational risk overlaps with high volume of returns in personal care and electronics needing safety validation.",
+   "test": "Track safety incidents and recalls attributable to returns; evaluate if mandatory human checks on high-risk categories eliminate safety lapses in pilot programs."
+  },
+  {
+   "id": "RC-2",
+   "hypothesis": "Undefined inspection criteria cause inconsistency in grading, increasing operational delays and return processing costs.",
+   "pain_points": [
+    "PP-2"
+   ],
+   "evidence_status": "interview assumption",
+   "severity": "Medium",
+   "severity_basis": "Operational inefficiency due to time spent clarifying inspection rules; lower volume than RC-1 but directly impacts quality team workload and downstream decision accuracy.",
+   "test": "Audit inspection outcomes for consistency; assess improvements after implementing clearer, AI-supported inspection criteria."
+  },
+  {
+   "id": "RC-4",
+   "hypothesis": "Lack of integration of market intelligence into disposition decisions leads to suboptimal pricing and lower resale value.",
+   "pain_points": [
+    "PP-4"
+   ],
+   "evidence_status": "interview assumption",
+   "severity": "Medium",
+   "severity_basis": "Lower resale margin impacts overall returns recovery effectiveness and revenue; medium severity as merchandizing influences margin but may not cause direct process failure.",
+   "test": "Compare resale prices and inventory turnover before and after integration of AI-driven market demand data."
+  },
+  {
+   "id": "RC-5",
+   "hypothesis": "Inconsistent return policies across product groups confuse customers, increasing dissatisfaction and risk of loyalty loss.",
+   "pain_points": [
+    "PP-5"
+   ],
+   "evidence_status": "interview assumption",
+   "severity": "High",
+   "severity_basis": "Customer dissatisfaction and repeat contact volume impact brand loyalty and repeat purchases; high severity from assumed customer feedback and dispute rates.",
+   "test": "Survey customer satisfaction metrics and dispute escalation rates pre and post policy simplification and personalization."
+  }
+ ],
+ "scope": {
+  "in": [
+   "Design of a decision framework with AI-assisted condition extraction for four product groups: apparel, small electronics, homeware, and personal care.",
+   "Process redesign for condition assessment incorporating AI and human validation for safety-critical items.",
+   "Operational and governance roles for returns, quality, product safety, merchandising, and customer service teams.",
+   "Integration of market demand data and disposition strategies.",
+   "Customer interaction improvements and return policy simplification."
+  ],
+  "out": [
+   "AI certification of product safety or override of refund entitlements.",
+   "Details of procurement financial planning beyond disposition and resale implications.",
+   "Jurisdiction-specific compliance and product safety laws pending approval (see OQ-JUR).",
+   "Direct insurance procurement and premium negotiations.",
+   "Pricing and promotions unrelated to disposition decisions or AI framework."
+  ],
+  "deferred": [
+   {
+    "item": "Final product-safety rules for resale approval per jurisdiction and product group",
+    "stage": "D3",
+    "minimum_treatment_now": "Working assumptions allow operation with human safety checks; product-safety can finalize rules based on initial AI- and policy-driven framework."
+   }
+  ]
+ },
+ "fte_inputs": {
+  "volume_per_month": 56000,
+  "handle_minutes": 8,
+  "productive_hours_per_month": 160,
+  "basis": "Estimated 14,000 returns/week x 4 = 56,000 returns/month; average manual handling estimated at 8 minutes per return for condition assessment, exception handling and disposition validation (ASSUMPTION, no case time data).",
+  "tag": "ASSUMPTION"
+ },
+ "opex_inputs": {
+  "fte_cost_per_month": 0,
+  "infra_per_month": 0,
+  "tokens_per_month_usd": 0,
+  "retry_fees_per_month": 0,
+  "penalties_per_month": 0,
+  "notifications_per_month": 0,
+  "basis": "No monetary rates stated in the case; opex cost rates and infrastructure expenses are not provided and remain at zero pending input from finance and procurement teams.",
+  "tag": "ASSUMPTION"
+ },
+ "kpis": [
+  {
+   "name": "Share of returns with complete and consistent condition data",
+   "bn": [
+    "BN-1"
+   ],
+   "unit": "percentage",
+   "population": "Monthly returns volume",
+   "baseline": "76",
+   "baseline_source": "Case figure: 24% of returns have incomplete or inconsistent condition information (FACT).",
+   "target": "90",
+   "target_basis": "Assumption based on improvements from AI-assisted data capture and process standardization (Team 15 inputs).",
+   "target_date": "2027-12-31",
+   "measure_owner": "Returns operations team lead",
+   "review_point": "Quarterly review",
+   "method": "Sample audits of return condition data completeness and consistency",
+   "source_status": "assumed"
+  },
+  {
+   "name": "Reduction in safety-related incidents from returned products",
+   "bn": [
+    "BN-3"
+   ],
+   "unit": "number of incidents per year",
+   "population": "All returned products particularly in personal-care and electronics",
+   "baseline": "Unknown - no baseline provided",
+   "baseline_source": "No baseline data stated in case or interviews.",
+   "target": "50% reduction from pre-implementation period",
+   "target_basis": "Human and AI combined review expected to reduce safety lapses as per stakeholder hypothesis.",
+   "target_date": "2028-06-30",
+   "measure_owner": "Product safety team lead",
+   "review_point": "Biannual safety report",
+   "method": "Incident tracking and safety audits",
+   "source_status": "unknown"
+  },
+  {
+   "name": "Consistency score of inspection grading across returns",
+   "bn": [
+    "BN-2"
+   ],
+   "unit": "consistency index (0-100 scale)",
+   "population": "Quality team inspected returns",
+   "baseline": "Unknown",
+   "baseline_source": "No measured baseline provided; process variation noted in interviews.",
+   "target": "80+",
+   "target_basis": "Improved clarity and AI support expected to improve grading consistency.",
+   "target_date": "2027-09-30",
+   "measure_owner": "Quality team manager",
+   "review_point": "Monthly quality reviews",
+   "method": "Inter-rater reliability audits with AI calibrated criteria",
+   "source_status": "unknown"
+  },
+  {
+   "name": "Resale revenue uplift via AI-driven disposition and pricing",
+   "bn": [
+    "BN-4"
+   ],
+   "unit": "percentage uplift in resale revenue",
+   "population": "Returns resold via disposition process",
+   "baseline": "No quantitative baseline available",
+   "baseline_source": "Current resale pricing and disposition performance to be measured at pilot start.",
+   "target": "10% uplift",
+   "target_basis": "Market intelligence integration and AI condition grading expected to increase resale margins.",
+   "target_date": "2028-03-31",
+   "measure_owner": "Merchandising director",
+   "review_point": "Quarterly sales analysis",
+   "method": "Before-and-after margin and revenue comparison",
+   "source_status": "unknown"
+  },
+  {
+   "name": "Customer satisfaction rating on returns experience",
+   "bn": [
+    "BN-5"
+   ],
+   "unit": "CSAT score (0–100 scale)",
+   "population": "Customers returning products across all channels",
+   "baseline": "Baseline not stated; assumed mid-range",
+   "baseline_source": "Customer feedback surveys (assumed).",
+   "target": "Increase by 15 points",
+   "target_basis": "Return policy simplification and AI-assisted resolution expected to improve customer satisfaction.",
+   "target_date": "2027-12-31",
+   "measure_owner": "Customer service manager",
+   "review_point": "Monthly CSAT reports",
+   "method": "Customer surveys post-return transaction",
+   "source_status": "assumed"
+  }
+ ],
+ "kpi_exclusions": [
+  {
+   "outcome": "Return rate reduction",
+   "reason": "No baseline return rate provided in the case for the retailer or pilot categories.",
+   "owner_role": "Product Owner"
+  },
+  {
+   "outcome": "Refund dispute rate",
+   "reason": "No baseline dispute volumes or resolution times stated, making target setting infeasible.",
+   "owner_role": "Customer-Service team lead"
+  }
+ ]
+}

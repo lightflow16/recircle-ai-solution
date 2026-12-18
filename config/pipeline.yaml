@@ -1,0 +1,77 @@
+inputs:
+  workbook_html: inputs_so_far/use_case.md
+  v3_instructions: quality_bar.md
+  selection_brief: inputs_so_far/use_case.md
+  accelerator_xlsx: inputs_so_far/use_case.md
+
+# A1a selection criteria. Integer percentages; must sum to exactly 100.
+selection_weights:
+  demonstrability: 20
+  business_value: 15
+  decision_clarity: 15
+  agentic_fit: 15
+  safeguards: 10
+  synthetic_data_feasibility: 15
+  case_specific_evidence: 10
+stability_delta: 2
+
+# A4 option-scoring criteria. Integer percentages; must sum to exactly 100.
+option_weights:
+  business_outcome: 25
+  feasibility_in_poc: 20
+  control_and_safety: 20
+  run_cost: 15
+  reversibility: 10
+  time_to_value: 10
+
+output_caps:
+  explore: 4000
+  a1a: 9000
+  draft: 6000
+  a8_report: 14000
+  a9: 5000
+  a6c: 4000
+  repair_input: 2000
+
+timeouts_s:
+  chat: 900
+  a6c: 600
+  poc_subprocess: 120
+
+retries:
+  transport_max: 2
+  backoff_s: [2, 8]
+
+deliverables:
+  D1: {name: "Problem & success snapshot", slug: "Problem_and_success_snapshot", scored: true, author: A2, phase: explore}
+  D2: {name: "Architecture options & decision", slug: "Architecture_options_and_decision", scored: true, author: A4, phase: build}
+  D3: {name: "Future-state solution & workflow", slug: "Future-state_solution_and_workflow", scored: true, author: A5, phase: build}
+  D4: {name: "POC / validation", slug: "POC_validation_evidence", scored: false, author: A6f, phase: build}
+  D5: {name: "Delivery & risk plan", slug: "Delivery_and_risk_plan", scored: true, author: A7, phase: validate}
+
+upstream:
+  D1: []
+  D2: [D1]
+  D3: [D1, D2]
+  D5: [D1, D2, D3]
+
+# Exact submission manifest (QA-009). [date] is the freeze date YYYY-MM-DD.
+manifest:
+  deliverables:
+    - deliverables/W1_Problem_and_success_snapshot.md
+    - deliverables/W2_Architecture_options_and_decision.md
+    - deliverables/W3_Future-state_solution_and_workflow.md
+    - deliverables/W4_POC_validation_evidence.md
+    - deliverables/W5_Delivery_and_risk_plan.md
+  qa_reports:
+    - deliverables/Overall_Quality_Report_W1_Problem_and_success_snapshot_[date].pdf
+    - deliverables/Overall_Quality_Report_W2_Architecture_options_and_decision_[date].pdf
+    - deliverables/Overall_Quality_Report_W3_Future-state_solution_and_workflow_[date].pdf
+    - deliverables/Overall_Quality_Report_W5_Delivery_and_risk_plan_[date].pdf
+  pack:
+    - deliverables/Quality_Status_Summary.md
+    - deliverables/Requirement_Owner_Check.md
+    - deliverables/Demo_Storyline.md
+    - evidence/ledger_export.jsonl
+    - evidence/decision_log_export.jsonl
+    - evidence/trace_matrix.csv

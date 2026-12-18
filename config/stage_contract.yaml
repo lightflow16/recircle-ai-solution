@@ -1,0 +1,57 @@
+# D1, D2, and D3 each have a template step, an input prompt, and a review prompt.
+# D2 uses the D1 template shape as its baseline. D3 reads D1 and D2 only.
+
+schedule:
+  session_date: "2026-12-10"
+  window: "10:00-16:00"
+  active_hours: 5.5
+  run_minutes: 240
+  marks_minutes:
+    D1: 45
+    D2: 35
+    D3: 30
+
+ownership:
+  human_owner: operator
+  note: "FRIDAY_OPERATOR reviews each step. Generated output is not accepted until the line-by-line checks pass and a person freezes the deliverable."
+
+stages:
+  D1:
+    title: "Problem & success snapshot"
+    phase: explore
+    template_prompt: STAGE-W1-TEMPLATE
+    input_prompt: SOL-001
+    review_prompt: STAGE-W1-REVIEW
+    template_sections: ["Answer first", "Problem and context", "Stakeholders", "Success measures", "Open questions"]
+    produces:
+      problem_statement: "Heading matching problem"
+      use_case_context: "Heading matching context; the problem section may carry both"
+    captures: ["problem statement", "business context", "stakeholders and roles", "primary interests and concerns", "key constraints"]
+    consumes: [case_slice, case_lock, baseline, numbers, d_spec, schedule]
+  D2:
+    title: "Architecture options & decision"
+    phase: build
+    template_prompt: STAGE-W2-TEMPLATE
+    input_prompt: SOL-005
+    review_prompt: STAGE-W2-REVIEW
+    baseline_template: STAGE-W1-TEMPLATE
+    template_sections: ["Answer first", "Current state", "Options compared", "Trade-offs and implications", "Controls", "Open questions"]
+    produces:
+      current_state: "Heading matching current state. This is what D3 reads."
+    captures: ["pros and cons", "justification of the chosen option", "IT feasibility against organisational dynamics"]
+    consumes_from:
+      D1: [problem_statement, use_case_context]
+    also_consumes: [options, d_spec, schedule, human_note]
+  D3:
+    title: "Future-state solution & workflow"
+    phase: build
+    template_prompt: STAGE-W3-TEMPLATE
+    input_prompt: SOL-006
+    review_prompt: STAGE-W3-REVIEW
+    template_sections: ["How the new process works", "Swimlane", "Exceptions and safeguards", "RBAC"]
+    consumes_from:
+      D1: [problem_statement, use_case_context]
+      D2: [current_state]
+    captures: ["updated organisation and task structure", "stakeholder mapping", "how value is realised", "continuity with D1 and D2"]
+    separate_use_case_input: false
+    forbidden_inputs: [case_slice, case_lock]

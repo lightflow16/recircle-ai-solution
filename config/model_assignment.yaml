@@ -1,0 +1,65 @@
+# Families come from the `family` field, never from the model name.
+# Replace ids with what `python -m friday doctor` lists from GET /models on the target.
+models:
+  - {id: gpt-4o-mini,        family: openai,    input: 0.15, output: 0.60, coding: false}
+  - {id: gpt-4.1-mini,       family: openai,    input: 0.40, output: 1.60, coding: false}
+  - {id: claude-3-5-haiku,   family: anthropic, input: 0.80, output: 4.00, coding: false}
+  - {id: claude-sonnet-4,    family: anthropic, input: 3.00, output: 15.0, coding: false}
+  - {id: gemini-2.0-flash,   family: google,    input: 0.10, output: 0.40, coding: false}
+  - {id: gemini-2.5-flash,   family: google,    input: 0.30, output: 2.50, coding: false}
+  - {id: deepseek-chat,      family: deepseek,  input: 0.27, output: 1.10, coding: false}
+  - {id: gpt-5.3-codex,      family: openai,    input: 1.25, output: 10.0, coding: true}
+  # Local Lemonade Server (Vulkan on the RTX 4080 SUPER). Priced above the cloud
+  # catalog so a full resolver still prefers the cloud ids. Doctor keeps only the
+  # ids GET /v1/models actually returns, which on this PC is these four.
+  - {id: Gemma-4-E4B-it-GGUF,          family: google,     input: 3.50, output: 16.0, coding: false}
+  - {id: Qwen3-4B-Instruct-2507-GGUF,  family: qwen,       input: 3.60, output: 16.5, coding: false}
+  - {id: Phi-4-mini-instruct-GGUF,     family: microsoft,  input: 3.70, output: 17.0, coding: false}
+  - {id: Devstral-Small-2507-GGUF,     family: mistral,    input: 5.00, output: 20.0, coding: true}
+
+# Roles list candidate seats. The resolver picks the cheapest legal combination.
+# `pin` forces a primary; `alternate` is used only after model-not-found or 429 retries.
+roles:
+  A1a:            {phase: explore}
+  A1a_second:     {phase: explore}
+  A1b:            {phase: explore}
+  A2a:            {phase: explore}
+  A2b:            {phase: explore}
+  A2c:            {phase: explore}
+  A2:             {phase: explore}
+  A3:             {phase: build}
+  A4:             {phase: build}
+  A5:             {phase: build}
+  A6a:            {phase: build}
+  A6b:            {phase: build}
+  A6c:            {phase: build, coding: true}
+  merge_resolver: {phase: build}
+  A6d:            {phase: validate}
+  A6e:            {phase: validate}
+  A6f:            {phase: validate}
+  A7:             {phase: validate}
+  A8:             {phase: validate}
+  A9:             {phase: validate}
+  A10:            {phase: validate}
+
+# Separation constraints: every seat in a group must be a distinct family.
+constraints:
+  - name: d1_review_triangle
+    seats: [A2, A8, A9]
+  - name: d2_review_triangle
+    seats: [A4, A8, A9]
+  - name: d3_review_triangle
+    seats: [A5, A8, A9]
+  - name: d5_review_triangle
+    seats: [A7, A8, A9]
+  - name: d2_options_vs_critic
+    seats: [A3, A4]
+    no_coding: true
+  - name: code_vs_security_review
+    seats: [A6c, A6e]
+  - name: code_vs_merge_resolver
+    seats: [A6c, merge_resolver]
+  - name: a1a_two_runs
+    seats: [A1a, A1a_second]
+  - name: synth_validator_vs_designer
+    seats: [A6a, A6b]

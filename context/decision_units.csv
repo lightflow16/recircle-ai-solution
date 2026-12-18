@@ -1,0 +1,101 @@
+unit_id,days_to_deadline,needs_assistance,contact_channel,open_query,candidate_outcome,synthetic_label
+DU-00001,10,False,none,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00002,3,False,branch,False,Resell as full price,SYNTHETIC - NOT REAL
+DU-00003,1,True,none,True,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00004,13,True,branch,False,Provide full visibility into inspection and disposition,SYNTHETIC - NOT REAL
+DU-00005,1,False,none,True,Resell as full price,SYNTHETIC - NOT REAL
+DU-00006,1,False,phone,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00007,3,False,phone,True,Mandatory qualified human check required,SYNTHETIC - NOT REAL
+DU-00008,6,False,branch,False,Mandatory qualified human check required,SYNTHETIC - NOT REAL
+DU-00009,6,False,none,False,Recycle or responsibly dispose,SYNTHETIC - NOT REAL
+DU-00010,14,False,phone,False,Limited visibility (current state),SYNTHETIC - NOT REAL
+DU-00011,7,True,digital,False,Repair or refurbish,SYNTHETIC - NOT REAL
+DU-00012,14,False,branch,True,Return to supplier/vendor,SYNTHETIC - NOT REAL
+DU-00013,5,False,phone,False,Return to supplier/vendor,SYNTHETIC - NOT REAL
+DU-00014,1,False,branch,False,Mandatory qualified human check required,SYNTHETIC - NOT REAL
+DU-00015,10,False,digital,False,Mandatory qualified human check required,SYNTHETIC - NOT REAL
+DU-00016,14,True,branch,False,Recycle or responsibly dispose,SYNTHETIC - NOT REAL
+DU-00017,2,True,digital,False,Provide full visibility into inspection and disposition,SYNTHETIC - NOT REAL
+DU-00018,14,False,none,False,Repair or refurbish,SYNTHETIC - NOT REAL
+DU-00019,0,False,digital,True,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00020,15,True,digital,True,Resell as full price,SYNTHETIC - NOT REAL
+DU-00021,12,False,none,True,Recycle or responsibly dispose,SYNTHETIC - NOT REAL
+DU-00022,12,False,phone,False,No human check needed (AI-assisted),SYNTHETIC - NOT REAL
+DU-00023,8,False,digital,False,Return to supplier/vendor,SYNTHETIC - NOT REAL
+DU-00024,7,False,phone,True,Provide full visibility into inspection and disposition,SYNTHETIC - NOT REAL
+DU-00025,7,True,phone,False,Store-first inspection,SYNTHETIC - NOT REAL
+DU-00026,4,False,digital,False,Repair or refurbish,SYNTHETIC - NOT REAL
+DU-00027,4,False,branch,False,Escalate disputes for resolution,SYNTHETIC - NOT REAL
+DU-00028,12,False,none,True,Provide full visibility into inspection and disposition,SYNTHETIC - NOT REAL
+DU-00029,12,True,branch,False,Recycle or responsibly dispose,SYNTHETIC - NOT REAL
+DU-00030,5,True,branch,True,Mandatory qualified human check required,SYNTHETIC - NOT REAL
+DU-00031,4,False,digital,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00032,6,False,phone,False,Repair or refurbish,SYNTHETIC - NOT REAL
+DU-00033,11,False,branch,False,Recycle or responsibly dispose,SYNTHETIC - NOT REAL
+DU-00034,15,False,branch,True,Limited visibility (current state),SYNTHETIC - NOT REAL
+DU-00035,10,False,none,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00036,0,False,digital,True,No human check needed (AI-assisted),SYNTHETIC - NOT REAL
+DU-00037,0,False,digital,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00038,8,False,phone,False,Resell as full price,SYNTHETIC - NOT REAL
+DU-00039,10,False,phone,False,Return to supplier/vendor,SYNTHETIC - NOT REAL
+DU-00040,7,False,none,False,Store-first inspection,SYNTHETIC - NOT REAL
+DU-00041,0,False,none,False,Limited visibility (current state),SYNTHETIC - NOT REAL
+DU-00042,11,False,digital,False,Repair or refurbish,SYNTHETIC - NOT REAL
+DU-00043,2,False,phone,False,Repair or refurbish,SYNTHETIC - NOT REAL
+DU-00044,6,False,branch,False,Provide full visibility into inspection and disposition,SYNTHETIC - NOT REAL
+DU-00045,11,False,branch,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00046,12,False,phone,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00047,13,False,digital,True,Limited visibility (current state),SYNTHETIC - NOT REAL
+DU-00048,12,False,branch,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00049,4,True,none,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00050,15,False,digital,True,No human check needed (AI-assisted),SYNTHETIC - NOT REAL
+DU-00051,4,True,branch,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00052,13,False,phone,False,Resell as full price,SYNTHETIC - NOT REAL
+DU-00053,0,False,digital,False,Escalate disputes for resolution,SYNTHETIC - NOT REAL
+DU-00054,10,False,none,False,Store-first inspection,SYNTHETIC - NOT REAL
+DU-00055,11,False,none,False,No human check needed (AI-assisted),SYNTHETIC - NOT REAL
+DU-00056,4,False,branch,False,Escalate disputes for resolution,SYNTHETIC - NOT REAL
+DU-00057,5,False,phone,True,Recycle or responsibly dispose,SYNTHETIC - NOT REAL
+DU-00058,3,False,digital,False,No human check needed (AI-assisted),SYNTHETIC - NOT REAL
+DU-00059,15,False,branch,False,Store-first inspection,SYNTHETIC - NOT REAL
+DU-00060,7,False,branch,False,No human check needed (AI-assisted),SYNTHETIC - NOT REAL
+DU-00061,14,False,branch,False,Mandatory qualified human check required,SYNTHETIC - NOT REAL
+DU-00062,6,False,none,False,Escalate disputes for resolution,SYNTHETIC - NOT REAL
+DU-00063,15,False,phone,False,Resell as discounted/open-box,SYNTHETIC - NOT REAL
+DU-00064,6,False,phone,False,Return to supplier/vendor,SYNTHETIC - NOT REAL
+DU-00065,14,False,phone,False,Resell as full price,SYNTHETIC - NOT REAL
+DU-00066,9,False,phone,False,Provide full visibility into inspection and disposition,SYNTHETIC - NOT REAL
+DU-00067,11,False,phone,False,Resell as full price,SYNTHETIC - NOT REAL
+DU-00068,3,False,none,True,Provide full visibility into inspection and disposition,SYNTHETIC - NOT REAL
+DU-00069,7,False,none,False,Return to supplier/vendor,SYNTHETIC - NOT REAL
+DU-00070,10,False,digital,False,Limited visibility (current state),SYNTHETIC - NOT REAL
+DU-00071,11,True,none,False,Store-first inspection,SYNTHETIC - NOT REAL
+DU-00072,12,False,digital,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00073,3,False,phone,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00074,2,False,branch,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00075,8,False,none,False,Provide full visibility into inspection and disposition,SYNTHETIC - NOT REAL
+DU-00076,8,False,none,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00077,8,True,phone,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00078,8,False,branch,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00079,7,True,branch,False,Repair or refurbish,SYNTHETIC - NOT REAL
+DU-00080,13,False,digital,False,Store-first inspection,SYNTHETIC - NOT REAL
+DU-00081,7,False,phone,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00082,6,False,digital,False,Resell as full price,SYNTHETIC - NOT REAL
+DU-00083,9,False,phone,False,Escalate disputes for resolution,SYNTHETIC - NOT REAL
+DU-00084,0,False,branch,True,Limited visibility (current state),SYNTHETIC - NOT REAL
+DU-00085,6,False,phone,False,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00086,13,False,none,False,Resell as discounted/open-box,SYNTHETIC - NOT REAL
+DU-00087,6,False,digital,True,Limited visibility (current state),SYNTHETIC - NOT REAL
+DU-00088,4,False,digital,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00089,0,True,digital,False,Store-first inspection,SYNTHETIC - NOT REAL
+DU-00090,2,False,none,False,Provide full visibility into inspection and disposition,SYNTHETIC - NOT REAL
+DU-00091,9,False,digital,True,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00092,5,False,branch,False,Repair or refurbish,SYNTHETIC - NOT REAL
+DU-00093,10,False,digital,False,Hybrid inspection (store plus centralized),SYNTHETIC - NOT REAL
+DU-00094,0,False,branch,False,No human check needed (AI-assisted),SYNTHETIC - NOT REAL
+DU-00095,6,False,branch,True,Centralized assessment,SYNTHETIC - NOT REAL
+DU-00096,4,False,branch,False,Resell as discounted/open-box,SYNTHETIC - NOT REAL
+DU-00097,9,False,branch,False,No human check needed (AI-assisted),SYNTHETIC - NOT REAL
+DU-00098,4,False,none,False,Limited visibility (current state),SYNTHETIC - NOT REAL
+DU-00099,15,False,phone,True,Limited visibility (current state),SYNTHETIC - NOT REAL
+DU-00100,13,False,phone,False,Escalate disputes for resolution,SYNTHETIC - NOT REAL

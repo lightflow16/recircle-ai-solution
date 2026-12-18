@@ -1,0 +1,33 @@
+# Autonomy levels for pipeline agents. Assigned only after the base requirements pass.
+# Level 1 is not used: a step with no model is code or a person, not an autonomy level.
+# No level accepts its own output. Freeze, merge, and spend stay with the human owner.
+
+base_requirements:
+  llm: "A model produces this step's output."
+  tool_calls: "The step names harness tools that code executes. Allowed names: read_inputs, save_output, write_poc. The model is not given an open tool channel."
+  memory: "The step is given named prior artifacts from the blackboard or the ledger. memory_keys must be non-empty."
+rule: "All three must be true before an autonomy level is assigned. If any one is false, autonomy is null."
+
+levels:
+  2:
+    name: Recommend
+    means: "The model scores, ranks, or proposes. A person decides. The model does not write the accepted deliverable."
+    tier: recommend
+  3:
+    name: Draft
+    means: "The model writes a draft inside the requested sections. The line-by-line check and a person must both accept it before the stage is complete."
+    tier: draft
+  4:
+    name: Bounded change
+    means: "The model may write files only through write_poc, inside the agent worktree. A person merges. The model does not commit to main."
+    tier: draft
+    requires_tools: [write_poc]
+  5:
+    name: Supervised chain
+    means: "The model could run the stage's tools in sequence. A different human step would still have to accept the result. No seat may freeze, merge, or spend."
+    assigned: false
+    reason: "Level 5 is defined and not assigned. No current seat is split from the human who accepts the stage, so none may hold it."
+
+assignable: [2, 3, 4]
+human_owner: operator
+human_owner_means: "The person named in FRIDAY_OPERATOR. One local operator owns every accept, review, freeze, and merge."

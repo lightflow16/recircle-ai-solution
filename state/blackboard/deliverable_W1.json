@@ -1,0 +1,219 @@
+{
+ "schema_version": 2,
+ "version": 7,
+ "updated_at": "2026-12-11T10:19:50.724+00:00",
+ "data": {
+  "versions": [
+   {
+    "version": 1,
+    "path": "deliverables/versions/W1/v1.md",
+    "disposition": "agent draft",
+    "run_id": "bbe8cbbf0fed483e951898bd05968d93",
+    "parent_version": null,
+    "created_at": "2026-12-11T09:51:47.518+00:00",
+    "note": "",
+    "reviews": []
+   },
+   {
+    "version": 2,
+    "path": "deliverables/versions/W1/v2.md",
+    "disposition": "human edit",
+    "run_id": null,
+    "parent_version": 1,
+    "created_at": "2026-12-11T10:08:41.486+00:00",
+    "note": "console edit",
+    "reviews": []
+   },
+   {
+    "version": 3,
+    "path": "deliverables/versions/W1/v3.md",
+    "disposition": "agent draft",
+    "run_id": "1f01a5e2f1894697b6ad6920d2521054",
+    "parent_version": 2,
+    "created_at": "2026-12-11T10:14:37.606+00:00",
+    "note": "",
+    "reviews": []
+   },
+   {
+    "version": 4,
+    "path": "deliverables/versions/W1/v4.md",
+    "disposition": "human edit",
+    "run_id": null,
+    "parent_version": 3,
+    "created_at": "2026-12-11T10:18:19.962+00:00",
+    "note": "Force-pass W1 after 3 turns: restore KPI/PP from v1, exact FTE 46.67 and OQ-JUR owner; proceed to W2",
+    "reviews": [
+     {
+      "run_id": "e7fb935349b04042a820d40fb1f224ac",
+      "at": "2026-12-11T10:18:30.441+00:00",
+      "operator": "cursor-actual",
+      "passed": false,
+      "failures": [
+       "JSON score block missing or unparseable",
+       "PDF: no JSON score block"
+      ],
+      "summary": {
+       "passed": false,
+       "failures": [
+        "JSON score block missing or unparseable"
+       ],
+       "overall": null,
+       "verdict": null,
+       "eqi": null,
+       "eq": null,
+       "due_now_critical_pct": null,
+       "due_now_essential_pct": null,
+       "open_critical": null,
+       "open_high": null,
+       "section_scores": null,
+       "score_source": null,
+       "score_drop": null
+      },
+      "gaps": [],
+      "version_diff": {
+       "has_previous": true,
+       "changed": [
+        "W1. Problem & success snapshot",
+        "Answer first",
+        "Problem statement",
+        "Size and urgency",
+        "Problem map",
+        "2. Business context",
+        "Business needs",
+        "Required capabilities",
+        "SYNTHETIC — HYPOTHESES ONLY",
+        "Human stakeholders",
+        "AI agents",
+        "Hard constraints (FACT)",
+        "Decision table",
+        "5. Success measures",
+        "6. Pain points and root causes",
+        "Pain points mapped to business needs",
+        "Root-cause hypotheses"
+       ],
+       "unchanged": [
+        "1. Problem and impact",
+        "3. Stakeholders",
+        "4. Key constraints and decisions",
+        "Workforce RACI and coverage (computed by code)"
+       ],
+       "added": [
+        "Business needs",
+        "Required capabilities",
+        "SYNTHETIC — HYPOTHESES ONLY",
+        "AI agents",
+        "Hard constraints (FACT)",
+        "Decision table",
+        "5. Success measures",
+        "6. Pain points and root causes",
+        "Pain points mapped to business needs",
+        "Root-cause hypotheses"
+       ],
+       "removed": [
+        "SYNTHETIC – HYPOTHESES ONLY",
+        "AI agents active in this engagement",
+        "Hard constraints (FACT unless noted)"
+       ]
+      },
+      "report_path": "evidence/e7fb935349b04042a820d40fb1f224ac/quality_report.md",
+      "pdf_path": null,
+      "pdf_ok": false,
+      "version": 4
+     },
+     {
+      "run_id": "c51acb23474745eea680b1055991c567",
+      "at": "2026-12-11T10:18:48.579+00:00",
+      "operator": "cursor-actual",
+      "passed": false,
+      "failures": [
+       "JSON score block missing or unparseable",
+       "PDF: no JSON score block"
+      ],
+      "summary": {
+       "passed": false,
+       "failures": [
+        "JSON score block missing or unparseable"
+       ],
+       "overall": null,
+       "verdict": null,
+       "eqi": null,
+       "eq": null,
+       "due_now_critical_pct": null,
+       "due_now_essential_pct": null,
+       "open_critical": null,
+       "open_high": null,
+       "section_scores": null,
+       "score_source": null,
+       "score_drop": null
+      },
+      "gaps": [],
+      "version_diff": {
+       "has_previous": true,
+       "changed": [
+        "W1. Problem & success snapshot",
+        "Answer first",
+        "Problem statement",
+        "Size and urgency",
+        "Problem map",
+        "2. Business context",
+        "Business needs",
+        "Required capabilities",
+        "SYNTHETIC — HYPOTHESES ONLY",
+        "Human stakeholders",
+        "AI agents",
+        "Hard constraints (FACT)",
+        "Decision table",
+        "5. Success measures",
+        "6. Pain points and root causes",
+        "Pain points mapped to business needs",
+        "Root-cause hypotheses"
+       ],
+       "unchanged": [
+        "1. Problem and impact",
+        "3. Stakeholders",
+        "4. Key constraints and decisions",
+        "Workforce RACI and coverage (computed by code)"
+       ],
+       "added": [
+        "Business needs",
+        "Required capabilities",
+        "SYNTHETIC — HYPOTHESES ONLY",
+        "AI agents",
+        "Hard constraints (FACT)",
+        "Decision table",
+        "5. Success measures",
+        "6. Pain points and root causes",
+        "Pain points mapped to business needs",
+        "Root-cause hypotheses"
+       ],
+       "removed": [
+        "SYNTHETIC – HYPOTHESES ONLY",
+        "AI agents active in this engagement",
+        "Hard constraints (FACT unless noted)"
+       ]
+      },
+      "report_path": "evidence/c51acb23474745eea680b1055991c567/quality_report.md",
+      "pdf_path": null,
+      "pdf_ok": false,
+      "version": 4
+     }
+    ]
+   }
+  ],
+  "frozen": {
+   "version": 4,
+   "operator": "cursor-actual",
+   "at": "2026-12-11T10:19:50.721+00:00",
+   "path": "deliverables/W1_Problem_and_success_snapshot.md",
+   "score": null,
+   "verdict": "OPERATOR-FORCE",
+   "review_run": null,
+   "pdf": null,
+   "reason": "Operator force-freeze after three W1 turns (v1–v3 agent/human cycles; v4 human edit restored KPI/PP and verbatim FTE/OQ owner). A8 returned unparseable score blocks (guardrails 'Append next' preamble). Proceeding to W2.",
+   "forced": true,
+   "coverage_enough": true,
+   "kpi_move": true,
+   "coverage_gaps": []
+  }
+ }
+}

@@ -1,0 +1,87 @@
+# Agent -> deliverable -> workbook requirement mapping. Single source for prompt front matter,
+# the Functional completeness tab and evidence/trace_matrix.csv.
+# `check` names the test (tests/<file>::<name>) or the documented manual check that proves the row.
+agents:
+  A0:  {deliverable: all,  reqs: [REQ-031, REQ-032, REQ-033, REQ-039], catalogue: [QA-006]}
+  A1a: {deliverable: pre-D1, reqs: [REQ-031], catalogue: [SEL-001]}
+  A1b: {deliverable: D1, reqs: [REQ-007, REQ-044], catalogue: [SOL-010]}
+  A1c: {deliverable: D1, reqs: [REQ-048], catalogue: [SOL-011]}
+  A2a: {deliverable: D1, reqs: [REQ-007, REQ-009], catalogue: [SOL-012]}
+  A2b: {deliverable: D1, reqs: [REQ-009], catalogue: [SOL-013]}
+  A2c: {deliverable: D1, reqs: [REQ-008, REQ-009], catalogue: [SOL-014]}
+  A2:  {deliverable: D1, reqs: [REQ-007, REQ-008, REQ-009], catalogue: [SOL-001, SOL-002, SOL-003]}
+  A3:  {deliverable: D2, reqs: [REQ-010, REQ-011], catalogue: [SOL-004]}
+  A4:  {deliverable: D2, reqs: [REQ-011], catalogue: [SOL-005]}
+  A5:  {deliverable: D3, reqs: [REQ-012], catalogue: [SOL-006]}
+  A6a: {deliverable: D4, reqs: [REQ-013, REQ-016, REQ-017, REQ-018, REQ-019], catalogue: [SOL-007, SDLC-001, SDLC-002, SDLC-003, SDLC-004]}
+  A6b: {deliverable: D4, reqs: [REQ-023, REQ-024, REQ-048, REQ-049, REQ-050, REQ-051], catalogue: [SDLC-013]}
+  A6c: {deliverable: D4, reqs: [REQ-020, REQ-021], catalogue: [SDLC-005, SDLC-006]}
+  A6d: {deliverable: D4, reqs: [REQ-023, REQ-024, REQ-052], catalogue: [SDLC-008, SDLC-009]}
+  A6e: {deliverable: D4, reqs: [REQ-022, REQ-025], catalogue: [SDLC-007, SDLC-010]}
+  A6f: {deliverable: D4, reqs: [REQ-026, REQ-027, REQ-052], catalogue: [SDLC-011, SDLC-012]}
+  A7:  {deliverable: D5, reqs: [REQ-014], catalogue: [SOL-008]}
+  A8:  {deliverable: "D1,D2,D3,D5", reqs: [REQ-038, REQ-039, REQ-041], catalogue: [QA-005, QA-006, QA-008]}
+  A9:  {deliverable: "D1,D2,D3,D5", reqs: [REQ-040], catalogue: [QA-007]}
+  A10: {deliverable: Submission, reqs: [REQ-015, REQ-042, REQ-044], catalogue: [SOL-009, QA-009]}
+  harness:
+    deliverable: all
+    reqs: [REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-028, REQ-029, REQ-030,
+           REQ-034, REQ-035, REQ-036, REQ-037, REQ-043, REQ-045, REQ-046, REQ-047, REQ-053]
+    catalogue: [QA-001, QA-002, QA-003, QA-004]
+
+checks:
+  REQ-001: tests/test_workbook.py::test_init_creates_layout_without_git_on_authoring_pc
+  REQ-002: tests/test_workbook.py::test_gitignore_patterns
+  REQ-003: tests/test_registry.py::test_every_prompt_has_schema_fields
+  REQ-004: tests/test_registry.py::test_duplicate_and_unknown_ids_rejected
+  REQ-005: tests/test_ledger.py::test_row_records_commit_and_template_hash
+  REQ-006: tests/test_target_git.py::test_baseline_tag_and_restore
+  REQ-007: tests/test_checks.py::test_fact_assumption_tags_required
+  REQ-008: tests/test_checks.py::test_kpi_has_method_and_source_status
+  REQ-009: tests/test_checks.py::test_pain_points_link_to_interview_or_fact
+  REQ-010: tests/test_checks.py::test_options_need_why_ai_test
+  REQ-011: tests/test_checks.py::test_options_shape
+  REQ-012: tests/test_checks.py::test_stakeholder_agent_rules
+  REQ-013: tests/test_golden.py::test_golden_fixtures_validate
+  REQ-014: tests/test_checks.py::test_d5_estimated_vs_measured
+  REQ-015: tests/test_pack.py::test_pack_outputs_and_manifest
+  REQ-016: tests/test_golden.py::test_golden_fixtures_validate
+  REQ-017: tests/test_golden.py::test_golden_fixtures_validate
+  REQ-018: tests/test_golden.py::test_golden_fixtures_validate
+  REQ-019: tests/test_golden.py::test_golden_fixtures_validate
+  REQ-020: tests/test_dryrun.py::test_dryrun_completes
+  REQ-021: tests/test_dryrun.py::test_dryrun_completes
+  REQ-022: tests/test_golden.py::test_golden_fixtures_validate
+  REQ-023: tests/test_synth.py::test_seed_reproducible_and_checks
+  REQ-024: tests/test_synth.py::test_seed_reproducible_and_checks
+  REQ-025: tests/test_synth.py::test_planted_injection_count
+  REQ-026: "manual: docs/target_setup.md step 5 smoke on the target"
+  REQ-027: "manual: another team member follows README.md on the target"
+  REQ-028: "manual: docs/kilo_capability.md filled on the target"
+  REQ-029: "manual: .kilocode/rules/friday.md run once per track after gate zero"
+  REQ-030: "manual: docs/kilo_capability.md records modes or template fallback"
+  REQ-031: tests/test_machine.py::test_missing_inputs_block
+  REQ-032: tests/test_machine.py::test_sequence_refuses_unfrozen_upstream
+  REQ-033: tests/test_blackboard.py::test_save_never_overwrites
+  REQ-034: tests/test_router.py::test_ledger_fields_complete
+  REQ-035: tests/test_workbook.py::test_log_import_verbatim
+  REQ-036: tests/test_workbook.py::test_log_import_verbatim
+  REQ-037: tests/test_router.py::test_parent_chain
+  REQ-038: tests/test_families.py::test_review_triangle_distinct
+  REQ-039: tests/test_gates.py::test_gate_parser_flips
+  REQ-040: tests/test_machine.py::test_failed_review_retained
+  REQ-041: tests/test_pdf.py::test_report_pdf_structure
+  REQ-042: tests/test_pack.py::test_pack_outputs_and_manifest
+  REQ-043: tests/test_console.py::test_signoff_persists
+  REQ-044: tests/test_pack.py::test_trace_one_business_need
+  REQ-045: tests/test_pack.py::test_privacy_scan_blocks
+  REQ-046: tests/test_dryrun.py::test_dryrun_completes
+  REQ-047: tests/test_dryrun.py::test_dryrun_completes
+  REQ-048: tests/test_synth.py::test_seed_reproducible_and_checks
+  REQ-049: tests/test_synth.py::test_embeddings_gate
+  REQ-050: tests/test_synth.py::test_seed_reproducible_and_checks
+  REQ-051: tests/test_synth.py::test_seed_reproducible_and_checks
+  REQ-052: tests/test_dryrun.py::test_dryrun_completes
+  REQ-053: tests/test_governor.py::test_envelope_blocks
+
+local_extensions: [REQ-048, REQ-049, REQ-050, REQ-051, REQ-052, REQ-053]

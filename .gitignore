@@ -1,0 +1,10 @@
+.env
+__pycache__/
+.pytest_cache/
+evidence/*
+!evidence/e596c849b84149af81beb9e41ea7ad58/
+!evidence/e596c849b84149af81beb9e41ea7ad58/**
+*.pyc
+node_modules/
+.next/
+*.tsbuildinfo

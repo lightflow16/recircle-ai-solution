@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Returns Recovery Design System v1.1</title>
+<style>
+.ds{
+  --tone-blue:#2469BC; --tone-blue-light:#4E84C4; --tone-black:#000000; --tone-charcoal:#1E2222; --tone-graphite:#333737;
+  --tone-text:#212529; --tone-grey:#9E9FA3; --tone-border-dark:#B4B4B8; --tone-mist:#F4F3F9; --white:#FFFFFF;
+  --text-secondary:#5A5D63; --rule:#D9D9DE; --tone-blue-tint:#E8EFF8; --tone-blue-hover:#1D5498;
+  --route-resell:#0F7380; --route-resell-tint:#E3F2F3;
+  --route-repair:#93560A; --route-repair-tint:#FCF1E3;
+  --route-supplier:#6A46B0; --route-supplier-tint:#EEE9F8;
+  --route-recycle:#4A7323; --route-recycle-tint:#EAF2E1;
+  --safety-blocked:#B42318; --safety-blocked-tint:#FCE8E6;
+  --font-head:"the display face","Houschka-medium","Segoe UI",Arial,sans-serif;
+  --font-body:"the text face","Basis-regular","Segoe UI",Arial,sans-serif;
+  --radius-control:4px; --radius-panel:8px;
+  --focus-ring:0 0 0 2px var(--white),0 0 0 4px var(--tone-blue);
+
+  background:var(--tone-mist); color:var(--tone-text); font-family:var(--font-body);
+  font-size:14px; line-height:21px; border-radius:var(--radius-panel); overflow:hidden;
+  font-variant-numeric:tabular-nums;
+}
+.ds *{box-sizing:border-box}
+.ds .wrap{padding:8px 32px 32px}
+.ds p{margin:0 0 8px;max-width:68ch}
+.ds .muted{color:var(--text-secondary)}
+.ds .cap{font-size:12px;line-height:16px;color:var(--text-secondary)}
+.ds h1,.ds h2,.ds h3{font-family:var(--font-head);font-weight:500}
+
+/* Dark header band, as on the reference site */
+.ds .band{background:var(--tone-black);color:var(--white);padding:36px 32px 32px}
+.ds .band h1{font-size:40px;line-height:48px;margin:0 0 10px;color:var(--white)}
+.ds .band .lede{font-size:16px;line-height:24px;color:var(--tone-grey);max-width:62ch;margin:0 0 20px}
+.ds .band .meta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13px;color:var(--tone-grey)}
+.ds .band a{color:var(--tone-blue-light)}
+.ds .stripe{display:flex;height:4px;width:144px;margin-bottom:20px}
+.ds .stripe span{flex:1}
+
+/* Sections */
+.ds section{margin-top:40px}
+.ds h2{font-size:28px;line-height:36px;color:var(--tone-black);margin:0 0 6px}
+.ds h3{font-size:18px;line-height:26px;color:var(--tone-black);margin:22px 0 8px}
+.ds .panel{background:var(--white);border:1px solid var(--rule);border-radius:var(--radius-panel);padding:20px}
+
+/* Hero */
+.ds .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.ds .sig{list-style:none;margin:0;padding:0}
+.ds .sig li{padding:12px 0;border-top:1px solid var(--rule)}
+.ds .sig li:first-child{border-top:0;padding-top:0}
+.ds .sig b{display:block;font-family:var(--font-head);font-weight:500;font-size:17px;color:var(--tone-black);margin-bottom:2px}
+
+/* Item Passport */
+.ds .passport{background:var(--white);border:1px solid var(--rule);border-radius:var(--radius-panel);overflow:hidden}
+.ds .pp-head{background:var(--tone-charcoal);color:var(--white);padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ds .pp-head b{font-family:var(--font-head);font-weight:500;font-size:16px}
+.ds .pp-head span{font-size:12px;color:var(--tone-grey)}
+.ds .pp-body{padding:16px;display:grid;gap:14px}
+.ds .pp-row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start}
+.ds .kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:13px;margin:0}
+.ds .kv dt{color:var(--text-secondary)}
+.ds .kv dd{margin:0}
+.ds .evidence{display:flex;gap:8px;flex-wrap:wrap}
+.ds .ev{width:72px;height:54px;border:1px solid var(--rule);border-radius:var(--radius-control);background:repeating-linear-gradient(135deg,#F7F7FA 0 6px,#EEEEF3 6px 12px);display:flex;align-items:flex-end;padding:4px 6px;font-size:11px;color:var(--text-secondary)}
+.ds .vals{display:grid;gap:6px}
+.ds .val{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:13px}
+.ds .bar{height:8px;background:#ECECF1;border-radius:4px;overflow:hidden}
+.ds .bar i{display:block;height:100%}
+.ds .val .amt{text-align:right}
+.ds .decision{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--rule);padding-top:14px}
+.ds .decision > div{flex:1;min-width:0}
+
+/* Signature components */
+.ds .gw{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.ds .gc{font-size:11px;line-height:14px;color:var(--text-secondary);white-space:nowrap}
+.ds .grade{display:inline-grid;place-items:center;width:52px;height:52px;border:2px solid var(--tone-charcoal);border-radius:var(--radius-control);font-family:var(--font-head);font-size:28px;font-weight:500;color:var(--tone-black)}
+.ds .grade.sm{width:32px;height:32px;font-size:17px;border-width:1.5px}
+.ds .stamp{display:inline-block;flex:none;white-space:nowrap;border:2px solid var(--tone-charcoal);outline:1px solid var(--tone-charcoal);outline-offset:2px;color:var(--tone-charcoal);padding:6px 12px;transform:rotate(-2deg);font-size:12px;line-height:16px}
+.ds .stamp b{display:block;font-family:var(--font-head);font-weight:500;font-size:15px}
+.ds .stamp.pending{border-style:dashed;outline-style:dashed;color:var(--text-secondary);border-color:var(--text-secondary);outline-color:var(--text-secondary)}
+
+.ds .route{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 10px 2px 8px;border-radius:999px;background:var(--t);color:var(--c);white-space:nowrap}
+.ds .route svg{width:10px;height:10px;fill:var(--c)}
+.ds .r-resell{--c:var(--route-resell);--t:var(--route-resell-tint)}
+.ds .r-repair{--c:var(--route-repair);--t:var(--route-repair-tint)}
+.ds .r-supplier{--c:var(--route-supplier);--t:var(--route-supplier-tint)}
+.ds .r-recycle{--c:var(--route-recycle);--t:var(--route-recycle-tint)}
+
+.ds .status{display:inline-flex;align-items:center;font-size:12.5px;padding:2px 9px;border-radius:var(--radius-control);border:1px solid;white-space:nowrap}
+.ds .s-auto{border-color:var(--rule);color:var(--text-secondary);background:var(--white)}
+.ds .s-review{border-color:var(--tone-charcoal);color:var(--tone-charcoal);background:var(--white)}
+.ds .s-approved{border-color:var(--tone-charcoal);background:var(--tone-charcoal);color:var(--white)}
+.ds .s-blocked{border-color:var(--safety-blocked);background:var(--safety-blocked-tint);color:var(--safety-blocked);font-weight:600}
+
+/* Source table and swatches */
+.ds table.data{width:100%;border-collapse:collapse;font-size:13px;background:var(--white)}
+.ds table.data th,.ds table.data td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:middle}
+.ds table.data th{background:#EEEEF3;font-weight:600}
+.ds table.data td.n{text-align:right}
+.ds table.data tr.sel td{background:var(--tone-blue-tint)}
+.ds .dot{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:8px;border:1px solid rgba(0,0,0,.15)}
+.ds .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ds .sw{background:var(--white);border:1px solid var(--rule);border-radius:var(--radius-panel);overflow:hidden;font-size:12px;line-height:17px}
+.ds .sw .chip{height:52px;border-bottom:1px solid var(--rule)}
+.ds .sw div.t{padding:8px 10px}
+.ds .sw b{display:block;font-size:13px}
+.ds .sw .src{color:var(--text-secondary)}
+.ds .routes4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ds .rcard{border-radius:var(--radius-panel);background:var(--t);padding:14px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.ds .rcard b{display:flex;align-items:center;gap:8px;font-family:var(--font-head);font-weight:500;font-size:16px}
+.ds .rcard svg{width:14px;height:14px;fill:var(--c)}
+.ds .rcard p{color:var(--tone-text);font-size:12.5px;line-height:18px;margin:6px 0 0}
+.ds .rcard .hex{font-size:12px;margin-top:8px}
+
+/* Type scale */
+.ds .tscale{width:100%;border-collapse:collapse}
+.ds .tscale td{border-top:1px solid var(--rule);padding:10px 12px 10px 0;vertical-align:baseline}
+.ds .tscale td:first-child{width:120px;font-size:12px;color:var(--text-secondary)}
+.ds .tscale td:last-child{width:170px;font-size:12px;color:var(--text-secondary);text-align:right}
+.ds .h{font-family:var(--font-head);font-weight:500;color:var(--tone-black)}
+
+/* Buttons and fields */
+.ds .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ds button{font-family:var(--font-body);font-size:16px;line-height:22px;font-weight:400;border-radius:999px;padding:11px 30px;cursor:pointer;border:1px solid transparent}
+.ds button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.ds .b-primary{background:var(--tone-blue);color:var(--white)}
+.ds .b-primary:hover{background:var(--tone-blue-hover)}
+.ds .b-secondary{background:var(--white);color:var(--tone-black);border-color:var(--tone-charcoal)}
+.ds .b-quiet{background:transparent;color:var(--tone-blue);padding-left:8px;padding-right:8px}
+.ds .b-danger{background:var(--white);color:var(--safety-blocked);border-color:var(--safety-blocked)}
+.ds button:disabled{background:#ECECF1;color:#8E9096;border-color:#ECECF1;cursor:not-allowed}
+.ds .darkrow{background:var(--tone-black);border-radius:var(--radius-panel);padding:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ds .darkrow .b-dark{background:var(--tone-charcoal);color:var(--white);border-color:var(--tone-border-dark)}
+.ds .darkrow a{color:var(--tone-blue-light);font-size:14px}
+.ds .field{display:grid;gap:4px;max-width:320px}
+.ds .field label{font-size:13px;font-weight:600}
+.ds .field input,.ds .field select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid #A9ABB2;border-radius:var(--radius-control);background:var(--white);color:var(--tone-text)}
+.ds .field input:focus-visible,.ds .field select:focus-visible{outline:none;box-shadow:var(--focus-ring);border-color:var(--tone-blue)}
+.ds .field .help{font-size:12px;color:var(--text-secondary)}
+.ds .field.err input{border-color:var(--safety-blocked)}
+.ds .field.err .help{color:var(--safety-blocked)}
+
+/* Diagram key */
+.ds .dkey{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ds .dk{padding:10px;font-size:12.5px;line-height:17px;min-height:78px;border-radius:var(--radius-control)}
+.ds .dk b{display:block;font-size:13px}
+
+/* Slides */
+.ds .slides{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ds .slide{aspect-ratio:16/9;border-radius:4px;position:relative;padding:6% 6.5%;display:flex;flex-direction:column;overflow:hidden}
+.ds .slide.dark{background:var(--tone-black);color:var(--white)}
+.ds .slide.light{background:var(--white);border:1px solid var(--rule)}
+.ds .slide .s-title{font-family:var(--font-head);font-weight:500;font-size:22px;line-height:27px;margin-top:auto;max-width:82%}
+.ds .slide .s-sub{font-size:11px;color:var(--tone-grey);margin-top:6px}
+.ds .slide .s-pill{align-self:flex-start;margin-top:12px;background:var(--tone-blue);color:#fff;border-radius:999px;font-size:9.5px;padding:4px 12px}
+.ds .slide .s-stripe{position:absolute;left:0;right:0;bottom:0;height:4px;display:flex}
+.ds .slide .s-stripe span{flex:1}
+.ds .slide .c-title{font-family:var(--font-head);font-weight:500;font-size:14px;line-height:18px;color:var(--tone-black)}
+.ds .slide .c-msg{font-size:10.5px;margin-top:3px;max-width:88%}
+.ds .slide .c-body{flex:1;margin-top:10px;display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.ds .slide .c-body div{border:1px solid var(--rule);border-radius:3px;background:#FAFAFC;font-size:9.5px;color:var(--text-secondary);padding:6px}
+.ds .slide .c-foot{display:flex;justify-content:space-between;font-size:8.5px;color:var(--text-secondary);margin-top:8px}
+
+/* Writing */
+.ds .write{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ds .wr{padding:12px 14px;border-radius:var(--radius-panel);background:var(--white);border:1px solid var(--rule);font-size:13px}
+.ds .wr .lab{font-size:12px;font-weight:600;margin-bottom:4px}
+.ds .wr.do{border-left:3px solid var(--tone-blue)}
+.ds .wr.dont{border-left:3px solid var(--tone-grey);color:var(--text-secondary)}
+
+.ds footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-size:12px;color:var(--text-secondary)}
+
+@media (max-width:760px){
+  .ds .wrap{padding:8px 16px 24px}
+  .ds .band{padding:28px 16px 24px}
+  .ds .band h1{font-size:30px;line-height:36px}
+  .ds .hero,.ds .slides,.ds .write{grid-template-columns:1fr}
+  .ds .routes4,.ds .dkey{grid-template-columns:1fr 1fr}
+  .ds .val{grid-template-columns:120px 1fr 62px}
+  .ds .kv{grid-template-columns:96px 1fr}
+}
+</style>
+</head>
+<body>
+<div class="ds">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="sh-resell" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></symbol>
+    <symbol id="sh-repair" viewBox="0 0 10 10"><path d="M5 0 10 5 5 10 0 5z"/></symbol>
+    <symbol id="sh-supplier" viewBox="0 0 10 10"><path d="M5 0 10 10H0z"/></symbol>
+    <symbol id="sh-recycle" viewBox="0 0 10 10"><rect width="10" height="10"/></symbol>
+  </defs>
+</svg>
+
+<div class="band">
+  <div class="stripe" aria-hidden="true"><span style="background:#0F7380"></span><span style="background:#93560A"></span><span style="background:#6A46B0"></span><span style="background:#4A7323"></span></div>
+  <h1>Returns Recovery design system</h1>
+  <p class="lede">The visual language, for this proof of concept, extended for the Case B documents, slides, architecture diagrams and proof-of-concept application.</p>
+  <div class="meta"><span>Version 1.1, 11 December 2026</span><span>Tokens in design-system/tokens.css</span></div>
+</div>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="passport" role="figure" aria-label="Item Passport example">
+    <div class="pp-head"><b>Item Passport</b><span>RT-2026-004812</span></div>
+    <div class="pp-body">
+      <div class="pp-row">
+        <dl class="kv">
+          <dt>Product</dt><dd>Wireless earbuds, small electronics</dd>
+          <dt>Channel</dt><dd>Store 14, returns desk</dd>
+          <dt>Reason</dt><dd>Changed mind, opened, all accessories present</dd>
+          <dt>Safety gate</dt><dd><span class="status s-review">Functional test required</span></dd>
+        </dl>
+        <span class="gw"><span class="grade" title="Condition grade">B</span><span class="gc">0.91 confidence</span></span>
+      </div>
+      <div class="evidence" aria-label="Evidence photos">
+        <div class="ev">Front</div><div class="ev">Case</div><div class="ev">Accessories</div><div class="ev">Packaging</div>
+      </div>
+      <div class="vals" aria-label="Route valuation">
+        <div class="val"><span class="route r-resell"><svg><use href="#sh-resell"/></svg>Resell refurbished</span><div class="bar"><i style="width:100%;background:var(--route-resell)"></i></div><span class="amt">₹2,140</span></div>
+        <div class="val"><span class="route r-supplier"><svg><use href="#sh-supplier"/></svg>Return to supplier</span><div class="bar"><i style="width:63%;background:var(--route-supplier)"></i></div><span class="amt">₹1,350</span></div>
+        <div class="val"><span class="route r-repair"><svg><use href="#sh-repair"/></svg>Repair</span><div class="bar"></div><span class="amt">No fault</span></div>
+        <div class="val"><span class="route r-recycle"><svg><use href="#sh-recycle"/></svg>Recycle</span><div class="bar"></div><span class="amt">−₹60</span></div>
+      </div>
+      <div class="decision">
+        <div><div class="cap">Decision</div><span class="route r-resell"><svg><use href="#sh-resell"/></svg>Resell refurbished</span> <span class="cap">at central returns centre</span></div>
+        <span class="stamp"><b>Approved</b>Quality technician, R. Iyer<br>11 Dec 2026, 11:42</span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2 style="font-size:22px;line-height:28px">Three signature elements</h2>
+    <p class="muted" style="margin-bottom:16px">The Base palette stays quiet; these three carry the Case B meaning.</p>
+    <ul class="sig">
+      <li><b>Route markers</b>Each disposition route owns one colour and one shape. Route colours appear nowhere else, so a teal circle always means resell, in a slide, a diagram or the app.</li>
+      <li><b>Grade frame</b>Condition grades A to D are letters in a charcoal frame with model confidence underneath. Grades are not colour-coded, so they are never confused with routes or risk.</li>
+      <li><b>Approval stamp</b>A human decision is a stamp naming the role, person and time. A dashed stamp means approval is pending. It makes the human checkpoint visible to the jury.</li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <h2>1. Source: what comes from the reference site</h2>
+  <p class="muted">Read from the computed styles of the the reference site home page on 11 December 2026. Everything not listed here is added for Case B.</p>
+  <div class="panel" style="overflow-x:auto">
+    <table class="data">
+      <tr><th style="width:24%">Element</th><th style="width:30%">Value on the reference site</th><th>Use in this system</th></tr>
+      <tr><td>Heading typeface</td><td>the display face, Medium (500)</td><td>All headings, stamps, grade letters</td></tr>
+      <tr><td>Body typeface</td><td>the text face (300 to 800)</td><td>Body text, buttons, tables</td></tr>
+      <tr><td>Primary blue</td><td><span class="dot" style="background:#2469BC"></span>#2469BC</td><td>Primary buttons, links on light</td></tr>
+      <tr><td>Secondary blue</td><td><span class="dot" style="background:#4E84C4"></span>#4E84C4</td><td>Links and icons on black; nav underline</td></tr>
+      <tr><td>Dark sections</td><td><span class="dot" style="background:#000"></span>#000000, <span class="dot" style="background:#1E2222;margin-left:4px"></span>#1E2222</td><td>Header band, title slides, passport header</td></tr>
+      <tr><td>Light section</td><td><span class="dot" style="background:#F4F3F9"></span>#F4F3F9</td><td>Page background</td></tr>
+      <tr><td>Text</td><td>#000000 headings, #212529 body, #9E9FA3 on dark</td><td>Same</td></tr>
+      <tr><td>Buttons</td><td>Pill (radius 94 to 100px), padding 11 × 30px, sentence case, regular weight</td><td>All buttons</td></tr>
+      <tr><td>Layout</td><td>Container calc(100% − 150px); section padding 90 to 105px; black and white sections alternate</td><td>Slides and app layout</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>2. Colour</h2>
+  <h3>Base palette</h3>
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#2469BC"></div><div class="t"><b>Action blue</b>#2469BC<br><span class="src">Actions on light, 5.5:1</span></div></div>
+    <div class="sw"><div class="chip" style="background:#4E84C4"></div><div class="t"><b>Action blue light</b>#4E84C4<br><span class="src">On black only, 5.4:1</span></div></div>
+    <div class="sw"><div class="chip" style="background:#000000"></div><div class="t"><b>Black</b>#000000<br><span class="src">Headings, dark sections</span></div></div>
+    <div class="sw"><div class="chip" style="background:#1E2222"></div><div class="t"><b>Charcoal</b>#1E2222<br><span class="src">Frames, stamps, footer</span></div></div>
+    <div class="sw"><div class="chip" style="background:#212529"></div><div class="t"><b>Body text</b>#212529<br><span class="src">15.4:1 on white</span></div></div>
+    <div class="sw"><div class="chip" style="background:#9E9FA3"></div><div class="t"><b>Grey</b>#9E9FA3<br><span class="src">Text on dark only</span></div></div>
+    <div class="sw"><div class="chip" style="background:#F4F3F9"></div><div class="t"><b>Mist</b>#F4F3F9<br><span class="src">Light background</span></div></div>
+    <div class="sw"><div class="chip" style="background:#5A5D63"></div><div class="t"><b>Secondary text</b>#5A5D63<br><span class="src">Added; 6.6:1 on white</span></div></div>
+  </div>
+
+  <h3>Disposition routes (added for Case B)</h3>
+  <div class="routes4">
+    <div class="rcard r-resell"><b><svg><use href="#sh-resell"/></svg>Resell</b><p>As new, open-box, outlet or certified refurbished.</p><div class="hex">#0F7380 on #E3F2F3, 4.8:1</div></div>
+    <div class="rcard r-repair"><b><svg><use href="#sh-repair"/></svg>Repair</b><p>Repair or refurbish, then resell.</p><div class="hex">#93560A on #FCF1E3, 5.3:1</div></div>
+    <div class="rcard r-supplier"><b><svg><use href="#sh-supplier"/></svg>Return to supplier</b><p>Vendor credit under supplier terms.</p><div class="hex">#6A46B0 on #EEE9F8, 5.7:1</div></div>
+    <div class="rcard r-recycle"><b><svg><use href="#sh-recycle"/></svg>Recycle</b><p>Recycling, donation or certified disposal.</p><div class="hex">#4A7323 on #EAF2E1, 4.9:1</div></div>
+  </div>
+
+  <h3>Decision status</h3>
+  <div class="panel row">
+    <span class="status s-auto">Auto-routed</span>
+    <span class="status s-review">Needs review</span>
+    <span class="status s-approved">Approved</span>
+    <span class="status s-blocked">Blocked by safety gate</span>
+    <span class="cap" style="flex-basis:100%;margin-top:4px">Only a safety block uses colour (#B42318). Other states use charcoal fill and outline, so they never compete with route colours or Action blue.</span>
+  </div>
+</section>
+
+<section>
+  <h2>3. Typography</h2>
+  <p class="muted">The display face and the text face are licensed. Use them only where installed from an an approved brand kit; do not copy font files from the website. Without them, the stacks fall back to Segoe UI, which is installed on Windows laptops.</p>
+  <div class="panel">
+    <table class="tscale">
+      <tr><td>Display</td><td class="h" style="font-size:48px;line-height:56px">Recover more, safely</td><td>Houschka Medium 48 / 56</td></tr>
+      <tr><td>Heading 1</td><td class="h" style="font-size:32px;line-height:40px">Disposition framework</td><td>Houschka Medium 32 / 40</td></tr>
+      <tr><td>Heading 2</td><td class="h" style="font-size:24px;line-height:32px">Small electronics</td><td>Houschka Medium 24 / 32</td></tr>
+      <tr><td>Heading 3</td><td class="h" style="font-size:18px;line-height:26px">Mandatory human check</td><td>Houschka Medium 18 / 26</td></tr>
+      <tr><td>Body, app</td><td style="font-size:16px;line-height:24px">Photograph the front, the case and every accessory.</td><td>Basis Regular 16 / 24</td></tr>
+      <tr><td>Body, document</td><td style="font-size:14px;line-height:21px">Opened electronics are resold only after a functional test and data wipe.</td><td>Basis Regular 14 / 21</td></tr>
+      <tr><td>Caption</td><td style="font-size:12px;line-height:16px;color:#5A5D63">Table 3. Disposition rules by product group.</td><td>Basis Regular 12 / 16</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>4. Space, shape and layout</h2>
+  <div class="panel" style="overflow-x:auto">
+    <table class="data">
+      <tr><th style="width:22%">Token</th><th style="width:28%">Value</th><th>Use</th></tr>
+      <tr><td>Space</td><td>4, 8, 12, 16, 24, 32, 48, 64</td><td>All padding and gaps are multiples of 4.</td></tr>
+      <tr><td>Section padding</td><td>96px</td><td>Between page sections in the app (the reference site uses 90 to 105px).</td></tr>
+      <tr><td>Page gutter</td><td>75px each side</td><td>Matches the the reference site container; 24px on mobile.</td></tr>
+      <tr><td>Radius, pill</td><td>Full</td><td>Buttons and route markers.</td></tr>
+      <tr><td>Radius, control</td><td>4px</td><td>Inputs, status chips, grade frame.</td></tr>
+      <tr><td>Radius, panel</td><td>8px</td><td>Panels, Item Passport, route cards.</td></tr>
+      <tr><td>Radius, table</td><td>0</td><td>Tables and data grids.</td></tr>
+      <tr><td>Elevation</td><td>Rule, no shadow</td><td>Panels sit on mist with a 1px rule; shadow only for dialogs and menus.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>5. Components</h2>
+  <h3>Buttons on light</h3>
+  <div class="panel row">
+    <button class="b-primary">Approve route</button>
+    <button class="b-secondary">Send for review</button>
+    <button class="b-quiet">View evidence</button>
+    <button class="b-danger">Block resale</button>
+    <button class="b-primary" disabled>Approve route</button>
+  </div>
+  <h3>Buttons on dark</h3>
+  <div class="darkrow">
+    <button class="b-primary">Start a return</button>
+    <button class="b-dark">Contact returns team</button>
+    <a href="#">Read the disposition rules</a>
+  </div>
+  <p class="cap" style="margin-top:6px">Pill shape and padding as on the reference site. One primary button per view. The label names the action and the result keeps the verb: "Approve route" produces the stamp "Approved".</p>
+
+  <h3>Form fields</h3>
+  <div class="panel row" style="align-items:flex-start;gap:24px">
+    <div class="field"><label for="f1">Return reason</label><select id="f1"><option>Changed mind</option><option>Faulty</option><option>Damaged in transit</option></select><span class="help">Choose the closest reason; add detail in notes.</span></div>
+    <div class="field err"><label for="f2">Accessories present</label><input id="f2" value="2 of 3"><span class="help">Charging cable missing. Photograph the box contents to continue.</span></div>
+  </div>
+
+  <h3>Grade frame and approval stamp</h3>
+  <div class="panel row" style="gap:28px">
+    <span class="gw"><span class="grade">A</span><span class="gc">0.96 confidence</span></span>
+    <span class="gw"><span class="grade">B</span><span class="gc">0.91 confidence</span></span>
+    <span class="gw"><span class="grade">C</span><span class="gc">0.74 confidence</span></span>
+    <span class="gw"><span class="grade">D</span><span class="gc">0.88 confidence</span></span>
+    <span class="stamp"><b>Approved</b>Product safety, A. Menon<br>11 Dec 2026, 12:05</span>
+    <span class="stamp pending"><b>Awaiting approval</b>Merchandising<br>Requested 12:10</span>
+  </div>
+
+  <h3>Data table</h3>
+  <div class="panel" style="overflow-x:auto">
+    <table class="data">
+      <tr><th>Item</th><th>Product group</th><th>Grade</th><th>Proposed route</th><th class="n">Net value</th><th>Status</th></tr>
+      <tr><td>RT-004812</td><td>Small electronics</td><td><span class="grade sm">B</span></td><td><span class="route r-resell"><svg><use href="#sh-resell"/></svg>Resell</span></td><td class="n">₹2,140</td><td><span class="status s-approved">Approved</span></td></tr>
+      <tr class="sel"><td>RT-004813</td><td>Apparel</td><td><span class="grade sm">A</span></td><td><span class="route r-resell"><svg><use href="#sh-resell"/></svg>Resell</span></td><td class="n">₹1,299</td><td><span class="status s-auto">Auto-routed</span></td></tr>
+      <tr><td>RT-004814</td><td>Homeware</td><td><span class="grade sm">C</span></td><td><span class="route r-supplier"><svg><use href="#sh-supplier"/></svg>Return to supplier</span></td><td class="n">₹640</td><td><span class="status s-review">Needs review</span></td></tr>
+      <tr><td>RT-004815</td><td>Personal care</td><td><span class="grade sm">D</span></td><td><span class="route r-recycle"><svg><use href="#sh-recycle"/></svg>Recycle</span></td><td class="n">−₹15</td><td><span class="status s-blocked">Blocked by safety gate</span></td></tr>
+      <tr><td>RT-004816</td><td>Small electronics</td><td><span class="grade sm">C</span></td><td><span class="route r-repair"><svg><use href="#sh-repair"/></svg>Repair</span></td><td class="n">₹910</td><td><span class="status s-review">Needs review</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>6. Diagram conventions</h2>
+  <p class="muted">Used in every architecture and workflow diagram, so the component type is readable without a legend after the first slide.</p>
+  <div class="dkey">
+    <div class="dk" style="background:#E8EFF8;border:1px solid #2469BC"><b>AI agent</b>Blue tint fill, Action blue rule. Label AG-xx.</div>
+    <div class="dk" style="background:#fff;border:1.5px solid #1E2222"><b>Deterministic service</b>White, charcoal 1.5px rule. Label SV-xx.</div>
+    <div class="dk" style="background:#fff;border:1.5px dashed #1E2222"><b>Human decision</b>Charcoal dashed rule. Name the role.</div>
+    <div class="dk" style="background:#F4F3F9;border:1px solid #9E9FA3"><b>External system</b>Mist fill, grey rule.</div>
+    <div class="dk" style="background:#fff;border:1px solid #D9D9DE"><b>Connector</b>1.2px #5A5D63 line, filled arrowhead, label on the line.</div>
+  </div>
+</section>
+
+<section>
+  <h2>7. Slides</h2>
+  <div class="slides">
+    <div class="slide dark">
+      <div class="s-title">Returns-to-Resale: consistent, evidenced recovery decisions</div>
+      <div class="s-sub">Team [name], Case B (Retail), 11 December 2026</div>
+      <span class="s-pill">Demo: Item Passport</span>
+      <div class="s-stripe"><span style="background:#0F7380"></span><span style="background:#93560A"></span><span style="background:#6A46B0"></span><span style="background:#4A7323"></span></div>
+    </div>
+    <div class="slide light">
+      <div class="c-title">Option O3 recovers more value while keeping safety decisions with people</div>
+      <div class="c-msg">Hybrid AI-triaged assessment scored 4.35 of 5 against four options.</div>
+      <div class="c-body"><div>Visual: options scoring table or chart</div><div>Three supporting points, each with its reference ID</div></div>
+      <div class="c-foot"><span>Case B, D2 Architecture options and decision</span><span>4</span></div>
+    </div>
+  </div>
+  <p class="cap" style="margin-top:6px">Title and section-divider slides are black, as the reference site alternates black and white sections. Content slides are white; the title is the slide's conclusion as a full sentence, with one visual and a footer naming the deliverable.</p>
+</section>
+
+<section>
+  <h2>8. Writing</h2>
+  <div class="write">
+    <div class="wr do"><div class="lab">Write</div>Electronics are resold only after a technician's test (H-01).</div>
+    <div class="wr dont"><div class="lab">Avoid</div>Our cutting-edge AI seamlessly ensures safety.</div>
+    <div class="wr do"><div class="lab">Write</div>Target: 0.80 agreement (AS-05, to be confirmed in pilot).</div>
+    <div class="wr dont"><div class="lab">Avoid</div>Massive improvements in consistency.</div>
+    <div class="wr do"><div class="lab">Write</div>AG-02 proposes grade B with 0.91 confidence.</div>
+    <div class="wr dont"><div class="lab">Avoid</div>The AI decided the item is grade B.</div>
+  </div>
+  <p class="cap" style="margin-top:8px">Sentence case everywhere, as on the reference site. Active voice. Numbers carry their source or assumption ID. AI output is always described as a proposal.</p>
+</section>
+
+<footer>Returns Recovery design system v1.1. Base palette values set for this proof of concept on 11 December 2026; route, safety and component additions are specific to Case B. The organisation logo is not reproduced here; use only official brand assets. Synthetic data only.</footer>
+
+</div>
+</div>
+</body>
+</html>

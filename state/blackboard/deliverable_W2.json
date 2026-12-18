@@ -1,0 +1,381 @@
+{
+ "schema_version": 2,
+ "version": 2,
+ "updated_at": "2026-12-11T10:42:48.575+00:00",
+ "data": {
+  "versions": [
+   {
+    "version": 1,
+    "path": "deliverables/versions/W2/v1.md",
+    "disposition": "agent draft",
+    "run_id": "1d2c1c122294428595feea6ae5de2ef5",
+    "parent_version": null,
+    "created_at": "2026-12-11T10:21:37.181+00:00",
+    "note": "",
+    "reviews": [
+     {
+      "run_id": "f07ef7f31bfa4e0fbf574cfcc8f2d649",
+      "at": "2026-12-11T10:42:48.570+00:00",
+      "operator": "cursor-actual",
+      "passed": false,
+      "failures": [
+       "overall 61.4 < 90",
+       "verdict 'NOT CUSTOMER-READY — GATE FAILURE / INCOMPLETE INPUTS' is not CUSTOMER-READY",
+       "G3 is FAIL",
+       "G8 is FAIL",
+       "G9 is FAIL",
+       "G14 is FAIL",
+       "due_now_critical_pct 83.3 < 100",
+       "due_now_essential_pct 80.0 < 100",
+       "open_critical = 1",
+       "open_high = 3",
+       "material_medium = 4",
+       "open critical gap GAP-1",
+       "open high gap GAP-2",
+       "open high gap GAP-3",
+       "open high gap GAP-4",
+       "material medium gap GAP-5",
+       "material medium gap GAP-6",
+       "material medium gap GAP-7",
+       "material medium gap GAP-15",
+       "EQ dimension below 3/5: ['EQ4']",
+       "EQI 68.0 < 80",
+       "reported EQI 68.0 < 80"
+      ],
+      "summary": {
+       "passed": false,
+       "failures": [
+        "overall 61.4 < 90",
+        "verdict 'NOT CUSTOMER-READY — GATE FAILURE / INCOMPLETE INPUTS' is not CUSTOMER-READY",
+        "G3 is FAIL",
+        "G8 is FAIL",
+        "G9 is FAIL",
+        "G14 is FAIL",
+        "due_now_critical_pct 83.3 < 100",
+        "due_now_essential_pct 80.0 < 100",
+        "open_critical = 1",
+        "open_high = 3",
+        "material_medium = 4",
+        "open critical gap GAP-1",
+        "open high gap GAP-2",
+        "open high gap GAP-3",
+        "open high gap GAP-4",
+        "material medium gap GAP-5",
+        "material medium gap GAP-6",
+        "material medium gap GAP-7",
+        "material medium gap GAP-15",
+        "EQ dimension below 3/5: ['EQ4']",
+        "EQI 68.0 < 80",
+        "reported EQI 68.0 < 80"
+       ],
+       "overall": 61.4,
+       "verdict": "NOT CUSTOMER-READY — GATE FAILURE / INCOMPLETE INPUTS",
+       "eqi": 68.0,
+       "eq": {
+        "EQ1": 4,
+        "EQ2": 4,
+        "EQ3": 3,
+        "EQ4": 2,
+        "EQ5": 3,
+        "EQ6": 4,
+        "EQ7": 4,
+        "EQ8": 3
+       },
+       "due_now_critical_pct": 83.3,
+       "due_now_essential_pct": 80.0,
+       "open_critical": 1,
+       "open_high": 3,
+       "section_scores": [
+        {
+         "heading": "W2. Architecture options & decision",
+         "rating": 3.0,
+         "carried": false
+        },
+        {
+         "heading": "Answer first",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "1. Current state",
+         "rating": 3.0,
+         "carried": false
+        },
+        {
+         "heading": "2. Options compared",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "OPT-A: Store-first assisted triage with human gate for safety-critical outcomes",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "OPT-B: Centralised assessment hub with AI pre-screen and specialist human adjudication",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "OPT-C: Hybrid triage — store-first for low-risk recovery, central review for exception and safety bands (RECOMMENDED)",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "3. Trade-offs and implications",
+         "rating": 3.0,
+         "carried": false
+        },
+        {
+         "heading": "IT feasibility versus organisational dynamics",
+         "rating": 3.0,
+         "carried": false
+        },
+        {
+         "heading": "Sceptical customer executive's challenge",
+         "rating": 3.0,
+         "carried": false
+        },
+        {
+         "heading": "CXO's decision",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "Industry/domain expert's criteria",
+         "rating": 2.0,
+         "carried": false
+        },
+        {
+         "heading": "Risk & compliance officer's control points",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "Accountable implementation leader's feasibility and reversal trigger",
+         "rating": 3.0,
+         "carried": false
+        },
+        {
+         "heading": "Explicit ask to the Steering committee members",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "4. Option scoring",
+         "rating": 3.0,
+         "carried": false
+        },
+        {
+         "heading": "5. Open questions",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "6. Assumptions register",
+         "rating": 4.0,
+         "carried": false
+        },
+        {
+         "heading": "7. Glossary",
+         "rating": 3.0,
+         "carried": false
+        },
+        {
+         "heading": "8. Requirement trace appendix",
+         "rating": 3.0,
+         "carried": false
+        },
+        {
+         "heading": "Weighted decision matrix (computed by code)",
+         "rating": 2.0,
+         "carried": false
+        }
+       ],
+       "score_source": "parameters",
+       "score_drop": null
+      },
+      "gaps": [
+       {
+        "id": "GAP-1",
+        "severity": "Critical",
+        "material": true,
+        "section": "1. Current state / Weighted decision matrix (computed by code)",
+        "issue": "Factual-integrity defect: the 24% exercise input is mislabelled as an assumption owned by the team, and the printed Baseline OpEx per month of 0.0 is unsupported.",
+        "recommended_edit": "Relabel the 24% consistently as a case-stated exercise input and remove or fully trace the 0.0 OpEx line with inputs and method."
+       },
+       {
+        "id": "GAP-2",
+        "severity": "High",
+        "material": true,
+        "section": "4. Option scoring",
+        "issue": "Decision criteria and weights are shown without a sufficiently explicit basis tied to case priorities and success measures.",
+        "recommended_edit": "Add a short basis for each criterion weight tied to the case's safety, consistency, refund-speed and recovery-value requirements."
+       },
+       {
+        "id": "GAP-3",
+        "severity": "High",
+        "material": true,
+        "section": "4. Option scoring / 8. Requirement trace appendix",
+        "issue": "Option scores are only partly evidence-based and remain open to executive challenge.",
+        "recommended_edit": "Add evidence-tagged score justifications per criterion and state which points are assumptions to validate in pilot."
+       },
+       {
+        "id": "GAP-4",
+        "severity": "High",
+        "material": true,
+        "section": "Industry/domain expert's criteria",
+        "issue": "External and Team 15 hypotheses are presented too close to decision evidence, weakening traceability discipline.",
+        "recommended_edit": "Move external directional context into a clearly labelled appendix or note that it informs context only and does not determine the decision."
+       },
+       {
+        "id": "GAP-5",
+        "severity": "Medium",
+        "material": true,
+        "section": "OPT-C: Hybrid triage — store-first for low-risk recovery, central review for exception and safety bands (RECOMMENDED)",
+        "issue": "The product-group decision framework is described in prose but not summarised explicitly by group, trigger, owner and human-check requirement.",
+        "recommended_edit": "Add a four-row product-group routing table with default path, exception trigger, required human check and owner."
+       },
+       {
+        "id": "GAP-6",
+        "severity": "Medium",
+        "material": true,
+        "section": "Accountable implementation leader's feasibility and reversal trigger",
+        "issue": "Pilot feasibility lacks a bounded assumption for central-queue capacity and throughput.",
+        "recommended_edit": "Add an assumption range for exception-queue throughput and the validation method for the 90-day pilot."
+       },
+       {
+        "id": "GAP-7",
+        "severity": "Medium",
+        "material": true,
+        "section": "Risk & compliance officer's control points",
+        "issue": "Privacy and data-control implications are acknowledged but not compared clearly across options.",
+        "recommended_edit": "Add a mini comparison of auditability, data concentration and access-control consequence for OPT-A, OPT-B and OPT-C."
+       },
+       {
+        "id": "GAP-8",
+        "severity": "Medium",
+        "material": false,
+        "section": "OPT-A: Store-first assisted triage with human gate for safety-critical outcomes / OPT-C: Hybrid triage — store-first for low-risk recovery, central review for exception and safety bands (RECOMMENDED)",
+        "issue": "Internal AI agent labels add jargon without helping the steering-committee decision.",
+        "recommended_edit": "Replace AG-1/AG-2/AG-3 labels with plain-language AI function descriptions."
+       },
+       {
+        "id": "GAP-9",
+        "severity": "Medium",
+        "material": false,
+        "section": "3. Trade-offs and implications",
+        "issue": "Some challenge-seat sections are longer than needed for executive reading.",
+        "recommended_edit": "Compress the challenge-seat commentary and move lower-priority exposition to an appendix."
+       },
+       {
+        "id": "GAP-10",
+        "severity": "Low",
+        "material": false,
+        "section": "4. Option scoring",
+        "issue": "The comparison is readable but not visual-first.",
+        "recommended_edit": "Add a heatmap or summary chart for option scores."
+       },
+       {
+        "id": "GAP-11",
+        "severity": "Low",
+        "material": false,
+        "section": "7. Glossary",
+        "issue": "Glossary length slightly interrupts the executive flow.",
+        "recommended_edit": "Move glossary content to an appendix or shorten to only essential decision terms."
+       },
+       {
+        "id": "GAP-12",
+        "severity": "Low",
+        "material": false,
+        "section": "5. Open questions",
+        "issue": "One open-question owner role is not case-named and remains to be confirmed.",
+        "recommended_edit": "Confirm the owner for transport-cost data before W3."
+       },
+       {
+        "id": "GAP-13",
+        "severity": "Low",
+        "material": false,
+        "section": "8. Requirement trace appendix",
+        "issue": "Some metric links are directional rather than cross-referenced to a full target-setting rule.",
+        "recommended_edit": "Cross-reference W1 owner/date/method where W2 uses directional metric language."
+       },
+       {
+        "id": "GAP-14",
+        "severity": "Low",
+        "material": false,
+        "section": "Answer first",
+        "issue": "The opening paragraph is dense for a 60-second executive scan.",
+        "recommended_edit": "Split the opening into concise bullets for recommendation, why it wins and the decision requested."
+       },
+       {
+        "id": "GAP-15",
+        "severity": "Medium",
+        "material": true,
+        "section": "Sceptical customer executive's challenge",
+        "issue": "The transport-cost argument against full centralisation is directional but lacks a bounded assumption range.",
+        "recommended_edit": "Add a labelled assumption range for store-to-hub transport cost and identify the logistics owner who must validate it."
+       }
+      ],
+      "version_diff": {
+       "has_previous": false,
+       "changed": [
+        "W2. Architecture options & decision",
+        "Answer first",
+        "1. Current state",
+        "2. Options compared",
+        "OPT-A: Store-first assisted triage with human gate for safety-critical outcomes",
+        "OPT-B: Centralised assessment hub with AI pre-screen and specialist human adjudication",
+        "OPT-C: Hybrid triage — store-first for low-risk recovery, central review for exception and safety bands (RECOMMENDED)",
+        "3. Trade-offs and implications",
+        "IT feasibility versus organisational dynamics",
+        "Sceptical customer executive's challenge",
+        "CXO's decision",
+        "Industry/domain expert's criteria",
+        "Risk & compliance officer's control points",
+        "Accountable implementation leader's feasibility and reversal trigger",
+        "Explicit ask to the Steering committee members",
+        "4. Option scoring",
+        "5. Open questions",
+        "6. Assumptions register",
+        "7. Glossary",
+        "8. Requirement trace appendix",
+        "Weighted decision matrix (computed by code)"
+       ],
+       "unchanged": [],
+       "added": [
+        "W2. Architecture options & decision",
+        "Answer first",
+        "1. Current state",
+        "2. Options compared",
+        "OPT-A: Store-first assisted triage with human gate for safety-critical outcomes",
+        "OPT-B: Centralised assessment hub with AI pre-screen and specialist human adjudication",
+        "OPT-C: Hybrid triage — store-first for low-risk recovery, central review for exception and safety bands (RECOMMENDED)",
+        "3. Trade-offs and implications",
+        "IT feasibility versus organisational dynamics",
+        "Sceptical customer executive's challenge",
+        "CXO's decision",
+        "Industry/domain expert's criteria",
+        "Risk & compliance officer's control points",
+        "Accountable implementation leader's feasibility and reversal trigger",
+        "Explicit ask to the Steering committee members",
+        "4. Option scoring",
+        "5. Open questions",
+        "6. Assumptions register",
+        "7. Glossary",
+        "8. Requirement trace appendix",
+        "Weighted decision matrix (computed by code)"
+       ],
+       "removed": []
+      },
+      "report_path": "evidence/f07ef7f31bfa4e0fbf574cfcc8f2d649/quality_report.md",
+      "pdf_path": "evidence/f07ef7f31bfa4e0fbf574cfcc8f2d649/Overall_Quality_Report_W2_Architecture_options_and_decision_2026-12-11.pdf",
+      "pdf_ok": true,
+      "version": 1
+     }
+    ]
+   }
+  ],
+  "frozen": null
+ }
+}

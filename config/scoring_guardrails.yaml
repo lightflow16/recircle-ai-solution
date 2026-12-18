@@ -1,0 +1,28 @@
+# Scoring and evaluation guardrails.
+# This is the list that keeps a score from jumping between revisions.
+# Append one item when a new kind of swing shows up. One id, one sentence.
+# The sentence is sent to the model that drafts the deliverable and to the
+# model that reviews it. A later code change can enforce it. Do not remove an
+# id that the gate already checks.
+
+guardrails:
+  - id: maker_reviewer
+    text: The model that drafts a deliverable does not review it. Quality review uses a different model family.
+  - id: diff_before_review
+    text: Diff the previous deliverable version against the current version before the review is sent.
+  - id: low_sections_only
+    text: Revise only the low-scoring sections. Do not rewrite the deliverable.
+  - id: carry_unchanged
+    text: Score the sections that changed. Keep the previous rating for a section that did not change.
+  - id: compute_overall
+    text: Compute the overall from the section ratings. Do not use a total the model wrote.
+  - id: question_drop
+    text: If the score goes down after a revision, ask why and name the section that changed.
+  - id: swap_test
+    text: Every major section must name the case-only actors, systems, volumes, constraints or hand-offs it depends on and the decision, owner or metric they drive, so the same prose could not be pasted into an unrelated project.
+  - id: evidence_trace
+    text: Every material claim and recommendation must trace, in a traceability appendix, to a requirement id and to a case fact, a DERIVED figure with its inputs, or a labelled assumption or hypothesis, and onward to the success metric it moves.
+  - id: assumption_credit
+    text: Where the case has no data, a labelled assumption with a plausible range, a transparent method and what must be validated earns credit, while the same number stated as fact, or a specific-looking invented detail, fails factual integrity.
+  - id: generic_cap
+    text: Content that could apply to any project caps P1, P2 and P4 at 2, and an unsubstantiated material recommendation caps P3 and P4 at 2, so case evidence must be added before prose is polished.

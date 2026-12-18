@@ -1,0 +1,61 @@
+{
+ "scores": {
+  "OPT-A": {
+   "business_outcome": 3,
+   "feasibility_in_poc": 4,
+   "control_and_safety": 2,
+   "run_cost": 3,
+   "reversibility": 3,
+   "time_to_value": 4
+  },
+  "OPT-B": {
+   "business_outcome": 4,
+   "feasibility_in_poc": 3,
+   "control_and_safety": 5,
+   "run_cost": 2,
+   "reversibility": 3,
+   "time_to_value": 2
+  },
+  "OPT-C": {
+   "business_outcome": 5,
+   "feasibility_in_poc": 3,
+   "control_and_safety": 4,
+   "run_cost": 3,
+   "reversibility": 5,
+   "time_to_value": 4
+  }
+ },
+ "recommended": "OPT-C",
+ "matrix": [
+  {
+   "option": "OPT-C",
+   "weighted": 80.0,
+   "business_outcome": 5,
+   "feasibility_in_poc": 3,
+   "control_and_safety": 4,
+   "run_cost": 3,
+   "reversibility": 5,
+   "time_to_value": 4
+  },
+  {
+   "option": "OPT-B",
+   "weighted": 68.0,
+   "business_outcome": 4,
+   "feasibility_in_poc": 3,
+   "control_and_safety": 5,
+   "run_cost": 2,
+   "reversibility": 3,
+   "time_to_value": 2
+  },
+  {
+   "option": "OPT-A",
+   "weighted": 62.0,
+   "business_outcome": 3,
+   "feasibility_in_poc": 4,
+   "control_and_safety": 2,
+   "run_cost": 3,
+   "reversibility": 3,
+   "time_to_value": 4
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+# Line-by-line checks. A D1, D2, or D3 draft is not complete until every check passes.
+# Code runs these checks. A review prompt does not replace them.
+# V3 asks for a concise executive storyline. That is a quality-review judgement.
+# Code does not keep a heading allow-list and does not count characters on a line.
+
+checks:
+  - id: missed
+    rule: "A required point is missed when no line of the draft contains its pattern."
+  - id: loop
+    rule: "A content line loops when the same normalized line already appeared. Blank lines, headings, table separators, and fence markers are not content lines."
+
+normalize: "Lowercase the line, collapse whitespace, and strip the tags FACT, DERIVED, ASSUMPTION, HYPOTHESIS, and RECOMMENDATION."
+
+loop_cause:
+  priority: "An exact repeated line is a prompt or pipeline constraint, including on a small model. A draft under 80 words with no repeated line, on a model whose id contains Gemma, Qwen, Phi, E4B, or 4B, is model capability. Record tokens_in and tokens_out from the ledger before switching models."
+  prompt_or_pipeline: "The same normalized content line appears more than once, or a required point is missing."
+  model_capability: "The draft is under 80 words, it has no repeated content line, and the model id is a 4B-class local model."
+
+stages:
+  D1:
+    required_points: ["problem", "stakeholder", "success"]
+  D2:
+    required_points: ["option", "current state", "recommend"]
+  D3:
+    required_points: ["approv", "safeguard"]

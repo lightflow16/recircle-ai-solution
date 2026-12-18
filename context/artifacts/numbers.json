@@ -1,0 +1,23 @@
+{
+ "fte": 46.67,
+ "fte_formula": "volume_per_month x handle_minutes / 60 / productive_hours_per_month",
+ "fte_basis": "Estimated 14,000 returns/week x 4 = 56,000 returns/month; average manual handling estimated at 8 minutes per return for condition assessment, exception handling and disposition validation (ASSUMPTION, no case time data).",
+ "opex_basis": "No monetary rates stated in the case; opex cost rates and infrastructure expenses are not provided and remain at zero pending input from finance and procurement teams.",
+ "fte_inputs": {
+  "volume_per_month": 56000,
+  "handle_minutes": 8,
+  "productive_hours_per_month": 160,
+  "basis": "Estimated 14,000 returns/week x 4 = 56,000 returns/month; average manual handling estimated at 8 minutes per return for condition assessment, exception handling and disposition validation (ASSUMPTION, no case time data).",
+  "tag": "ASSUMPTION"
+ },
+ "opex": {
+  "people": 0.0,
+  "infrastructure": 0.0,
+  "tokens": 0.0,
+  "retries": 0.0,
+  "penalties": 0.0,
+  "notifications": 0.0,
+  "total_per_month": 0.0
+ },
+ "tag": "ASSUMPTION (inputs proposed by A2c)"
+}

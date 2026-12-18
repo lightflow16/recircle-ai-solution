@@ -1,0 +1,486 @@
+{
+ "business_needs": [
+  {
+   "id": "BN-1",
+   "text": "The retailer processes about 14,000 returns per week across 80 stores and e-commerce, with 24% of those returns arriving with incomplete or inconsistent condition information.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'operates 80 stores and an e-commerce channel, processing around 14,000 returns per week ... 24% of returned items arrive with incomplete or inconsistent condition information.'"
+  },
+  {
+   "id": "BN-2",
+   "text": "Return reasons and condition notes are inconsistent across channels, leading to similar items being routed on different recovery paths.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Return reasons and condition notes are inconsistent across channels ... Similar items are sent down different recovery paths.'"
+  },
+  {
+   "id": "BN-3",
+   "text": "Product-specific hygiene and safety rules are complex and easy to miss, resulting in risk of unsafe items returning to sale.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Product-specific hygiene and safety rules are easy to miss ... An unsafe item could mistakenly return to sale.'"
+  },
+  {
+   "id": "BN-4",
+   "text": "Recovery value and handling cost are assessed separately, causing teams to optimize speed rather than total economic and environmental outcome.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Recovery value and handling cost are assessed separately ... Teams optimise speed rather than total economic and environmental outcome.'"
+  },
+  {
+   "id": "BN-5",
+   "text": "Customers have limited visibility into return assessment and refund decisions, driving avoidable disputes when inspection outcomes differ from expectations.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Customers have limited visibility into return assessment and refunds ... Disputes arise when inspection outcomes differ from expectations.'"
+  },
+  {
+   "id": "BN-6",
+   "text": "The retailer requires a decision framework for four product groups—apparel, small electronics, homeware, and personal-care products—specifying inspection approach and disposition decisions.",
+   "tag": "FACT",
+   "evidence": "case_lock: 'Design a decision framework for four sample product groups ... compare store-first inspection with centralised assessment (or a hybrid).' "
+  },
+  {
+   "id": "BN-7",
+   "text": "Increase in agreement between independent assessors on item condition and disposition is a key success measure.",
+   "tag": "FACT",
+   "evidence": "case_slice: success measures: 'Increase agreement between independent assessors on item condition and disposition.'"
+  },
+  {
+   "id": "BN-8",
+   "text": "Improve recovery value for eligible returns without compromising safety.",
+   "tag": "FACT",
+   "evidence": "case_slice: success measures: 'Improve recovery value for eligible returns without compromising safety.'"
+  },
+  {
+   "id": "BN-9",
+   "text": "Reduce items unnecessarily sent to disposal or repeated inspection.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Reduce items unnecessarily sent to disposal or repeated inspection.'"
+  },
+  {
+   "id": "BN-10",
+   "text": "Improve traceability of refund and recovery decisions.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Improve traceability of refund and recovery decisions.'"
+  },
+  {
+   "id": "BN-11",
+   "text": "Reduce avoidable customer disputes about inspection outcomes.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Reduce avoidable customer disputes about inspection outcomes.'"
+  },
+  {
+   "id": "BN-12",
+   "text": "AI must assist but not certify product safety or override refund entitlements; qualified human checks are required where specified.",
+   "tag": "FACT",
+   "evidence": "case_lock: 'AI must not certify product safety or override refund entitlements' & 'Qualified human check required where specified.'"
+  },
+  {
+   "id": "BN-13",
+   "text": "The retailer's four product groups have different safety and hygiene risks, guiding the disposition rules and need for human check, especially for personal-care products.",
+   "tag": "ASSUMPTION",
+   "evidence": "case_lock open_questions OQ-JUR working assumption: 'Apply the retailer's existing disposition and refund policies, with personal-care treated as highest caution.'"
+  },
+  {
+   "id": "BN-14",
+   "text": "Current returns handling suffers from fragmented condition data entry (photos, notes, checklists) and inconsistent disposition criteria across stores, returns centers, and merchandising.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Photos, accessory checklists and inspection results are not connected' and 'Store teams, returns centres and merchandising apply different criteria for resale, repair, vendor return and recycling.'"
+  },
+  {
+   "id": "BN-15",
+   "text": "Human accountability for condition validation, disposition approval and refund decisions rests with returns operations, quality, product safety, merchandising and customer-service teams.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Human accountability: Returns operations, quality, product safety, merchandising and customer-service teams validate condition, approve disposition policies and make final refund and resale decisions.'"
+  },
+  {
+   "id": "BN-16",
+   "text": "Standardizing decision rules and traceable inspection data is critical to reduce refund disputes and insurance risk from unsafe resale or lost value due to misclassification.",
+   "tag": "ASSUMPTION",
+   "evidence": "Team 15 Hotspot input: 'Chubb's traceability requirement points the same way ... AI that does not certify safety ... is that evidence.'"
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "CAP-1",
+   "text": "Capture, integrate and link return condition information including photos, accessory checklists, and inspection results to build a consistent item condition profile.",
+   "bn": [
+    "BN-1",
+    "BN-14"
+   ]
+  },
+  {
+   "id": "CAP-2",
+   "text": "Apply standardized decision rules for resale, repair, supplier return, or recycling dispositions by product group and condition, including hygiene and safety criteria.",
+   "bn": [
+    "BN-2",
+    "BN-3",
+    "BN-6",
+    "BN-13"
+   ]
+  },
+  {
+   "id": "CAP-3",
+   "text": "Support a human-in-the-loop review for safety-critical items and disputed or unclear returns to ensure qualified approvals.",
+   "bn": [
+    "BN-12",
+    "BN-15"
+   ]
+  },
+  {
+   "id": "CAP-4",
+   "text": "Generate and maintain traceability records linking condition data, disposition decisions, and refund outcomes to support auditability and insurance underwriting.",
+   "bn": [
+    "BN-10",
+    "BN-16"
+   ]
+  },
+  {
+   "id": "CAP-5",
+   "text": "Provide explainable AI assistance to extract return-reason themes, compare condition descriptions, assist image categorization, and simulate recovery economics without certifying safety or overriding decisions.",
+   "bn": [
+    "BN-12",
+    "BN-16"
+   ]
+  },
+  {
+   "id": "CAP-6",
+   "text": "Increase assessor agreement through consistent guidelines, decision support tools, and training for store-first, centralized, or hybrid returns assessment.",
+   "bn": [
+    "BN-7",
+    "BN-2"
+   ]
+  },
+  {
+   "id": "CAP-7",
+   "text": "Present customers with clear visibility into return assessment status, disposition outcomes, and refund processing to reduce disputes.",
+   "bn": [
+    "BN-5",
+    "BN-11"
+   ]
+  },
+  {
+   "id": "CAP-8",
+   "text": "Optimize the returns flow to balance total economic and environmental outcomes, integrating recovery value and handling cost assessments.",
+   "bn": [
+    "BN-4",
+    "BN-8",
+    "BN-9"
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "id": "R-01",
+   "text": "The framework must handle the weekly volume of approximately 14,000 returns including at least 24% with incomplete or inconsistent condition information.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'processing around 14,000 returns per week... 24% arrive with incomplete or inconsistent condition information.'",
+   "priority": "Critical",
+   "metric": "none — constraint",
+   "bn": [
+    "BN-1"
+   ],
+   "cap": [
+    "CAP-1"
+   ],
+   "due_now": [
+    "W1"
+   ]
+  },
+  {
+   "id": "R-02",
+   "text": "Standardized condition capture must include photos, accessory checklists, and inspection results linked to enable consistent and justifiable disposition decisions.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Photos, accessory checklists and inspection results are not connected' and 'Staff cannot justify why an item was marked resellable or not.'",
+   "priority": "Critical",
+   "metric": "Improve traceability of refund and recovery decisions",
+   "bn": [
+    "BN-14",
+    "BN-10"
+   ],
+   "cap": [
+    "CAP-1",
+    "CAP-4"
+   ],
+   "due_now": [
+    "W1",
+    "W3"
+   ]
+  },
+  {
+   "id": "R-03",
+   "text": "Disposition rules must incorporate product-specific hygiene and safety criteria to prevent unsafe items from returning to resale, with highest caution for personal-care products.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Product-specific hygiene and safety rules are easy to miss ... An unsafe item could mistakenly return to sale.'; case_lockOQ-JUR 'personal-care treated with highest caution.'",
+   "priority": "Critical",
+   "metric": "Improve recovery value for eligible returns without compromising safety",
+   "bn": [
+    "BN-3",
+    "BN-13"
+   ],
+   "cap": [
+    "CAP-2"
+   ],
+   "due_now": [
+    "W1",
+    "W3"
+   ]
+  },
+  {
+   "id": "R-04",
+   "text": "Qualified human checks must be applied to disposition decisions where the framework identifies safety risks or ambiguous condition data.",
+   "tag": "FACT",
+   "evidence": "case_lock: 'Qualified human check required where specified'; case_slice: 'Human accountability ... validate condition and approve disposition policies.'",
+   "priority": "Critical",
+   "metric": "Increase agreement between independent assessors",
+   "bn": [
+    "BN-12",
+    "BN-15"
+   ],
+   "cap": [
+    "CAP-3",
+    "CAP-6"
+   ],
+   "due_now": [
+    "W1",
+    "W3"
+   ]
+  },
+  {
+   "id": "R-05",
+   "text": "The returns assessment framework must separate recovery value and handling cost assessments and optimize for total economic and environmental outcome, not solely speed.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Recovery value and handling cost are assessed separately ... Teams optimise speed rather than total economic and environmental outcome.'",
+   "priority": "Essential",
+   "metric": "Improve recovery value for eligible returns without compromising safety",
+   "bn": [
+    "BN-4",
+    "BN-8"
+   ],
+   "cap": [
+    "CAP-8"
+   ],
+   "due_now": [
+    "W3"
+   ]
+  },
+  {
+   "id": "R-06",
+   "text": "The system must track and record disposition decisions and return condition data to deliver transparent traceability supporting refund rights and insurance underwriting requirements.",
+   "tag": "FACT",
+   "evidence": "Team 15 Hotspot input: 'Chubb's traceability requirement ... AI that does not certify safety ... is that evidence.'",
+   "priority": "Critical",
+   "metric": "Improve traceability of refund and recovery decisions",
+   "bn": [
+    "BN-10",
+    "BN-16"
+   ],
+   "cap": [
+    "CAP-4"
+   ],
+   "due_now": [
+    "W1",
+    "W3"
+   ]
+  },
+  {
+   "id": "R-07",
+   "text": "AI assistance may support extraction of return reason themes, condition comparison, synthetic image categorization, and economic simulation but must not certify safety or override human decisions.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'AI may suggest a route but must not certify product safety or override refund entitlements.'",
+   "priority": "Critical",
+   "metric": "Reduce avoidable customer disputes about inspection outcomes",
+   "bn": [
+    "BN-12",
+    "BN-16"
+   ],
+   "cap": [
+    "CAP-5"
+   ],
+   "due_now": [
+    "W1"
+   ]
+  },
+  {
+   "id": "R-08",
+   "text": "The framework must define when returns assessment is done at store (store-first), centrally, or via a hybrid model, adapting for each of the four product groups.",
+   "tag": "FACT",
+   "evidence": "case_lock: 'Design a decision framework for four sample product groups ... compare store-first inspection with centralised assessment (or a hybrid).'",
+   "priority": "Critical",
+   "metric": "Increase agreement between independent assessors",
+   "bn": [
+    "BN-6"
+   ],
+   "cap": [
+    "CAP-6"
+   ],
+   "due_now": [
+    "W1"
+   ]
+  },
+  {
+   "id": "R-09",
+   "text": "Customer-facing interfaces must provide clear visibility into the return assessment process, disposition outcome, and refund status to reduce disputes.",
+   "tag": "FACT",
+   "evidence": "case_slice: 'Customers have limited visibility into return assessment and refunds ... Disputes arise when inspection outcomes differ from expectations.'",
+   "priority": "Essential",
+   "metric": "Reduce avoidable customer disputes about inspection outcomes",
+   "bn": [
+    "BN-5",
+    "BN-11"
+   ],
+   "cap": [
+    "CAP-7"
+   ],
+   "due_now": [
+    "W3"
+   ]
+  },
+  {
+   "id": "R-10",
+   "text": "The process design must aim to reduce the share of returns unnecessarily sent to disposal or routed to repeated inspection.",
+   "tag": "FACT",
+   "evidence": "case_slice: success measure 'Reduce items unnecessarily sent to disposal or repeated inspection.'",
+   "priority": "Critical",
+   "metric": "Reduce items unnecessarily sent to disposal or repeated inspection",
+   "bn": [
+    "BN-9"
+   ],
+   "cap": [
+    "CAP-8"
+   ],
+   "due_now": [
+    "W1"
+   ]
+  }
+ ],
+ "stakeholders": [
+  {
+   "id": "SH-1",
+   "type": "human",
+   "role": "Returns operations team",
+   "tag": "FACT",
+   "authority": "Validate condition assessments and approve disposition decisions"
+  },
+  {
+   "id": "SH-2",
+   "type": "human",
+   "role": "Quality team",
+   "tag": "FACT",
+   "authority": "Validate return condition quality and approve inspection rules"
+  },
+  {
+   "id": "SH-3",
+   "type": "human",
+   "role": "Product safety team",
+   "tag": "FACT",
+   "authority": "Approve safety-related disposition criteria and final resale decisions"
+  },
+  {
+   "id": "SH-4",
+   "type": "human",
+   "role": "Merchandising team",
+   "tag": "FACT",
+   "authority": "Approve product-specific rules for disposition and oversee resale decisions"
+  },
+  {
+   "id": "SH-5",
+   "type": "human",
+   "role": "Customer-service teams",
+   "tag": "FACT",
+   "authority": "Handle refund disputes and escalate to human checks as needed"
+  },
+  {
+   "id": "SH-6",
+   "type": "human",
+   "role": "Team 15",
+   "tag": "ASSUMPTION",
+   "authority": "none — advises; supplies business know-how, deep research and thoughts through the Hotspot conversation log"
+  },
+  {
+   "id": "SH-7",
+   "type": "human",
+   "role": "Sceptical customer executive",
+   "tag": "ASSUMPTION",
+   "authority": "none — advises"
+  },
+  {
+   "id": "SH-8",
+   "type": "human",
+   "role": "Industry/domain expert",
+   "tag": "ASSUMPTION",
+   "authority": "none — advises"
+  },
+  {
+   "id": "SH-9",
+   "type": "human",
+   "role": "Risk & compliance officer",
+   "tag": "ASSUMPTION",
+   "authority": "none — advises"
+  },
+  {
+   "id": "SH-10",
+   "type": "human",
+   "role": "Accountable implementation leader",
+   "tag": "ASSUMPTION",
+   "authority": "none — advises"
+  },
+  {
+   "id": "SH-11",
+   "type": "human",
+   "role": "Steering committee members",
+   "tag": "ASSUMPTION",
+   "authority": "none — advises"
+  },
+  {
+   "id": "SH-12",
+   "type": "human",
+   "role": "CXO",
+   "tag": "ASSUMPTION",
+   "authority": "none — advises"
+  }
+ ],
+ "decision_taxonomy": [
+  {
+   "decision": "Returns condition assessment approach",
+   "outcomes": [
+    "Store-first inspection",
+    "Centralized assessment",
+    "Hybrid inspection (store plus centralized)"
+   ]
+  },
+  {
+   "decision": "Disposition routing for returned items by product group",
+   "outcomes": [
+    "Resell as full price",
+    "Resell as discounted/open-box",
+    "Repair or refurbish",
+    "Return to supplier/vendor",
+    "Recycle or responsibly dispose"
+   ]
+  },
+  {
+   "decision": "Human qualification requirement",
+   "outcomes": [
+    "No human check needed (AI-assisted)",
+    "Mandatory qualified human check required"
+   ]
+  },
+  {
+   "decision": "Customer communication and refund transparency",
+   "outcomes": [
+    "Provide full visibility into inspection and disposition",
+    "Limited visibility (current state)",
+    "Escalate disputes for resolution"
+   ]
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "OQ-JUR",
+   "topic": "Jurisdiction and consumer/refund and product-safety law",
+   "gap": "The case does not state jurisdiction or applicable safety regimes per product group.",
+   "owner_role": "Product safety and customer-service teams",
+   "working_assumption": "Apply the retailer's existing disposition and refund policies, with personal-care treated as highest caution.",
+   "impact_if_wrong": "An item could be routed to resale unlawfully or unsafely, causing legal risk or customer harm.",
+   "validation_point": "Product-safety owner approves per-group rules before W3 workflow is frozen."
+  }
+ ]
+}

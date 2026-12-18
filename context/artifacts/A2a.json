@@ -1,0 +1,108 @@
+{
+ "label": "SYNTHETIC – HYPOTHESES ONLY",
+ "personas": [
+  {
+   "persona_id": "P-1",
+   "stakeholder_role": "Returns operations team",
+   "register_id": "SH-1",
+   "case_anchor": "The role validates condition assessments and approves disposition decisions.",
+   "goals": [
+    "HYPOTHESIS: Ensure accurate condition assessments to minimize the volume of items re-routed to the wrong recovery path.",
+    "HYPOTHESIS: Improve processing speed of returns to reduce logistics costs."
+   ],
+   "constraints": [
+    "HYPOTHESIS: A suggested route is not a safety sign-off. A person confirms disposition.",
+    "HYPOTHESIS: Condition notes, photos and accessory checks have to sit on one return record."
+   ],
+   "current_tools": [
+    "HYPOTHESIS: Store returns system and the online channel, kept as separate records, plus free-text condition notes."
+   ],
+   "success_looks_like": "HYPOTHESIS: Achieving a reduction in processing time for returns by 20% within the first year of implementation."
+  },
+  {
+   "persona_id": "P-2",
+   "stakeholder_role": "Quality team",
+   "register_id": "SH-2",
+   "case_anchor": "The team validates return condition quality and approves inspection rules.",
+   "goals": [
+    "HYPOTHESIS: Develop clear inspection criteria that ensure returned items are graded accurately.",
+    "HYPOTHESIS: Reduce the number of return items flagged for further inspection to improve process efficiency."
+   ],
+   "constraints": [
+    "HYPOTHESIS: A model grade is not the quality approval. Apparel, electronics, homeware and personal care need their own checklist."
+   ],
+   "current_tools": [
+    "HYPOTHESIS: Site-specific inspection sheets that do not match the store sheet."
+   ],
+   "success_looks_like": "HYPOTHESIS: Increasing the percentage of accurately assessed returns to 95% within 6 months."
+  },
+  {
+   "persona_id": "P-3",
+   "stakeholder_role": "Product safety team",
+   "register_id": "SH-3",
+   "case_anchor": "The team approves safety-related disposition criteria and final resale decisions.",
+   "goals": [
+    "HYPOTHESIS: Ensure that all safety assessments comply with relevant laws and refund policies.",
+    "HYPOTHESIS: Mitigate the risk of unsafe products being returned to resale."
+   ],
+   "constraints": [
+    "HYPOTHESIS: Nothing may certify product safety except a qualified person. A blocked route cannot be approved."
+   ],
+   "current_tools": [
+    "HYPOTHESIS: Free-text safety notes, with no blocked-route list on the return."
+   ],
+   "success_looks_like": "HYPOTHESIS: Achieving zero incidents of unsafe products being resold within the first year."
+  },
+  {
+   "persona_id": "P-4",
+   "stakeholder_role": "Merchandising team",
+   "register_id": "SH-4",
+   "case_anchor": "The team approves product-specific rules for disposition and oversees resale decisions.",
+   "goals": [
+    "HYPOTHESIS: Optimize the disposition rules to enhance the resale value of returned items.",
+    "HYPOTHESIS: Increase the resale rate of returned products by correlating disposition strategies to market demand."
+   ],
+   "constraints": [
+    "HYPOTHESIS: Recovery value and handling cost are judged together. The resale grade must not change the refund."
+   ],
+   "current_tools": [
+    "HYPOTHESIS: Merchandising reports that arrive after the item has already moved."
+   ],
+   "success_looks_like": "HYPOTHESIS: Reselling at least 60% of returned products at full price each quarter."
+  },
+  {
+   "persona_id": "P-5",
+   "stakeholder_role": "Customer-service teams",
+   "register_id": "SH-5",
+   "case_anchor": "The team handles refund disputes and escalates to human checks as needed.",
+   "goals": [
+    "HYPOTHESIS: Ensure a high level of customer satisfaction through effective resolution of return-related inquiries.",
+    "HYPOTHESIS: Decrease the time taken to resolve refund disputes by enhancing training and support protocols."
+   ],
+   "constraints": [
+    "HYPOTHESIS: The refund is a separate decision from the recovery route. The customer must see the evidence and the approver."
+   ],
+   "current_tools": [
+    "HYPOTHESIS: Contact-centre notes that do not show the photo, the missing accessory, or who approved the outcome."
+   ],
+   "success_looks_like": "HYPOTHESIS: Resolving 90% of return-related inquiries within 48 hours."
+  },
+  {
+   "persona_id": "P-6",
+   "stakeholder_role": "Team 15",
+   "register_id": "SH-6",
+   "case_anchor": "Team 15 supplies business know-how, deep research and thoughts through the Hotspot conversation log.",
+   "goals": [
+    "HYPOTHESIS: Advocate for the integration of personalized returns management services using AI.",
+    "HYPOTHESIS: Test the impact of frictionless returns experiences on consumer loyalty."
+   ],
+   "constraints": [
+    "HYPOTHESIS: Successful integration requires cross-functional collaboration and adherence to existing legal frameworks."
+   ],
+   "current_tools": [
+    "HYPOTHESIS: Utilize current research and analytics frameworks, exploring the implementation of AI tools."
+   ],
+   "success_looks_like": "HYPOTHESIS: Achieving a measurable improvement in customer loyalty metrics within a defined testing period."
+  }
+ ]
+}

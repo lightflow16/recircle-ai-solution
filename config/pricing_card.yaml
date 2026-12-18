@@ -1,0 +1,5 @@
+# Planning prices in USD per million tokens. ASSUMPTION until friday smoke calibrates them.
+# The governor uses the per-model ceiling in model_assignment.yaml times the safety factor.
+default_cheap: {input: 3.0, output: 15.0}
+measured_notes:
+  - "Kilo 'Hi' on Codex 5.3 cost $0.10 for about 39,000 tokens (about $2.56 per million). Hidden context, not the word."

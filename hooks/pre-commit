@@ -1,0 +1,9 @@
+#!/bin/sh
+# Refuse a direct commit on main. A merge commit is allowed.
+branch=$(git rev-parse --abbrev-ref HEAD)
+merge_head=$(git rev-parse --git-path MERGE_HEAD)
+if [ "$branch" = "main" ] && [ ! -f "$merge_head" ]; then
+  echo "Direct commits on main are refused. Branch from main, then merge." >&2
+  exit 1
+fi
+exit 0

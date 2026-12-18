@@ -1,0 +1,177 @@
+{
+ "at": "2026-12-11T06:07:38.625+00:00",
+ "problems": [],
+ "warnings": [],
+ "key": "present",
+ "prompts": 30,
+ "envelopes_cents": {
+  "explore": 1000,
+  "build": 2500,
+  "validate": 1000,
+  "reserve": 500
+ },
+ "weights_ok": true,
+ "v3": {
+  "sha256": "8988dbbc92a71e2d",
+  "version": "V3.0"
+ },
+ "tools": {
+  "python": "3.12.8",
+  "python_ok": true,
+  "git": "git version 2.55.0.windows.5",
+  "node": "v22.15.1",
+  "npm": "10.9.2",
+  "vscode": "present",
+  "kilo": "kilocode.kilo-code"
+ },
+ "langfuse": "off",
+ "models_status": 200,
+ "key_info_status": 200,
+ "openapi_status": 200,
+ "spend_logs_status": 401,
+ "models_available": [
+  "azure/gpt-4.1-mini",
+  "azure/gpt-4o-mini",
+  "DeepSeek-V4-Flash",
+  "DeepSeek-V4-Pro",
+  "gpt-5.4",
+  "gpt-5.4-mini",
+  "gpt-5.4-nano",
+  "sonnet-4.6",
+  "gemini-4-neon-medium",
+  "grok-4.7-medium"
+ ],
+ "families": {
+  "A10": {
+   "model": "azure/gpt-4.1-mini",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A1a": {
+   "model": "gpt-5.4-nano",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A1a_second": {
+   "model": "DeepSeek-V4-Flash",
+   "family": "deepseek",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A1b": {
+   "model": "azure/gpt-4.1-mini",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A2": {
+   "model": "sonnet-4.6",
+   "family": "anthropic",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A2a": {
+   "model": "azure/gpt-4o-mini",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A2b": {
+   "model": "azure/gpt-4o-mini",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A2c": {
+   "model": "DeepSeek-V4-Flash",
+   "family": "deepseek",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A3": {
+   "model": "gpt-5.4-mini",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A4": {
+   "model": "DeepSeek-V4-Pro",
+   "family": "deepseek",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A5": {
+   "model": "sonnet-4.6",
+   "family": "anthropic",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A6a": {
+   "model": "azure/gpt-4.1",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A6b": {
+   "model": "DeepSeek-V4-Flash",
+   "family": "deepseek",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A6c": {
+   "model": "gpt-5.3-codex",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A6d": {
+   "model": "azure/gpt-4.1-mini",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A6e": {
+   "model": "DeepSeek-V4-Pro",
+   "family": "deepseek",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A6f": {
+   "model": "azure/gpt-4o-mini",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A7": {
+   "model": "Kimi-K3.1-Pro",
+   "family": "moonshot",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A8": {
+   "model": "gpt-5.4",
+   "family": "openai",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "A9": {
+   "model": "azure_ai/Llama-4-Maverick-17B-128E-Instruct-FP8",
+   "family": "meta",
+   "alternate": null,
+   "reason": "pinned"
+  },
+  "merge_resolver": {
+   "model": "sonnet-4.6",
+   "family": "anthropic",
+   "alternate": null,
+   "reason": "pinned"
+  }
+ },
+ "probe": {
+  "status": 200,
+  "cost_header": true
+ },
+ "spend_mode": "FULL"
+}

@@ -1,0 +1,254 @@
+D3 Future-State Solution & Workflow – Agentic AI Returns-to-Resale
+✦
+D3 · Future-State Solution & Workflow
+Overview
+Process
+Agents
+Example
+Who does what
+Information
+Safeguards
+Success
+Rollout
+D3 · Future-state solution & workflow
+Agentic AI-powered returns-to-resale
+A central AI coordination platform helps stores and e-commerce teams assess returned products consistently, gather missing evidence and recommend the best recovery path — while people retain control of safety, customer rights and final decisions.
+Centralised multi-agent architecture
+Human-in-the-loop
+Omnichannel returns
+Resale · Repair · Supplier return · Recycle
+The future-state process at a glance
+One consistent process for returns from any channel. Specialist AI agents work together behind the scenes; staff and qualified experts step in at defined decision points.
+01
+Return and capture
+AI agents
+People decide
+Outcome recorded
+1
+Customer returns a product
+Return
+Store counter or e-commerce return request / drop-off / collection. A return ID links the product, order and case.
+2
+Capture the return evidence
+Capture
+Store associate or customer provides SKU, return reason, photos, visible condition, accessories and any required declarations. The platform checks that required information is present.
+3
+Central Agentic AI platform coordinates all agents
+AI agents
+The Returns Orchestrator Agent is the central coordinator. It creates and tracks the case, delegates tasks, combines results and manages hand-offs between all six specialist agents.
+Customer & Order Agent
+Validates order, SKU, return ID, channel, reason and applicable policy.
+Product Inspection Agent
+Analyses photos and checklists; identifies visible damage, missing parts and evidence gaps.
+Safety & Compliance Agent
+Checks hygiene, safety and resale rules; flags mandatory physical tests.
+Recovery Value Agent
+Compares eligible resale, repair and supplier-return economics and handling costs.
+Recovery Routing Agent
+Prepares and coordinates the approved resale, repair, supplier-return or recycling workflow.
+Customer Experience Agent
+Prepares authorised evidence requests, progress updates and refund communications.
+4A
+Inspect evidence and condition
+AI agents
+Product Inspection Agent reviews photos and checklists, identifies visible damage or missing accessories, and requests more evidence where needed. Customer & Order Agent confirms the case and policy context.
+4B
+Check rules and recovery value
+AI agents
+Safety & Compliance Agent retrieves product-specific rules and flags required physical tests. Recovery Value Agent compares eligible recovery options using approved value, repair and handling-cost data.
+5
+Human review and approval where required
+People decide
+A trained returns assessor validates condition; product-safety or quality specialists perform mandatory checks; authorised returns / merchandising staff approve final disposition and exceptions. The Orchestrator pauses the case until required approvals are recorded.
+6
+Execute and communicate the approved outcome
+AI agents
+Recovery Routing Agent coordinates the approved resale, repair, supplier-return or recycling route. Customer Experience Agent sends authorised evidence requests, status updates and refund communications through approved channels. The Returns Orchestrator tracks completion.
+7
+Product and customer outcomes are recorded
+Outcome
+Inventory / warehouse / supplier / recycling records are updated; customer receives clear status and refund communication; all six agent outputs, evidence, approvals, actions and reasons are retained in the central case history for audit.
+Important decision gate:
+If evidence is incomplete, AI confidence is low, a safety rule requires physical testing, or the case is disputed, the workflow pauses and is sent to the appropriate person. AI does not certify product safety or override refund entitlements.
+D3 · FUTURE-STATE WORKFLOW
+01 / PROCESS
+What the multi-agent team does
+Think of the agents as a coordinated digital team. Each has a narrow responsibility; the Orchestrator keeps the work in sequence and escalates when a person must decide.
+02
+Returns Orchestrator Agent · Central coordinator
+Receives the case, delegates tasks, tracks progress, resolves hand-offs, combines outputs and escalates exceptions. It does not replace accountable business owners.
+Assigns work to
+Customer & Order Agent
+Checks order, SKU, return ID, channel, reason and applicable policy.
+Product Inspection Agent
+Reviews photos and checklists; flags visible damage, missing parts and evidence gaps.
+Safety & Compliance Agent
+Retrieves product-specific hygiene, safety and resale eligibility rules; flags required tests.
+Recovery Value Agent
+Compares permitted resale, repair and supplier-return economics, including handling costs.
+Recovery Routing Agent
+Coordinates the route after the required human / rule approvals.
+Customer Experience Agent
+Prepares approved requests for evidence, progress updates and refund communications.
+Human decision-makers
+Assessors, product safety, quality, merchandising and customer service own approvals.
+Rules & workflow services
+Enforce mandatory rules, manage case status, deadlines, retries and approval steps.
+The agents use approved enterprise data and policy sources. Existing order, inventory, warehouse, returns, customer and refund systems remain the systems of record.
+D3 · FUTURE-STATE WORKFLOW
+02 / AGENTS
+A practical example: e-commerce small-electronics return
+03
+1
+Customer starts a return.
+The
+Customer & Order Agent
+checks the purchase, product identity, return reason and relevant policy.
+2
+Evidence is captured.
+Customer uploads photos and confirms accessories. The
+Product Inspection Agent
+identifies that a required accessory is not visible and requests a clearer photo or checklist confirmation.
+3
+Rules are checked.
+The
+Safety & Compliance Agent
+identifies that this product category requires a physical functional check before it can be considered for resale.
+4
+Recovery options are compared.
+The
+Recovery Value Agent
+estimates eligible resale or repair options using approved value and cost information. It does not bypass the required functional check.
+5
+Case is handed to a person.
+The
+Orchestrator
+creates a physical inspection task for a trained returns / quality assessor. The assessor performs the required test and records the result.
+6
+Authorised person confirms disposition.
+Based on the test, policy and economics, the appropriate human approver confirms resale, repair, supplier return or recycling.
+7
+Approved actions are coordinated.
+The
+Recovery Routing Agent
+updates the relevant operational workflow; the
+Customer Experience Agent
+sends an authorised status and refund update.
+Result:
+fewer disconnected checks, clearer evidence, a traceable decision and a more consistent customer update — without handing safety certification or final judgement to AI.
+D3 · FUTURE-STATE WORKFLOW
+03 / EXAMPLE
+Who does what?
+04
+Customer / store associate
+Initiates or accepts return
+Captures photos and checklist details
+Performs routine checks within training
+Returns operations
+Owns the case workflow
+Validates condition and completeness
+Approves routine disposition within delegated authority
+Product safety / quality
+Defines mandatory checks
+Performs or validates specialist testing
+Approves safety-related exceptions
+Merchandising / recovery team
+Sets resale and recovery criteria
+Validates recovery assumptions
+Approves exceptional commercial decisions
+Customer service
+Handles disputes and complex queries
+Explains status and refund decisions
+Escalates customer-rights concerns
+AI platform / IT & data teams
+Maintain agents, integrations and monitoring
+Control access and approved tools
+Maintain logs, data quality and policy versions
+D3 · FUTURE-STATE WORKFLOW
+04 / ROLES
+Information needed to make the process work
+05
+Information
+Examples
+Why it is needed
+Return and order details
+Return ID, order, SKU, channel, purchase date, return reason
+Identify the product and applicable customer / return policy.
+Condition evidence
+Photos, condition checklist, damage notes, accessory completeness
+Support consistent assessment and identify missing evidence.
+Product rules
+Hygiene, safety, category eligibility, mandatory tests, resale restrictions
+Prevent prohibited or unsafe resale and trigger specialist checks.
+Recovery economics
+Expected resale value, repair estimate, handling and logistics costs, supplier-return terms
+Compare feasible recovery routes on a like-for-like basis.
+Decision and outcome history
+Assessor findings, approvals, reason codes, final route, refund status
+Provide traceability, auditability and continuous improvement.
+D3 · FUTURE-STATE WORKFLOW
+05 / INFORMATION
+Decisions, approvals and safeguards
+06
+Decision / activity
+AI contribution
+Who remains accountable?
+Return and order validation
+Retrieve and compare records; flag mismatches.
+Returns policy and operations owners for exceptions.
+Visible condition assessment
+Analyse images and checklist; suggest condition category; identify uncertainty.
+Trained assessor validates condition and records findings.
+Safety and resale eligibility
+Find applicable rules; flag restrictions and required tests.
+Product safety / quality defines rules and approves safety-related outcomes.
+Recovery route recommendation
+Compare eligible options and estimated recovery economics.
+Authorised returns / merchandising approver confirms final disposition.
+Refund and customer communication
+Prepare status and message using approved policy and case facts.
+Existing refund policy and authorised systems / staff govern entitlement and exceptions.
+Operational execution
+Initiate approved tasks and update workflow through controlled tools.
+Operations teams own physical handling and completion.
+Non-negotiable safeguards
+AI recommendations are advisory; confidence scores are not proof of safety.
+Mandatory safety, hygiene and eligibility rules are enforced by deterministic rules and human checks — not overridden by an agent.
+Refund entitlements follow the retailer's policy and applicable customer rights; recovery value must not determine customer entitlement.
+Human approval is required for safety certification, disputes, uncertain cases and exceptional disposition.
+Agents have limited permissions; sensitive actions require approval. Every evidence item, recommendation, override and decision is logged.
+Workflow timeouts, retry limits and escalation paths prevent agents from looping or silently leaving cases unresolved.
+D3 · FUTURE-STATE WORKFLOW
+06 / SAFEGUARDS
+How success will be measured
+07
+Higher agreement between assessors across stores and returns centres
+Higher recovery value from eligible returned products
+Lower unnecessary disposal
+Fewer repeated inspections and avoidable handling steps
+Complete evidence and decision traceability
+Fewer customer disputes and clearer refund / status communication
+Timely completion of returns cases
+No increase in unsafe or policy-ineligible resale
+Establish baseline measures before the pilot and compare results by product group, channel and location.
+D3 · FUTURE-STATE WORKFLOW
+07 / SUCCESS
+Suggested rollout
+08
+Step 1
+Pilot one or two product groups and a small number of locations.
+Start with case capture, orchestration, order validation and AI-assisted inspection.
+Step 2
+Add safety and recovery intelligence.
+Configure product-specific rules, required physical checks and recovery economics with business owners.
+Step 3
+Enable controlled execution.
+Add routing and customer communication agents with approval gates and limited permissions.
+Step 4
+Evaluate and scale.
+Validate assessor agreement, recovery value, processing effort, customer outcomes and safety controls before expanding across all stores and e-commerce.
+D3 takeaway:
+The future state is not “AI decides what happens to every return.” It is “AI coordinates evidence, specialist analysis and approved actions across one central workflow — with people accountable for the decisions that matter.”
+D3 · FUTURE-STATE WORKFLOW
+08 / ROLLOUT
+Prepared as the D3 future-state workflow, aligned to the selected D2 architecture: Agentic AI centralised with a multi-agent system. Business decisions and product-specific policies must be validated by the retailer's accountable teams.

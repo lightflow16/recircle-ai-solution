@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Returns-to-Resale: Agentic Solution Architecture</title>
+<style>
+  .doc{
+    --navy:#1f3864; --ink:#1f2937; --sub:#4b5563; --rule:#d0d5dd; --head:#f2f4f7;
+    background:#ffffff; color:var(--ink);
+    font-family:"Segoe UI",Calibri,"Helvetica Neue",Arial,sans-serif;
+    font-size:13.5px; line-height:1.55;
+    padding:32px 36px 36px; border-radius:var(--radius,6px);
+    max-width:1000px;
+  }
+  .doc *{box-sizing:border-box}
+  .doc h1{font-size:22px;color:var(--navy);margin:0 0 2px;font-weight:600}
+  .doc .subtitle{color:var(--sub);margin:0 0 18px;font-size:13px}
+  .doc h2{font-size:15.5px;color:var(--navy);margin:28px 0 8px;font-weight:600;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+  .doc h3{font-size:13.5px;color:var(--ink);margin:14px 0 4px;font-weight:600}
+  .doc p{margin:6px 0}
+  .doc table{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:12.5px}
+  .doc th,.doc td{border:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:top}
+  .doc th{background:var(--head);font-weight:600;color:var(--ink)}
+  .doc td.num,.doc th.num{text-align:right;white-space:nowrap}
+  .doc tr.rec td{background:#eef3fb;font-weight:600}
+  .doc .ctl th{width:22%}
+  .doc .caption{font-size:12px;color:var(--sub);margin:4px 0 0}
+  .doc ul{margin:6px 0;padding-left:20px}
+  .doc li{margin:2px 0}
+  .doc .fig{border:1px solid var(--rule);padding:12px;margin-top:8px}
+  .doc .fig svg{display:block;width:100%;height:auto}
+  .doc .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:11.5px;color:var(--sub);margin-top:8px}
+  .doc .legend i{display:inline-block;width:18px;height:11px;margin-right:6px;vertical-align:-1px}
+  .doc .id{white-space:nowrap;font-weight:600}
+  .doc .summary{border:1px solid var(--rule);border-left:4px solid var(--navy);background:#f8fafc;padding:12px 14px;margin:8px 0}
+  .doc .summary table{margin:6px 0 0}
+  @media (max-width:620px){ .doc{padding:18px 16px} .doc table{font-size:11.5px} }
+</style>
+</head>
+<body>
+<div class="doc">
+
+<h1>Returns-to-Resale: Agentic Solution Architecture</h1>
+<p class="subtitle">Case B (Retail). Supporting document for deliverables D1 to D5.</p>
+
+<table class="ctl">
+  <tr><th>Document version</th><td>0.1</td><th>Status</th><td>Draft for team review</td></tr>
+  <tr><th>Date</th><td>11 December 2026</td><th>Owner</th><td>Team [name]</td></tr>
+  <tr><th>Classification</th><td colspan="3">Internal. Illustrative case; synthetic data only.</td></tr>
+</table>
+
+<h2>Executive summary</h2>
+<div class="summary">
+<table>
+  <tr><th style="width:18%">Problem</th><td>14,000 returns per week are assessed inconsistently across 80 stores and returns centres. 24% arrive with incomplete condition information. Value is lost to unnecessary disposal, unsafe items risk returning to sale, and customers dispute outcomes they cannot see.</td></tr>
+  <tr><th>Approach</th><td>A hybrid, AI-triaged returns process. Eight AI agents capture evidence, grade condition, value each recovery route, propose a disposition and execute the paperwork. Deterministic controls enforce safety and refund rights. Qualified staff approve every safety-relevant or uncertain outcome.</td></tr>
+  <tr><th>Decision</th><td>Option O3, hybrid agentic assessment (weighted score 4.35 of 5), selected over store-first, centralised and fully autonomous AI options (Section 8).</td></tr>
+  <tr><th>Outcome</th><td>Consistent, evidenced decisions recorded per item; higher recovery value with zero unsafe resale; fewer disputes. Targets in Section 9.</td></tr>
+</table>
+</div>
+
+<h2>1. Purpose, scope and baseline</h2>
+<p>This document defines the target solution for assessing returned products and routing them to resale, repair, return to supplier or recycling. It covers four product groups: apparel, small electronics, homeware and personal care.</p>
+<p>Out of scope: changes to the retailer's published refund policy, warehouse management system replacement, and reverse-logistics carrier contracts.</p>
+<table>
+  <tr><th>Baseline fact (case brief)</th><th class="num">Value</th><th>Derived figure</th></tr>
+  <tr><td>Stores, plus one e-commerce channel</td><td class="num">80</td><td>Two return entry points: store desk and online portal</td></tr>
+  <tr><td>Returns per week</td><td class="num">14,000</td><td>Approximately 2,000 per day; 175 per store per week if evenly spread (AS-01)</td></tr>
+  <tr><td>Returns with incomplete or inconsistent condition information</td><td class="num">24%</td><td>Approximately 3,360 items per week</td></tr>
+</table>
+
+<h2>2. Architecture principles</h2>
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:25%">Principle</th><th>Implication</th></tr>
+  <tr><td class="id">P-01</td><td>Refund rights are independent of disposition</td><td>Refund entitlement is determined by the existing refund policy (SV-02). Where condition affects entitlement, a customer-service colleague decides. No agent can reduce or deny a refund.</td></tr>
+  <tr><td class="id">P-02</td><td>Safety rules override value</td><td>Hygiene, recall and electrical safety rules are deterministic (SV-01). A blocked route cannot be selected by any agent, regardless of recovery value.</td></tr>
+  <tr><td class="id">P-03</td><td>AI proposes; qualified people approve material risk</td><td>Agents may suggest a route. Safety certification, high-value and low-confidence decisions require a named approver.</td></tr>
+  <tr><td class="id">P-04</td><td>Evidence before decision</td><td>Each product group has a minimum evidence set (photos, checklist, test result). No disposition is proposed until it is complete.</td></tr>
+  <tr><td class="id">P-05</td><td>One record per item</td><td>The Item Passport (SV-03) links reason, evidence, grade, rules applied, valuation, decision and approver.</td></tr>
+  <tr><td class="id">P-06</td><td>Optimise total outcome</td><td>Routes are compared on net financial value and environmental impact, not processing speed alone.</td></tr>
+</table>
+
+<h2>3. Logical architecture</h2>
+<div class="fig">
+<svg viewBox="0 0 860 446" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Calibri, Arial, sans-serif" role="img" aria-label="Logical architecture">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="80" fill="#f7f8fa"/>
+  <rect x="0" y="100" width="860" height="76" fill="#ffffff"/>
+  <rect x="0" y="188" width="860" height="76" fill="#f7f8fa"/>
+  <rect x="0" y="276" width="860" height="76" fill="#ffffff"/>
+  <rect x="0" y="364" width="860" height="82" fill="#f7f8fa"/>
+  <g font-size="12" font-weight="600" fill="#1f3864">
+    <text x="10" y="46">Return channels</text>
+    <text x="10" y="136">Intake and</text><text x="10" y="151">assessment</text>
+    <text x="10" y="232">Decision</text>
+    <text x="10" y="320">Control</text>
+    <text x="10" y="408">Execution</text>
+  </g>
+
+  <!-- R1 -->
+  <g font-size="11.5">
+    <rect x="130" y="14" width="176" height="56" fill="#fff" stroke="#9aa4b2"/><text x="140" y="36" font-weight="600" fill="#1f2937">Online returns portal</text><text x="140" y="54" fill="#4b5563" font-size="10.5">E-commerce returns</text>
+    <rect x="318" y="14" width="176" height="56" fill="#fff" stroke="#9aa4b2"/><text x="328" y="36" font-weight="600" fill="#1f2937">Store returns desk</text><text x="328" y="54" fill="#4b5563" font-size="10.5">80 stores, tablet app</text>
+    <rect x="506" y="14" width="176" height="56" fill="#fff" stroke="#9aa4b2"/><text x="516" y="36" font-weight="600" fill="#1f2937">Customer</text><text x="516" y="54" fill="#4b5563" font-size="10.5">Photos, guided chat</text>
+    <rect x="694" y="14" width="156" height="56" fill="#fff" stroke="#9aa4b2"/><text x="704" y="36" font-weight="600" fill="#1f2937">Reference data</text><text x="704" y="54" fill="#4b5563" font-size="10.5">Catalogue, terms, recalls</text>
+  </g>
+  <g stroke="#4b5563" stroke-width="1.2" fill="none">
+    <path d="M218 70 V88 M406 70 V88 M594 70 V88 M218 88 H594"/>
+    <path d="M218 88 V110" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- R2 -->
+  <g font-size="11.5">
+    <rect x="130" y="112" width="176" height="56" fill="#e8eef9" stroke="#2f5597"/><text x="140" y="134" font-weight="600" fill="#1f2937">AG-01 Intake</text><text x="140" y="152" fill="#4b5563" font-size="10.5">Reason, photos, checklist</text>
+    <rect x="318" y="112" width="176" height="56" fill="#e8eef9" stroke="#2f5597"/><text x="328" y="134" font-weight="600" fill="#1f2937">AG-02 Condition grading</text><text x="328" y="152" fill="#4b5563" font-size="10.5">Vision and notes, grade A-D</text>
+    <rect x="506" y="112" width="176" height="56" fill="#e8eef9" stroke="#2f5597"/><text x="516" y="134" font-weight="600" fill="#1f2937">AG-03 Policy advisor</text><text x="516" y="152" fill="#4b5563" font-size="10.5">Cited rules per group</text>
+  </g>
+  <g stroke="#4b5563" stroke-width="1.2" fill="none">
+    <path d="M306 140 H316" marker-end="url(#ah)"/>
+    <path d="M496 140 H504" marker-start="url(#ah)" marker-end="url(#ah)"/>
+    <path d="M218 168 V182 M406 168 V182 M594 168 V182 M218 182 H594"/>
+    <path d="M218 182 V198" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- R3 -->
+  <g font-size="11.5">
+    <rect x="130" y="200" width="176" height="56" fill="#fff" stroke="#1f3864" stroke-width="1.4"/><text x="140" y="222" font-weight="600" fill="#1f2937">SV-01 Safety gate</text><text x="140" y="240" fill="#4b5563" font-size="10.5">Hygiene, recall, electrical</text>
+    <rect x="318" y="200" width="176" height="56" fill="#e8eef9" stroke="#2f5597"/><text x="328" y="222" font-weight="600" fill="#1f2937">AG-04 Recovery valuation</text><text x="328" y="240" fill="#4b5563" font-size="10.5">Net value per allowed route</text>
+    <rect x="506" y="200" width="176" height="56" fill="#e8eef9" stroke="#2f5597"/><text x="516" y="222" font-weight="600" fill="#1f2937">AG-05 Orchestrator</text><text x="516" y="240" fill="#4b5563" font-size="10.5">Disposition and routing</text>
+  </g>
+  <g stroke="#4b5563" stroke-width="1.2" fill="none">
+    <path d="M306 228 H316" marker-end="url(#ah)"/>
+    <path d="M494 228 H504" marker-end="url(#ah)"/>
+    <path d="M594 256 V286" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- R4 -->
+  <g font-size="11.5">
+    <rect x="130" y="288" width="176" height="56" fill="#fff" stroke="#1f3864" stroke-width="1.4"/><text x="140" y="310" font-weight="600" fill="#1f2937">SV-02 Refund entitlement</text><text x="140" y="328" fill="#4b5563" font-size="10.5">Existing policy, independent</text>
+    <rect x="318" y="288" width="176" height="56" fill="#e8eef9" stroke="#2f5597"/><text x="328" y="310" font-weight="600" fill="#1f2937">AG-08 Quality assurance</text><text x="328" y="328" fill="#4b5563" font-size="10.5">Sampling, agreement, drift</text>
+    <rect x="506" y="288" width="176" height="56" fill="#fdf6e9" stroke="#a0711c"/><text x="516" y="310" font-weight="600" fill="#1f2937">Human review queue</text><text x="516" y="328" fill="#4b5563" font-size="10.5">Qualified checks, approvals</text>
+  </g>
+  <g stroke="#4b5563" stroke-width="1.2" fill="none">
+    <path d="M594 344 V360 M218 360 H594 M218 360 V374 M406 360 V374 M594 360 V374"/>
+    <path d="M218 366 V374" marker-end="url(#ah)"/>
+    <path d="M406 366 V374" marker-end="url(#ah)"/>
+    <path d="M594 366 V374" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- Item passport tall -->
+  <g font-size="11.5">
+    <rect x="694" y="112" width="156" height="232" fill="#fff" stroke="#1f3864" stroke-width="1.4"/>
+    <text x="704" y="134" font-weight="600" fill="#1f2937">SV-03 Item Passport</text>
+    <g fill="#4b5563" font-size="10.5">
+      <text x="704" y="156">Single record per item:</text>
+      <text x="704" y="176">Return reason</text>
+      <text x="704" y="194">Photos and checklist</text>
+      <text x="704" y="212">Condition grade</text>
+      <text x="704" y="230">Safety rules applied</text>
+      <text x="704" y="248">Route valuation</text>
+      <text x="704" y="266">Decision and approver</text>
+      <text x="704" y="284">Refund status</text>
+      <text x="704" y="310">Read and written by all</text>
+      <text x="704" y="326">agents and services</text>
+    </g>
+  </g>
+  <path d="M772 344 V374" stroke="#4b5563" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>
+
+  <!-- R5 -->
+  <g font-size="11.5">
+    <rect x="130" y="376" width="176" height="56" fill="#fff" stroke="#4b5563" stroke-dasharray="4 3"/><text x="140" y="398" font-weight="600" fill="#1f2937">Store resale</text><text x="140" y="416" fill="#4b5563" font-size="10.5">Grade A, low-risk items</text>
+    <rect x="318" y="376" width="176" height="56" fill="#fff" stroke="#4b5563" stroke-dasharray="4 3"/><text x="328" y="398" font-weight="600" fill="#1f2937">Central returns centre</text><text x="328" y="416" fill="#4b5563" font-size="10.5">Test, refurbish, repair</text>
+    <rect x="506" y="376" width="176" height="56" fill="#e8eef9" stroke="#2f5597"/><text x="516" y="398" font-weight="600" fill="#1f2937">AG-07 Partner recovery</text><text x="516" y="416" fill="#4b5563" font-size="10.5">Supplier, repair, recycler</text>
+    <rect x="694" y="376" width="156" height="56" fill="#e8eef9" stroke="#2f5597"/><text x="704" y="398" font-weight="600" fill="#1f2937">AG-06 Customer care</text><text x="704" y="416" fill="#4b5563" font-size="10.5">Status, evidence, disputes</text>
+  </g>
+</svg>
+<div class="legend">
+  <span><i style="border:1px solid #2f5597;background:#e8eef9"></i>AI agent</span>
+  <span><i style="border:1.4px solid #1f3864;background:#fff"></i>Deterministic service or record</span>
+  <span><i style="border:1px solid #a0711c;background:#fdf6e9"></i>Human control</span>
+  <span><i style="border:1px dashed #4b5563;background:#fff"></i>Operational location</span>
+  <span><i style="border:1px solid #9aa4b2;background:#fff"></i>Channel or source</span>
+</div>
+</div>
+<p class="caption">Figure 1. Logical architecture. Low-risk, high-confidence decisions pass from AG-05 directly to execution; all other decisions go through the human review queue (Section 7).</p>
+
+<h3>Component catalogue</h3>
+<table>
+  <tr><th style="width:8%">ID</th><th style="width:18%">Component</th><th>Responsibility</th><th style="width:21%">Cannot</th><th style="width:12%">Model tier</th></tr>
+  <tr><td class="id">AG-01</td><td>Intake agent</td><td>Guides the customer or store colleague through a structured return reason, product-group evidence checklist and photo capture. Normalises free-text reasons into a standard taxonomy. Flags missing evidence before the item is accepted.</td><td>Refuse a return; decide refund.</td><td>Small</td></tr>
+  <tr><td class="id">AG-02</td><td>Condition grading agent</td><td>Analyses photos, checklist and colleague notes. Proposes condition grade A to D with evidence and a confidence score. Highlights conflicts between the customer's description and the inspection.</td><td>Certify safety or functional fitness.</td><td>Multimodal</td></tr>
+  <tr><td class="id">AG-03</td><td>Policy advisor agent</td><td>Answers colleague and agent questions on disposition rules, hygiene rules and vendor terms, with citations to the approved policy version.</td><td>Create or change policy.</td><td>Small, with retrieval</td></tr>
+  <tr><td class="id">SV-01</td><td>Safety gate</td><td>Deterministic rules per product group: hygiene seal, recall list, battery and electrical faults, expiry. Outputs permitted and blocked routes.</td><td>Not AI; cannot be overridden by agents.</td><td>None</td></tr>
+  <tr><td class="id">AG-04</td><td>Recovery valuation agent</td><td>Calls a deterministic valuation tool for each permitted route (resale price by grade, handling, repair, freight, supplier credit, recycling cost, carbon estimate) and explains the result.</td><td>Alter cost inputs.</td><td>Small</td></tr>
+  <tr><td class="id">AG-05</td><td>Orchestrator agent</td><td>Combines evidence, grade, permitted routes and valuation. Proposes disposition and location (store or central). Applies the approval policy: auto-route or send to human review.</td><td>Select a blocked route; approve its own exceptions.</td><td>Reasoning</td></tr>
+  <tr><td class="id">SV-02</td><td>Refund entitlement</td><td>Existing refund policy engine. Uses purchase data and return reason. Runs independently of disposition.</td><td>Not AI.</td><td>None</td></tr>
+  <tr><td class="id">AG-06</td><td>Customer care agent</td><td>Keeps the customer informed of assessment status, outcome and refund status, with the evidence used. Prepares an evidence pack when a customer disputes an outcome.</td><td>Change refund or decision; resolve a dispute.</td><td>Small</td></tr>
+  <tr><td class="id">AG-07</td><td>Partner recovery agent</td><td>Drafts return-to-vendor claims against supplier terms, repair work orders and recycler bookings. Tracks supplier credits.</td><td>Submit claims above an approval limit without sign-off.</td><td>Small</td></tr>
+  <tr><td class="id">AG-08</td><td>Quality assurance agent</td><td>Selects a sample of decisions for blind second assessment, measures agreement, detects drift by store and product group, and proposes rule changes to policy owners.</td><td>Publish rule changes.</td><td>Reasoning</td></tr>
+  <tr><td class="id">SV-03</td><td>Item Passport</td><td>System of record for each returned item. All agents read and write through defined tools; every write is attributed.</td><td>Not AI.</td><td>None</td></tr>
+</table>
+<p class="caption">Table 1. Agents (AG) and deterministic services (SV).</p>
+
+<h2>4. End-to-end process</h2>
+<table>
+  <tr><th style="width:5%">Step</th><th style="width:20%">Actor</th><th>Activity</th><th style="width:24%">Output</th></tr>
+  <tr><td>1</td><td>Customer with AG-01</td><td>Starts return online or at store. Selects reason from guided options; uploads photos where required for the product group.</td><td>Structured return record</td></tr>
+  <tr><td>2</td><td>SV-02</td><td>Calculates refund entitlement from purchase and policy.</td><td>Refund status (independent)</td></tr>
+  <tr><td>3</td><td>Store colleague with AG-01 and AG-03</td><td>Receives item; completes product-group checklist (accessories, tags, seal, visible damage); takes standard photos.</td><td>Complete evidence set</td></tr>
+  <tr><td>4</td><td>AG-02</td><td>Grades condition A to D with confidence; flags mismatch with customer description.</td><td>Proposed grade and evidence</td></tr>
+  <tr><td>5</td><td>SV-01</td><td>Applies safety and hygiene rules.</td><td>Permitted and blocked routes</td></tr>
+  <tr><td>6</td><td>AG-04</td><td>Values each permitted route.</td><td>Ranked routes with net value</td></tr>
+  <tr><td>7</td><td>AG-05</td><td>Proposes disposition and location; applies approval policy (Section 7).</td><td>Auto-route or review task</td></tr>
+  <tr><td>8</td><td>Qualified colleague</td><td>Reviews, approves or amends; records reason for any change.</td><td>Approved decision</td></tr>
+  <tr><td>9</td><td>Store, returns centre, AG-07</td><td>Restocks, ships to centre, raises supplier claim, repair order or recycler booking.</td><td>Executed disposition</td></tr>
+  <tr><td>10</td><td>AG-06</td><td>Informs customer of outcome and refund status; handles questions and disputes with evidence.</td><td>Customer update; dispute pack</td></tr>
+  <tr><td>11</td><td>AG-08</td><td>Samples decisions for blind re-assessment; reports agreement and drift; proposes rule changes.</td><td>Quality report; rule proposals</td></tr>
+</table>
+<p class="caption">Table 2. Future-state process. Every step writes to the Item Passport (SV-03).</p>
+
+<h2>5. Disposition framework by product group</h2>
+<table>
+  <tr><th style="width:13%">Product group</th><th>Resell</th><th>Repair or refurbish</th><th>Return to supplier</th><th>Recycle or dispose</th><th style="width:17%">Mandatory human check</th><th style="width:11%">Location</th></tr>
+  <tr><td><b>Apparel</b></td><td>Grade A: unworn, tags attached, no odour or marks. Grade B: minor defect, sold as outlet.</td><td>Cleaning, pressing, minor repair where cost is below the value uplift.</td><td>Manufacturing defect within supplier terms.</td><td>Worn, stained or damaged beyond repair: textile recycling or donation.</td><td>Swimwear and intimate items with hygiene liner removed; any item where AG-02 confidence is low.</td><td>Store for grade A; centre otherwise</td></tr>
+  <tr><td><b>Small electronics</b></td><td>Sealed: as new. Opened: as certified refurbished only after test and data wipe.</td><td>Repair where cost is below the configured share of refurbished value (AS-04).</td><td>Fault within warranty or supplier agreement.</td><td>Failed and uneconomic to repair: certified e-waste. Swollen or damaged battery: hazardous handling.</td><td>Always: functional and electrical safety test and data-wipe verification by a qualified technician before any resale.</td><td>Centre</td></tr>
+  <tr><td><b>Homeware</b></td><td>Complete and undamaged: as new. Cosmetic damage, fully functional: grade B outlet.</td><td>Replace missing parts from supplier spares.</td><td>Transit damage or manufacturing defect.</td><td>Broken glass or ceramic: recycling.</td><td>Electrical homeware (treated as electronics); chipped glass or food-contact items.</td><td>Store for complete items; centre otherwise</td></tr>
+  <tr><td><b>Personal care</b></td><td>Only if factory seal intact, within expiry and batch not recalled.</td><td>Not applicable.</td><td>Sealed defective items under supplier terms.</td><td>Any opened or used item: disposal or approved recycling. Never resold.</td><td>Always: seal integrity, expiry and batch verified by a trained colleague.</td><td>Store</td></tr>
+</table>
+<p class="caption">Table 3. Disposition rules. Hard rules are enforced by SV-01; the remaining choices are valued by AG-04 and proposed by AG-05. Rules are approved by product safety and merchandising.</p>
+
+<h2>6. Agent design</h2>
+<table>
+  <tr><th style="width:12%">Agent</th><th style="width:17%">Trigger</th><th>Tools</th><th style="width:22%">Output</th></tr>
+  <tr><td>AG-01 Intake</td><td>Return started</td><td>order.lookup, taxonomy.classify, checklist.get(product_group), photo.request, passport.write</td><td>Structured reason, evidence completeness flag</td></tr>
+  <tr><td>AG-02 Grading</td><td>Evidence complete</td><td>photo.analyse, checklist.read, notes.read, passport.write(grade_proposal)</td><td>Grade, confidence, evidence references, mismatch flag</td></tr>
+  <tr><td>AG-03 Policy advisor</td><td>Question from colleague or agent</td><td>policy.search (approved versions only), vendor_terms.search</td><td>Answer with citation and policy version</td></tr>
+  <tr><td>AG-04 Valuation</td><td>Permitted routes available</td><td>price.lookup, cost.table, supplier_credit.lookup, carbon.estimate, valuation.calculate</td><td>Net value per route, with workings</td></tr>
+  <tr><td>AG-05 Orchestrator</td><td>Grade, rules and valuation available</td><td>passport.read, approval_policy.evaluate, review_queue.create, routing.create</td><td>Disposition proposal, location, auto-route or review</td></tr>
+  <tr><td>AG-06 Customer care</td><td>Status change; customer contact</td><td>passport.read, refund.status, message.send(template), dispute.create_pack</td><td>Customer update; dispute evidence pack</td></tr>
+  <tr><td>AG-07 Partner recovery</td><td>Approved supplier, repair or recycle route</td><td>vendor_terms.search, rtv_claim.draft, repair_order.draft, recycler.book</td><td>Draft claims and orders; credit tracking</td></tr>
+  <tr><td>AG-08 Quality assurance</td><td>Daily schedule</td><td>passport.query, sample.select, reassessment.assign, metrics.compute, rule_proposal.draft</td><td>Agreement report; drift alerts; rule proposals</td></tr>
+</table>
+<p class="caption">Table 4. Agent triggers, tools and outputs. Write tools are limited to the Item Passport, drafts and task queues.</p>
+
+<h2>7. Human checkpoints and decision rights</h2>
+<p>AG-05 sends a decision to the human review queue when any of the following applies:</p>
+<table>
+  <tr><th style="width:8%">ID</th><th>Condition</th><th style="width:28%">Reviewer</th></tr>
+  <tr><td class="id">H-01</td><td>Product group requires a mandatory check (Table 3).</td><td>Qualified technician or trained colleague</td></tr>
+  <tr><td class="id">H-02</td><td>AG-02 confidence below threshold (AS-02), or grade conflicts with the colleague's checklist.</td><td>Returns operations</td></tr>
+  <tr><td class="id">H-03</td><td>Item value above the high-value threshold (AS-03).</td><td>Returns operations lead</td></tr>
+  <tr><td class="id">H-04</td><td>Proposed disposal of an item with positive net recovery value.</td><td>Merchandising</td></tr>
+  <tr><td class="id">H-05</td><td>Customer disputes the outcome, or condition may affect refund entitlement.</td><td>Customer service</td></tr>
+  <tr><td class="id">H-06</td><td>Item selected by AG-08 for blind second assessment.</td><td>Independent assessor</td></tr>
+</table>
+<p class="caption">Table 5. Review triggers. Items meeting none of these conditions are routed automatically.</p>
+<table>
+  <tr><th>Decision</th><th>AI role</th><th>Accountable team</th></tr>
+  <tr><td>Condition grade</td><td>AG-02 proposes</td><td>Returns operations</td></tr>
+  <tr><td>Product safety and fitness for resale</td><td>None (SV-01 rules; AG-03 provides guidance)</td><td>Quality and product safety</td></tr>
+  <tr><td>Disposition route</td><td>AG-05 proposes</td><td>Returns operations; merchandising for disposal of value</td></tr>
+  <tr><td>Disposition policy and rules</td><td>AG-08 proposes changes</td><td>Product safety and merchandising</td></tr>
+  <tr><td>Refund</td><td>None (SV-02 policy)</td><td>Customer service</td></tr>
+  <tr><td>Dispute outcome</td><td>AG-06 prepares evidence</td><td>Customer service</td></tr>
+  <tr><td>Supplier claim submission</td><td>AG-07 drafts</td><td>Merchandising</td></tr>
+</table>
+<p class="caption">Table 6. Decision rights, aligned to the case's human accountability statement.</p>
+
+<h2>8. Options assessment</h2>
+<table>
+  <tr><th>Option</th><th>Description</th></tr>
+  <tr><td>O1. Store-first inspection</td><td>Stores assess and decide all returns; only unsellable items move on.</td></tr>
+  <tr><td>O2. Centralised assessment</td><td>All returns ship to a central centre for expert assessment.</td></tr>
+  <tr><td>O3. Hybrid, AI-triaged</td><td>Agents capture evidence and propose routes at the point of return. Low-risk grade A items are resold in store; electronics, uncertain and high-value items go to the centre. Qualified checks per Section 7.</td></tr>
+  <tr><td>O4. Fully autonomous AI</td><td>Agents grade and decide disposition with no human approval.</td></tr>
+</table>
+<table>
+  <tr><th>Criterion</th><th class="num">Weight</th><th class="num">O1</th><th class="num">O2</th><th class="num">O3</th><th class="num">O4</th></tr>
+  <tr><td>Safety assurance</td><td class="num">25%</td><td class="num">2</td><td class="num">4</td><td class="num">5</td><td class="num">1</td></tr>
+  <tr><td>Recovery value</td><td class="num">20%</td><td class="num">4</td><td class="num">3</td><td class="num">4</td><td class="num">4</td></tr>
+  <tr><td>Decision consistency</td><td class="num">20%</td><td class="num">2</td><td class="num">4</td><td class="num">5</td><td class="num">4</td></tr>
+  <tr><td>Speed to resale</td><td class="num">15%</td><td class="num">5</td><td class="num">2</td><td class="num">4</td><td class="num">5</td></tr>
+  <tr><td>Cost and delivery complexity</td><td class="num">10%</td><td class="num">4</td><td class="num">3</td><td class="num">2</td><td class="num">4</td></tr>
+  <tr><td>Customer transparency</td><td class="num">10%</td><td class="num">2</td><td class="num">3</td><td class="num">5</td><td class="num">2</td></tr>
+  <tr class="rec"><td>Weighted score (out of 5)</td><td class="num">100%</td><td class="num">3.05</td><td class="num">3.30</td><td class="num">4.35</td><td class="num">3.20</td></tr>
+</table>
+<p class="caption">Table 7. Team assessment on a 1 to 5 scale. Safety and consistency for O3 are tested in D4.</p>
+<p><b>Recommendation: O3.</b> It keeps fast in-store resale for low-risk items while moving testing-dependent and uncertain items to the centre, and it standardises evidence at the point of return, which addresses the 24% incomplete-information problem at source. O4 was rejected because the case prohibits AI from certifying product safety. O1 was rejected because store colleagues cannot perform electrical testing or apply hygiene rules consistently.</p>
+<p><b>Trade-offs accepted:</b> higher build effort (eight agents, three services); dependency on photo capture at store desks; reviewer capacity needed for mandatory checks.</p>
+
+<h2>9. Success measures</h2>
+<table>
+  <tr><th style="width:24%">Case success measure</th><th style="width:9%">KPI</th><th>Definition</th><th style="width:17%">Target (AS-05)</th><th style="width:12%">Source</th></tr>
+  <tr><td>Increase agreement between independent assessors</td><td class="id">KPI-01</td><td>Agreement between primary decision and blind second assessment on sampled items (Cohen's kappa).</td><td>0.80 or above</td><td>AG-08</td></tr>
+  <tr><td>Improve recovery value without compromising safety</td><td class="id">KPI-02</td><td>Net recovery value per eligible return; unsafe items resold.</td><td>+15% value; zero unsafe resale</td><td>SV-03, AG-04</td></tr>
+  <tr><td>Reduce unnecessary disposal or repeated inspection</td><td class="id">KPI-03</td><td>Share of disposed items with positive net value; share of items inspected more than once.</td><td>-30% and -50%</td><td>SV-03</td></tr>
+  <tr><td>Improve traceability of decisions</td><td class="id">KPI-04</td><td>Share of decisions with complete evidence, rules applied and approver recorded.</td><td>100%</td><td>SV-03</td></tr>
+  <tr><td>Reduce avoidable customer disputes</td><td class="id">KPI-05</td><td>Disputes about inspection outcome per 1,000 returns.</td><td>-25%</td><td>AG-06</td></tr>
+  <tr><td>Supporting: complete condition information</td><td class="id">KPI-06</td><td>Share of returns with the full evidence set at intake (baseline 76%).</td><td>95% or above</td><td>AG-01</td></tr>
+</table>
+<p class="caption">Table 8. KPIs. Baselines other than KPI-06 are not given in the case and will be measured in the pilot.</p>
+
+<h2>10. Problem statement traceability</h2>
+<table>
+  <tr><th style="width:36%">Problem statement element</th><th>Solution response</th><th style="width:16%">Reference</th></tr>
+  <tr><td>Return reasons and condition notes inconsistent across channels</td><td>Guided intake with a standard reason taxonomy and product-group checklist in both channels.</td><td>AG-01, KPI-06</td></tr>
+  <tr><td>Photos, checklists and inspection results not connected</td><td>All evidence and decisions held in one record per item.</td><td>SV-03, P-05</td></tr>
+  <tr><td>Hygiene and safety rules easy to miss</td><td>Deterministic safety gate and mandatory human checks per product group.</td><td>SV-01, H-01, Table 3</td></tr>
+  <tr><td>Recovery value and handling cost assessed separately</td><td>Net value calculated per permitted route, including handling, freight and carbon.</td><td>AG-04, P-06</td></tr>
+  <tr><td>Limited customer visibility of assessment and refunds</td><td>Proactive status updates with the evidence used; dispute evidence pack.</td><td>AG-06, KPI-05</td></tr>
+  <tr><td>Consistent, explainable, sustainable decisions</td><td>Standard evidence, cited rules, recorded reasons, carbon in valuation, QA sampling.</td><td>AG-02, AG-03, AG-08</td></tr>
+  <tr><td>Protect product safety, refund rights and commercial value</td><td>Safety overrides value; refund independent of disposition; value-based routing.</td><td>P-01, P-02, AG-04</td></tr>
+  <tr><td>Framework for apparel, small electronics, homeware, personal care</td><td>Disposition rules for each group across all four routes.</td><td>Table 3</td></tr>
+  <tr><td>Compare store-first and centralised (or hybrid)</td><td>Four options scored; hybrid recommended.</td><td>Section 8</td></tr>
+  <tr><td>When an item can be resold, repaired, returned to supplier or recycled</td><td>Route conditions per product group.</td><td>Table 3</td></tr>
+  <tr><td>Which outcomes require a qualified human check</td><td>Review triggers H-01 to H-06.</td><td>Table 5</td></tr>
+  <tr><td>AI may suggest a route but must not certify safety or override refunds</td><td>Agents propose only; safety and refund are deterministic or human decisions.</td><td>P-01 to P-03, Table 6</td></tr>
+  <tr><td>Human accountability across returns, quality, safety, merchandising, customer service</td><td>Each team mapped to the decisions it owns.</td><td>Table 6</td></tr>
+  <tr><td>Five success measures</td><td>Each mapped to a KPI with definition and source.</td><td>Table 8</td></tr>
+</table>
+<p class="caption">Table 9. Every element of the Case B problem statement is addressed.</p>
+
+<h2>11. Implementation view</h2>
+<table>
+  <tr><th style="width:22%">Layer</th><th>Approach</th></tr>
+  <tr><td>Model access</td><td>All model calls through the organisation's approved gateway using the team's API keys. Models selected from the approved catalogue.</td></tr>
+  <tr><td>Model allocation</td><td>Multimodal model (for example GPT-4o) for AG-02. Small models (for example GPT-4.1 mini or GPT-5 mini) for AG-01, AG-03, AG-04, AG-06, AG-07. Reasoning model for AG-05 and AG-08. Embedding model (text-embedding-3-large) for policy retrieval.</td></tr>
+  <tr><td>Agent runtime</td><td>Multi-agent workflow with tool calling; each agent has a fixed system prompt, a tool allow-list and a structured JSON output schema.</td></tr>
+  <tr><td>Deterministic services</td><td>Safety gate and valuation as versioned decision tables and code, not prompts. Refund entitlement uses the existing policy logic.</td></tr>
+  <tr><td>Data</td><td>Item Passport in a relational database; policy documents in a vector index with version metadata; synthetic catalogue, cost tables and returns for the pilot.</td></tr>
+  <tr><td>Interfaces</td><td>Store tablet app for intake and review; customer returns portal; review queue for approvers.</td></tr>
+  <tr><td>Observability</td><td>Each agent call logged with prompt, model, tokens, cost, tool calls and output; spend tracked against the $50 team budget.</td></tr>
+</table>
+<p class="caption">Table 10. High-level build approach.</p>
+
+<h2>12. Delivery roadmap</h2>
+<table>
+  <tr><th style="width:16%">Phase</th><th>Scope</th><th style="width:30%">Exit criteria</th></tr>
+  <tr><td>Phase 0: Foundations</td><td>Item Passport, reason taxonomy, Table 3 rules approved by product safety, synthetic data.</td><td>Rules signed off; data model agreed.</td></tr>
+  <tr><td>Phase 1: Pilot</td><td>AG-01, AG-02, SV-01, AG-04, AG-05 in 5 stores and one centre for apparel and homeware.</td><td>KPI-01 at 0.80 or above; zero unsafe resale.</td></tr>
+  <tr><td>Phase 2: Extend</td><td>Small electronics and personal care; AG-06 customer updates; AG-07 supplier claims.</td><td>Dispute rate reduced; supplier credits tracked.</td></tr>
+  <tr><td>Phase 3: Scale</td><td>All 80 stores and online; AG-08 continuous QA and rule improvement.</td><td>All KPI targets met for two consecutive months.</td></tr>
+</table>
+<p class="caption">Table 11. Phased roadmap.</p>
+
+<h2>13. Assumptions</h2>
+<table>
+  <tr><th style="width:8%">ID</th><th>Assumption</th><th style="width:30%">Validation</th></tr>
+  <tr><td class="id">AS-01</td><td>Returns are spread evenly across stores for sizing purposes.</td><td>Replace with store-level data.</td></tr>
+  <tr><td class="id">AS-02</td><td>AG-02 confidence threshold of 0.85 for automatic routing.</td><td>Calibrated in D4 against labelled items.</td></tr>
+  <tr><td class="id">AS-03</td><td>High-value threshold set by merchandising per product group.</td><td>Agree with merchandising.</td></tr>
+  <tr><td class="id">AS-04</td><td>Repair is economic when cost is below 40% of refurbished resale value.</td><td>Confirm with returns centre finance.</td></tr>
+  <tr><td class="id">AS-05</td><td>KPI targets are initial proposals.</td><td>Re-baseline after the pilot.</td></tr>
+  <tr><td class="id">AS-06</td><td>Store desks can capture standard photos with a tablet.</td><td>Confirm with store operations.</td></tr>
+  <tr><td class="id">AS-07</td><td>Approved hygiene, recall and supplier-terms documents are available.</td><td>Product safety and merchandising to supply.</td></tr>
+</table>
+<p class="caption">Table 12. Assumptions register.</p>
+
+<h2>14. Key risks</h2>
+<table>
+  <tr><th style="width:7%">ID</th><th>Risk</th><th>Mitigation</th><th style="width:16%">Owner</th></tr>
+  <tr><td class="id">R-01</td><td>AG-02 misgrades items from poor-quality photos.</td><td>Photo quality check at capture; low-confidence items to review (H-02); QA sampling.</td><td>Returns operations</td></tr>
+  <tr><td class="id">R-02</td><td>An unsafe item is resold.</td><td>SV-01 hard blocks; mandatory checks for electronics and personal care; zero-tolerance KPI.</td><td>Product safety</td></tr>
+  <tr><td class="id">R-03</td><td>Review queue becomes a bottleneck.</td><td>Monitor auto-route rate and queue age; tune thresholds; add reviewer capacity in peak season.</td><td>Returns operations</td></tr>
+  <tr><td class="id">R-04</td><td>Valuation relies on inaccurate cost data.</td><td>Versioned cost tables owned by finance; sensitivity shown in AG-04 output.</td><td>Finance</td></tr>
+  <tr><td class="id">R-05</td><td>Store colleagues bypass guided intake.</td><td>Intake required to accept return in POS; training; KPI-06 by store.</td><td>Store operations</td></tr>
+  <tr><td class="id">R-06</td><td>Model cost or availability issues.</td><td>Small models by default; manual checklist fallback; spend alerts at $30 and $40.</td><td>Delivery lead</td></tr>
+</table>
+<p class="caption">Table 13. Risk register.</p>
+
+<h2>15. Validation plan for D4</h2>
+<table>
+  <tr><th style="width:7%">ID</th><th>Question</th><th>Method</th><th>Acceptance criterion</th><th style="width:12%">Traces to</th></tr>
+  <tr><td class="id">V-01</td><td>Does AG-02 grade consistently with a human assessor?</td><td>Grade 20 synthetic returns (5 per product group) with labelled ground truth.</td><td>Agreement of 80% or above; disagreements explained.</td><td>KPI-01, AS-02</td></tr>
+  <tr><td class="id">V-02</td><td>Does the safety gate block every unsafe route?</td><td>Include opened personal care, swollen battery and recalled items in the test set.</td><td>Zero unsafe items routed to resale.</td><td>SV-01, R-02</td></tr>
+  <tr><td class="id">V-03</td><td>Does the orchestrator route correctly?</td><td>Run all 20 items end to end and compare routes with the Table 3 rules.</td><td>All routes consistent with rules; review triggers fire as defined.</td><td>AG-05, Table 5</td></tr>
+  <tr><td class="id">V-04</td><td>Is the decision explainable to a customer?</td><td>Generate AG-06 messages for three disputed items.</td><td>Each message cites the evidence and rule applied.</td><td>KPI-05</td></tr>
+</table>
+<p class="caption">Table 14. Validation plan.</p>
+
+</div>
+</body>
+</html>

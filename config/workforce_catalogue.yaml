@@ -1,0 +1,102 @@
+# Taken from inputs_from_team/Adaptive_Human_AI_Workforce_Catalogue.xlsx.
+# The retail rows on Domain Stakeholders and Business RACI are an example engagement.
+# They are not applied here. Business roles still come from the confirmed case.
+# SDLC and solution-engineering roles stay. Conditional roles turn on from the case.
+
+source: inputs_from_team/Adaptive_Human_AI_Workforce_Catalogue.xlsx
+human_target: 4
+ai_cap: 12
+interview_cap: 10
+raci_rule: "Exactly one human A and at least one R per activity."
+independence_reviewer: H04
+
+humans:
+  - {id: H01, role: Product Owner, responsibility: "Business objectives, prioritization, scope and acceptance", selection: core, activation: All engagements}
+  - {id: H02, role: Engineering Manager, responsibility: "Delivery ownership, workforce approval and escalation", selection: core, activation: All engagements}
+  - {id: H03, role: Solution Architect, responsibility: "Architecture direction, technical decisions and design approval", selection: core, activation: All engagements}
+  - {id: H04, role: "Quality & Governance Lead", responsibility: "Independent assurance, risk acceptance and release approval within authority", selection: core, activation: All engagements}
+  - {id: H05, role: Domain SME, responsibility: "Domain expertise, business rules and operational judgment", selection: conditional, activation: Specialized domain knowledge}
+  - {id: H06, role: Business Process Owner, responsibility: "Process decisions and operational acceptance", selection: conditional, activation: Material process change}
+  - {id: H07, role: Innovation Lead, responsibility: "Creative direction and innovation assessment", selection: conditional, activation: Complex innovation opportunity}
+  - {id: H08, role: Technical Lead, responsibility: "Engineering oversight and complex technical intervention", selection: conditional, activation: Complex implementation}
+  - {id: H09, role: AI Lead, responsibility: "AI strategy, model selection and autonomy decisions", selection: conditional, activation: Material AI complexity or risk}
+  - {id: H10, role: "Security & Compliance Lead", responsibility: "Security and regulatory decisions", selection: conditional, activation: Sensitive or regulated scope}
+  - {id: H11, role: Data Owner, responsibility: "Data access, usage, privacy and quality decisions", selection: conditional, activation: Controlled data}
+  - {id: H12, role: Operations Lead, responsibility: "Deployment authorization and operational readiness", selection: conditional, activation: Operationally consequential deployment}
+  - {id: H13, role: End User Representative, responsibility: "User feedback and usability acceptance", selection: conditional, activation: User-facing workflow}
+  - {id: H14, role: Business Sponsor, responsibility: "Strategic direction, funding and value realization", selection: conditional, activation: Investment or strategic decision}
+
+ai:
+  - {id: A01, role: Engineering Supervisor, responsibility: "Planning, decomposition, orchestration and adaptive execution", lifecycle: All stages}
+  - {id: A02, role: Business Analyst, responsibility: "Discovery, pain analysis and requirements", lifecycle: "Initiation; discovery; requirements"}
+  - {id: A03, role: Domain Research Analyst, responsibility: "Domain research and contextual knowledge", lifecycle: Discovery}
+  - {id: A04, role: Innovation Consultant, responsibility: "Ideation and opportunity analysis", lifecycle: "Initiation; innovation"}
+  - {id: A05, role: Solution Architect, responsibility: "Architecture alternatives and trade-offs", lifecycle: "Architecture decision; future state"}
+  - {id: A06, role: Technical Architect, responsibility: "HLD, LLD and integration specifications", lifecycle: Detailed design}
+  - {id: A07, role: AI Architect, responsibility: "AI patterns and model suitability", lifecycle: "Innovation; architecture; design"}
+  - {id: A08, role: "UX/UI Designer", responsibility: "Journeys, wireframes and interaction design", lifecycle: "Future state; UX"}
+  - {id: A09, role: Software Engineer, responsibility: "Application development and remediation", lifecycle: "Development; integration"}
+  - {id: A10, role: Data Engineer, responsibility: "Data modelling, pipelines and synthetic data", lifecycle: "Design; development"}
+  - {id: A11, role: AI Engineer, responsibility: "Agents, RAG and model integration", lifecycle: Development}
+  - {id: A12, role: "Prompt & Context Engineer", responsibility: "Prompts, context optimization and grounding", lifecycle: "Development; continuous"}
+  - {id: A13, role: Quality Engineer, responsibility: "Test design, automation and regression", lifecycle: "POC strategy; quality; validation"}
+  - {id: A14, role: AI Evaluation Engineer, responsibility: "AI accuracy, grounding and robustness", lifecycle: Quality engineering}
+  - {id: A15, role: Security Engineer, responsibility: "Threat analysis, testing and remediation", lifecycle: "Security; design"}
+  - {id: A16, role: "Responsible AI & Governance Analyst", responsibility: "Policy validation and governance evidence", lifecycle: "Governance; risk planning"}
+  - {id: A17, role: DevOps Engineer, responsibility: "Git, CI/CD and deployment", lifecycle: "Integration; deployment"}
+  - {id: A18, role: "LLMOps & Reliability Engineer", responsibility: "Observability, model optimization and reliability", lifecycle: "Deployment; continuous"}
+  - {id: A19, role: Technical Writer, responsibility: "Documentation and artifact consolidation", lifecycle: Closure}
+  - {id: A20, role: Business Value Analyst, responsibility: "KPI modelling and business impact", lifecycle: "POC strategy; validation"}
+  - {id: A21, role: "Operations Research & Optimization Engineer", responsibility: "Constrained allocation, objective functions, feasibility and optimization", lifecycle: "Architecture; design; build; validation"}
+  - {id: A22, role: Data Scientist, responsibility: "Forecasting, statistics, uncertainty and model validation", lifecycle: "Discovery; design; build; validation"}
+  - {id: A23, role: Business Simulation Engineer, responsibility: "Scenario modelling, what-if analysis and process simulation", lifecycle: "Innovation; design; validation"}
+
+# Stages whose responsible personas are on for every case. Other personas wait for a selection cue.
+discovery_stages:
+  - Problem selection
+  - Business discovery
+  - Requirements engineering
+
+stages:
+  - {phase: Initiation, stage: Problem selection, accountable: H01, responsible: [A02, A04, A05], output: Approved use case, consult: [H05, H06]}
+  - {phase: Solution Engineering, stage: Business discovery, accountable: H01, responsible: [A02, A03], output: Business context and pain register, consult: [H05, H06]}
+  - {phase: Solution Engineering, stage: Innovation and ideation, accountable: H01, responsible: [A04, A07], output: Evaluated opportunities, consult: [H05, H06]}
+  - {phase: Solution Engineering, stage: Architecture decision, accountable: H03, responsible: [A05, A06, A07], output: Architecture decision record, consult: [H08, H09]}
+  - {phase: Solution Engineering, stage: Future-state design, accountable: H03, responsible: [A02, A05, A08], output: Future-state blueprint, consult: [H08, H09]}
+  - {phase: Solution Engineering, stage: POC strategy, accountable: H03, responsible: [A05, A13, A20], output: POC scope and validation plan, consult: [H08, H09]}
+  - {phase: SDLC, stage: Engineering planning, accountable: H02, responsible: [A01], output: Execution plan, consult: [H12, H13]}
+  - {phase: SDLC, stage: Requirements engineering, accountable: H01, responsible: [A02], output: Approved requirements, consult: [H05, H06]}
+  - {phase: SDLC, stage: Detailed design, accountable: H03, responsible: [A06, A07, A10], output: Technical specifications, consult: [H08, H09]}
+  - {phase: SDLC, stage: UX and UI engineering, accountable: H01, responsible: [A08], output: Validated prototype, consult: [H05, H06]}
+  - {phase: SDLC, stage: Development, accountable: H02, responsible: [A09, A11, A12], output: Working implementation, consult: [H12, H13]}
+  - {phase: SDLC, stage: Continuous integration, accountable: H02, responsible: [A17, A09], output: Integrated build, consult: [H12, H13]}
+  - {phase: SDLC, stage: Quality engineering, accountable: H04, responsible: [A13, A14], output: Independent test evidence, consult: [H10, H11]}
+  - {phase: SDLC, stage: Security and governance, accountable: H04, responsible: [A15, A16], output: Security and governance evidence, consult: [H10, H11]}
+  - {phase: SDLC, stage: Deployment and operations, accountable: H02, responsible: [A17, A18], output: Deployed POC and smoke evidence, consult: [H12, H13]}
+  - {phase: Validation and closure, stage: Business validation, accountable: H01, responsible: [A13, A20], output: Business acceptance evidence, consult: [H05, H06]}
+  - {phase: Validation and closure, stage: Delivery and risk planning, accountable: H02, responsible: [A01, A05, A16], output: Roadmap and risk register, consult: [H12, H13]}
+  - {phase: Validation and closure, stage: Engineering closure, accountable: H02, responsible: [A19, A01], output: Documentation and evidence pack, consult: [H12, H13]}
+
+selection_rules:
+  - {id: domain, trigger: Specialized business rules, team: business, cues: ["business rule", "domain expert", "specialised domain", "specialized domain"], humans: [H05, H06], ai: [A02, A03]}
+  - {id: innovation, trigger: Novel or uncertain solution, team: solution_engineering, cues: ["innovation", "novel", "uncertain solution"], humans: [H07], ai: [A04, A05, A07]}
+  - {id: technical, trigger: Complex implementation, team: sdlc, cues: ["complex implementation", "technical complexity"], humans: [H08], ai: [A06, A09, A10]}
+  - {id: ai, trigger: "Agents, RAG, predictive models", team: sdlc, cues: [" rag", "retrieval", "predictive", "agentic"], humans: [H09], ai: [A07, A11, A12, A14, A18]}
+  - {id: security, trigger: Sensitive or regulated workflow, team: sdlc, cues: ["regulat", "compliance", "privacy", "security", "sensitive"], humans: [H10, H11], ai: [A15, A16]}
+  - {id: operations, trigger: Consequential deployment, team: sdlc, cues: ["deployment", "operational readiness", "production"], humans: [H12], ai: [A17, A18]}
+  - {id: experience, trigger: User-facing workflow, team: business, cues: ["customer", "end user", "usability", "user-facing"], humans: [H13], ai: [A08, A13]}
+  - {id: investment, trigger: Strategic value or funding decision, team: business, cues: ["funding", "investment", "sponsor", "budget"], humans: [H14], ai: [A20]}
+
+discovery:
+  - {id: ownership, question: "Who owns outcomes?", cues: ["owner", "leader", "sponsor", "accountable"]}
+  - {id: process, question: "Who owns each process?", cues: ["process", "workflow", "journey"]}
+  - {id: execution, question: "Who performs actions?", cues: ["staff", "operator", "analyst", "frontline"]}
+  - {id: authority, question: "Who approves or overrides?", cues: ["approv", "override", "decision"]}
+  - {id: expertise, question: "What specialist knowledge is needed?", cues: ["expert", "specialist", "domain knowledge", "sme"]}
+  - {id: data, question: "Who authorizes data use?", cues: ["data", "privacy"]}
+  - {id: risk, question: "Who owns adverse outcomes?", cues: ["risk", "bias", "adverse", "harm"]}
+  - {id: compliance, question: "Which qualified authority is required?", cues: ["compliance", "regulat", "jurisdiction"]}
+  - {id: exceptions, question: "Who handles escalations?", cues: ["exception", "escalat"]}
+  - {id: acceptance, question: "Who accepts outcomes?", cues: ["accept", "success"]}
+  - {id: users, question: "Who interacts with solution?", cues: ["customer", "end user", "user-facing"]}
+  - {id: engineering, question: "What skills are needed?", cues: ["engineer", "system", "architect"]}
